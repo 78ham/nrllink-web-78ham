@@ -68,4 +68,67 @@ export default {
     min-height: 0;
   }
 }
+
+// Endfield industrial theme — dot grid work area + corner bracket frame
+[data-theme='endfield'] {
+  .app-main {
+    background-color: #0a0a0a;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 0;
+      background: rgba(255, 250, 0, 0.22);
+      border: none;
+      background-clip: padding-box;
+
+      &:hover {
+        background: rgba(255, 250, 0, 0.42);
+        background-clip: padding-box;
+      }
+    }
+
+    // fixed so the bracket frame stays pinned while the page scrolls
+    &::after {
+      content: '';
+      position: fixed;
+      z-index: 5;
+      pointer-events: none;
+      top: 64px;
+      bottom: 10px;
+      left: 220px;
+      right: 10px;
+      background:
+        linear-gradient(#fffa00, #fffa00) left top / 14px 2px no-repeat,
+        linear-gradient(#fffa00, #fffa00) left top / 2px 14px no-repeat,
+        linear-gradient(#fffa00, #fffa00) right top / 14px 2px no-repeat,
+        linear-gradient(#fffa00, #fffa00) right top / 2px 14px no-repeat,
+        linear-gradient(#fffa00, #fffa00) left bottom / 14px 2px no-repeat,
+        linear-gradient(#fffa00, #fffa00) left bottom / 2px 14px no-repeat,
+        linear-gradient(#fffa00, #fffa00) right bottom / 14px 2px no-repeat,
+        linear-gradient(#fffa00, #fffa00) right bottom / 2px 14px no-repeat;
+    }
+  }
+
+  // tags view adds another 36px header row
+  .hasTagsView .app-main::after {
+    top: 100px;
+  }
+
+  // collapsed rail: 58px
+  .hideSidebar .app-main::after {
+    left: 68px;
+  }
+
+  // mobile: no rail, safe-area aware header and tab bar
+  .mobile .app-main::after {
+    top: calc(48px + var(--sat, 0px) + 10px);
+    left: 10px;
+    bottom: calc(56px + var(--sab, 0px) + 10px);
+  }
+}
 </style>

@@ -419,4 +419,288 @@ export default {
   .role-card__actions .compact-btn { width: 100%; margin: 0 !important; }
 }
 .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ==================================================================
+   Endfield Industrial 主题覆盖（仅 html[data-theme='endfield'] 生效）
+   ================================================================== */
+[data-theme='endfield'] {
+  .setup-role-page {
+    .admin-list-toolbar {
+      position: relative;
+      padding: 26px 0 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--ef-line, #383838);
+
+      &::before {
+        content: 'SEC // 02';
+        position: absolute;
+        top: 0;
+        left: 2px;
+        color: var(--ef-signal, #fffa00);
+        font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+      }
+    }
+
+    .admin-list-actions :deep(.el-button) {
+      border-radius: 2px;
+      box-shadow: none;
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .admin-list-actions :deep(.el-button--primary:not(.is-plain)) {
+      color: var(--ef-on-signal, #191919);
+      background: var(--ef-signal, #fffa00);
+      border-color: var(--ef-signal, #fffa00);
+      font-weight: 700;
+    }
+
+    .admin-list-actions :deep(.el-button--primary:not(.is-plain):hover) {
+      color: var(--ef-signal, #fffa00);
+      background: var(--ef-on-signal, #191919);
+      border-color: var(--ef-signal, #fffa00);
+    }
+
+    .toolbar-capsule {
+      border: 1px solid var(--ef-line, #383838);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ef-ink-dim, #b3b3b3);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+
+      .capsule-indicator {
+        border-radius: 0;
+        background: var(--ef-ink-muted, #626262);
+      }
+
+      &.is-active {
+        border-color: var(--ef-signal, #fffa00);
+        background: rgba(255, 250, 0, 0.08);
+        color: var(--ef-signal, #fffa00);
+
+        .capsule-indicator {
+          background: var(--ef-signal, #fffa00);
+        }
+      }
+    }
+
+    .table-shell :deep(.el-table) {
+      --el-table-border-color: rgba(255, 255, 255, 0.08);
+      --el-table-bg-color: transparent;
+      --el-table-tr-bg-color: transparent;
+      --el-table-header-bg-color: #101010;
+      --el-table-row-hover-bg-color: rgba(255, 250, 0, 0.06);
+      --el-table-text-color: var(--ef-ink, #fafafa);
+      --el-table-header-text-color: var(--ef-ink-dim, #b3b3b3);
+      border-radius: 0;
+    }
+
+    .table-shell :deep(.el-table th.el-table__cell) {
+      height: 46px;
+      border-bottom: 1px solid var(--ef-signal, #fffa00);
+
+      .cell {
+        color: var(--ef-ink-dim, #b3b3b3);
+        font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+    }
+
+    .table-shell :deep(.el-table td.el-table__cell) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .role-key-tag {
+      border-radius: 2px !important;
+      color: var(--ef-signal, #fffa00) !important;
+      border-color: rgba(255, 250, 0, 0.35) !important;
+      background: rgba(255, 250, 0, 0.08) !important;
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      letter-spacing: 0.08em;
+    }
+
+    .role-name-cell {
+      color: var(--ef-ink, #fafafa);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .role-description-cell {
+      color: var(--ef-ink-dim, #b3b3b3);
+    }
+
+    .compact-btn {
+      border-radius: 2px;
+      box-shadow: none;
+
+      &:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    .role-edit-btn {
+      color: var(--ef-signal, #fffa00) !important;
+      border-color: rgba(255, 250, 0, 0.45) !important;
+      background: rgba(255, 250, 0, 0.08) !important;
+      box-shadow: none !important;
+
+      &:hover {
+        color: var(--ef-on-signal, #191919) !important;
+        background: var(--ef-signal, #fffa00) !important;
+      }
+    }
+
+    .role-delete-btn {
+      color: #f74040 !important;
+      border-color: rgba(247, 64, 64, 0.5) !important;
+      background: rgba(247, 64, 64, 0.08) !important;
+      box-shadow: none !important;
+
+      &:hover {
+        color: #141414 !important;
+        background: #f74040 !important;
+      }
+    }
+
+    .role-card-grid {
+      counter-reset: ef-card;
+      gap: 16px;
+    }
+
+    .role-card {
+      counter-increment: ef-card;
+      position: relative;
+      padding: 20px;
+      border: 1px solid var(--ef-line, #383838);
+      border-radius: 0;
+      background: var(--ef-surface, #141414);
+      box-shadow: none;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        pointer-events: none;
+        background-image:
+          linear-gradient(#626262, #626262), linear-gradient(#626262, #626262),
+          linear-gradient(#626262, #626262), linear-gradient(#626262, #626262),
+          linear-gradient(#626262, #626262), linear-gradient(#626262, #626262),
+          linear-gradient(#626262, #626262), linear-gradient(#626262, #626262);
+        background-size:
+          9px 1px, 1px 9px,
+          9px 1px, 1px 9px,
+          9px 1px, 1px 9px,
+          9px 1px, 1px 9px;
+        background-position:
+          left top, left top,
+          right top, right top,
+          left bottom, left bottom,
+          right bottom, right bottom;
+        background-repeat: no-repeat;
+        opacity: 0.7;
+      }
+    }
+
+    .role-card:first-child::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      pointer-events: none;
+      background-color: #191919;
+      background-image: repeating-linear-gradient(-45deg, #fffa00 0 6px, transparent 6px 12px);
+    }
+
+    .role-card__header h3 {
+      color: var(--ef-ink, #fafafa);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+
+      &::before {
+        content: counter(ef-card, decimal-leading-zero);
+        margin-right: 10px;
+        padding-right: 10px;
+        border-right: 1px solid rgba(255, 250, 0, 0.3);
+        color: var(--ef-signal, #fffa00);
+        font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+    }
+
+    .role-card__row {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0;
+      background: var(--ef-surface-raised, #1f1f1f);
+    }
+
+    .role-card__label {
+      color: var(--ef-ink-muted, #626262);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .role-card__note {
+      color: var(--ef-ink-dim, #b3b3b3);
+    }
+  }
+
+  /* 弹窗内表单：.setup-role-form 位于 body 下，靠 html[data-theme] 约束主题 */
+  .setup-role-form {
+    :deep(.el-form-item__label) {
+      color: var(--ef-ink-muted, #626262);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    :deep(.el-input__wrapper),
+    :deep(.el-textarea__inner) {
+      border-radius: 0;
+      background: var(--ef-surface-raised, #1f1f1f);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    :deep(.el-input__wrapper.is-focus),
+    :deep(.el-textarea__inner:focus) {
+      box-shadow: inset 0 0 0 1px var(--ef-signal, #fffa00);
+    }
+
+    :deep(.el-input__inner),
+    :deep(.el-textarea__inner) {
+      color: var(--ef-ink, #fafafa);
+    }
+  }
+
+  .role-dialog-footer :deep(.el-button) {
+    border-radius: 2px;
+    box-shadow: none;
+
+    &.el-button--primary {
+      color: var(--ef-on-signal, #191919);
+      background: var(--ef-signal, #fffa00);
+      border-color: var(--ef-signal, #fffa00);
+      font-weight: 700;
+    }
+  }
+}
 </style>

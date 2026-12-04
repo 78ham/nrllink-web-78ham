@@ -79,7 +79,7 @@
             style="width: 100%"
             @sort-change="sortChange"
           >
-            <el-table-column :fixed="device === 'desktop'" :label="$t('Account.id')" prop="id" sortable="custom" align="center" min-width="110">
+            <el-table-column :fixed="device === 'desktop'" :label="$t('Account.id')" prop="id" sortable="custom" align="center" min-width="110" class-name="ef-mono">
               <template #default="scope">
                 <span>{{ scope.row.id }}</span>
               </template>
@@ -103,7 +103,7 @@
               </template>
             </el-table-column>
 
-            <el-table-column prop="dmrid" :label="$t('device.dmrid')" min-width="100" align="center" :sortable="true">
+            <el-table-column prop="dmrid" :label="$t('device.dmrid')" min-width="100" align="center" :sortable="true" class-name="ef-mono">
               <template #default="scope">
                 <div class="tag-wrap">
                   <el-tag :type="scope.row.is_online ? 'primary' : 'info'">{{ scope.row.dmrid }}
@@ -140,7 +140,7 @@
               </template>
             </el-table-column>
 
-            <el-table-column :label="$t('device.priority')" prop="priority" min-width="100" align="center" :sortable="true">
+            <el-table-column :label="$t('device.priority')" prop="priority" min-width="100" align="center" :sortable="true" class-name="ef-mono">
               <template #default="scope">
                 <span>{{ scope.row.priority }}</span>
               </template>
@@ -257,7 +257,7 @@
               </template>
             </el-table-column>
 
-            <el-table-column :label="$t('device.totalVoiceTime')" prop="voice_time" min-width="120" align="center" :sortable="true">
+            <el-table-column :label="$t('device.totalVoiceTime')" prop="voice_time" min-width="120" align="center" :sortable="true" class-name="ef-mono">
               <template #default="scope">
                 <span>{{ formatVoiceTime(scope.row.voice_time) }}</span>
               </template>
@@ -273,19 +273,19 @@
               </template>
             </el-table-column>
 
-            <el-table-column :label="$t('device.totalTraffic')" prop="traffic" min-width="120" align="center" :sortable="true">
+            <el-table-column :label="$t('device.totalTraffic')" prop="traffic" min-width="120" align="center" :sortable="true" class-name="ef-mono">
               <template #default="scope">
                 <span>{{ formatFileSize(scope.row.traffic) }}</span>
               </template>
             </el-table-column>
 
-            <el-table-column :label="$t('device.lastVoiceDuration')" prop="last_voice_duration" min-width="150" align="center" :sortable="true">
+            <el-table-column :label="$t('device.lastVoiceDuration')" prop="last_voice_duration" min-width="150" align="center" :sortable="true" class-name="ef-mono">
               <template #default="scope">
                 <span>{{ formatVoiceTime(scope.row.last_voice_duration) }}</span>
               </template>
             </el-table-column>
 
-            <el-table-column :label="$t('device.lastVoiceTime')" prop="last_voice_end_time" min-width="160" align="center" :sortable="true">
+            <el-table-column :label="$t('device.lastVoiceTime')" prop="last_voice_end_time" min-width="160" align="center" :sortable="true" class-name="ef-mono">
               <template #default="scope">
                 <span>{{ parseTime(scope.row.last_voice_end_time) }}</span>
               </template>

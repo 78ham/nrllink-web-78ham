@@ -186,4 +186,89 @@ export default {
 .text-muted {
   color: #777;
 }
+
+/* ==========================================================================
+   Endfield 终末地工业 —— 动态流终端（仅 [data-theme='endfield']）
+   方角条目 / 左侧 2px 黄色节点线 / 等宽时间 / hover 淡黄底。
+   ========================================================================== */
+
+[data-theme='endfield'] {
+  .user-activity .post {
+    padding: 14px 14px 14px 18px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--ef-line, #383838);
+    border-left: 2px solid var(--ef-signal, #fffa00);
+    background: transparent;
+    color: var(--ef-ink-dim, #b3b3b3);
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 250, 0, 0.05);
+    }
+
+    & + .post {
+      margin-top: 10px;
+    }
+  }
+
+  .user-activity .post p {
+    margin: 10px 0;
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--ef-ink-dim, #b3b3b3);
+  }
+
+  .user-activity .user-block .img-circle {
+    border-radius: 0;
+    border: 2px solid var(--ef-signal, #fffa00);
+    filter: grayscale(1) contrast(1.06);
+  }
+
+  .user-activity .user-block .username {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ef-ink, #fafafa) !important;
+  }
+
+  .user-activity .user-block .description {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ef-ink-muted, #626262) !important;
+  }
+
+  .user-activity .list-inline li {
+    font-size: 11px;
+  }
+
+  .user-activity .list-inline .link-black {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ef-signal, #fffa00);
+
+    &:hover,
+    &:focus {
+      border-color: var(--ef-signal, #fffa00);
+      background: var(--ef-signal, #fffa00);
+      color: var(--ef-on-signal, #191919);
+    }
+  }
+
+  .user-activity .post .user-images :deep(.el-carousel) {
+    border: 1px solid var(--ef-line, #383838);
+    background: var(--ef-surface, #141414);
+  }
+}
 </style>

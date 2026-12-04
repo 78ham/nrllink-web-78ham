@@ -157,3 +157,35 @@ export default {
   }
 }
 </style>
+
+<style lang="scss">
+// ===========================================================================
+// 终末地工业（endfield）：设置面板改深色方角抽屉 + 黄色把手。
+// 全部规则包在 [data-theme='endfield'] 内，其它主题保持原白底样式。
+// （该组件目前未在首页挂载，此处只做一致性兜底。）
+// ===========================================================================
+[data-theme='endfield'] {
+  .rightPanel-container .rightPanel {
+    background: #141414;
+    border-left: 1px solid #383838;
+    box-shadow: -6px 0 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .rightPanel-container .rightPanel-background {
+    background: rgba(0, 0, 0, 0.62);
+  }
+
+  // 把手：去圆角，黄底黑图 + 硬边阴影
+  .rightPanel-container .handle-button {
+    border-radius: 0 !important;
+    color: #191919;
+    box-shadow: -3px 3px 0 rgba(0, 0, 0, 0.55);
+    border: 1px solid #383838;
+    border-right: 0;
+  }
+
+  .rightPanel-container .rightPanel-items {
+    color: #fafafa;
+  }
+}
+</style>

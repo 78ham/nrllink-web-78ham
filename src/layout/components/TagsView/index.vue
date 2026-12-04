@@ -314,6 +314,80 @@ export default {
     }
   }
 }
+
+// Endfield industrial theme — square tab rail
+[data-theme='endfield'] {
+  .tags-view-container {
+    background: #0a0a0a;
+    border-bottom: 1px solid #383838;
+
+    .tags-view-wrapper {
+      .tags-view-item {
+        border-radius: 0;
+        border: 1px solid #383838;
+        background: #141414;
+        color: #b3b3b3;
+        font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+
+        &:hover {
+          color: #fffa00;
+          border-color: rgba(255, 250, 0, 0.55);
+          background: rgba(255, 250, 0, 0.06);
+        }
+
+        &.active {
+          color: #fffa00;
+          border-color: rgba(255, 250, 0, 0.55);
+          background: rgba(255, 250, 0, 0.1);
+          font-weight: 700;
+
+          // replace the glowing dot with top/bottom signal-yellow rules
+          &::before {
+            content: none;
+          }
+
+          &::after {
+            content: '';
+            position: absolute;
+            left: -1px;
+            right: -1px;
+            top: -1px;
+            height: 2px;
+            background: #fffa00;
+            box-shadow: 0 21px 0 -1px #fffa00;
+            pointer-events: none;
+          }
+        }
+      }
+    }
+
+    .contextmenu {
+      border-radius: 0;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+      background: #141414;
+      border-color: #383838;
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+
+      li {
+        border-radius: 0;
+        color: #b3b3b3;
+
+        &:hover {
+          background: rgba(255, 250, 0, 0.1);
+          color: #fffa00;
+          box-shadow: inset 2px 0 0 #fffa00;
+        }
+      }
+    }
+  }
+}
 </style>
 
 <style lang="scss">
@@ -336,6 +410,19 @@ export default {
         color: var(--platform-ink);
       }
     }
+  }
+}
+
+// Endfield industrial theme — square close control
+[data-theme='endfield'] .tags-view-wrapper .tags-view-item .el-icon-close {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  color: #626262;
+
+  &:hover {
+    background-color: #fffa00;
+    color: #191919;
   }
 }
 </style>

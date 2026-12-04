@@ -218,4 +218,123 @@ export default {
     }
   }
 }
+
+/* ==========================================================================
+   Endfield 终末地工业 —— 个人资料页容器（仅 [data-theme='endfield']）
+   页面编号 USR-01 为纯展示伪元素；接口 / 校验 / i18n 均未改动。
+   ========================================================================== */
+
+[data-theme='endfield'] {
+  .profile-page::before {
+    content: 'USR-01';
+    display: block;
+    margin: 0 0 14px;
+    padding: 2px 0 2px 12px;
+    border-left: 2px solid var(--ef-signal, #fffa00);
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ef-signal, #fffa00);
+  }
+
+  .profile-page .profile-content-card,
+  .profile-page .profile-admin-card {
+    border-radius: 2px;
+    border: 1px solid var(--ef-line, #383838);
+    background: var(--ef-surface, #141414) !important;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.42);
+  }
+
+  .profile-page .profile-content-card :deep(.el-tabs__header) {
+    margin-bottom: 18px;
+  }
+
+  .profile-page .profile-content-card :deep(.el-tabs__nav-wrap::after) {
+    height: 1px;
+    background: var(--ef-line, #383838);
+  }
+
+  .profile-page .profile-content-card :deep(.el-tabs__item) {
+    height: 38px;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ef-ink-muted, #626262);
+  }
+
+  .profile-page .profile-content-card :deep(.el-tabs__item:hover) {
+    color: var(--ef-ink, #fafafa);
+  }
+
+  .profile-page .profile-content-card :deep(.el-tabs__item.is-active) {
+    color: var(--ef-signal, #fffa00);
+  }
+
+  .profile-page .profile-content-card :deep(.el-tabs__active-bar) {
+    height: 2px;
+    border-radius: 0;
+    background: var(--ef-signal, #fffa00);
+  }
+
+  .profile-page .profile-admin-card :deep(.el-card__header) {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ef-line, #383838) !important;
+    background: var(--ef-surface-raised, #1f1f1f) !important;
+  }
+
+  .profile-page .profile-admin-card .admin-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ef-ink, #fafafa);
+
+    &::before {
+      content: '';
+      width: 14px;
+      height: 2px;
+      background: var(--ef-signal, #fffa00);
+    }
+  }
+
+  .profile-page .profile-admin-card .admin-entry-item {
+    border-radius: 0;
+    background: var(--ef-surface-raised, #1f1f1f);
+    border: 1px solid var(--ef-line, #383838);
+    color: var(--ef-ink, #fafafa);
+    box-shadow: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &:hover {
+      border-color: var(--ef-signal, #fffa00);
+      background: rgba(255, 250, 0, 0.08);
+    }
+
+    &:active {
+      transform: none;
+      background: rgba(255, 250, 0, 0.14);
+    }
+
+    .admin-entry-icon {
+      color: var(--ef-signal, #fffa00);
+    }
+
+    .admin-entry-label {
+      font-family: var(--ef-mono, ui-monospace, monospace);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ef-ink-dim, #b3b3b3);
+    }
+  }
+}
 </style>

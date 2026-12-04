@@ -95,4 +95,37 @@ export default {
     }
   }
 }
+
+// Endfield industrial theme — mono uppercase trail
+[data-theme='endfield'] {
+  .app-breadcrumb.el-breadcrumb {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    .no-redirect {
+      color: #fffa00;
+      font-weight: 700;
+    }
+
+    :deep(.el-breadcrumb__inner) {
+      color: #b3b3b3;
+      font-size: 11.5px;
+    }
+
+    :deep(.el-breadcrumb__separator) {
+      color: #626262;
+      font-weight: 700;
+    }
+
+    :deep(a) {
+      color: #b3b3b3;
+
+      &:hover {
+        color: #fffa00;
+      }
+    }
+  }
+}
 </style>

@@ -375,4 +375,75 @@ export default {
       }
     }
   }
+
+  /* ==========================================================================
+     Endfield 终末地工业主题 —— MD 输入
+     仅 [data-theme='endfield'] 生效，不改动默认外观。
+     ========================================================================== */
+  [data-theme='endfield'] .material-input__component {
+    background: transparent;
+
+    .material-input {
+      color: var(--ef-ink, #fafafa);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid var(--ef-line, #383838);
+    }
+
+    .material-label {
+      color: var(--ef-ink-muted, #626262);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    &.material--raised .material-label {
+      color: var(--ef-ink-dim, #b3b3b3);
+      font-size: 11px;
+    }
+
+    .material-input-bar {
+      &:before,
+      &:after {
+        background: var(--ef-signal, #fffa00);
+        height: 2px;
+      }
+    }
+
+    // Active state:
+    &.material--active {
+      .material-label {
+        color: var(--ef-signal, #fffa00);
+      }
+      .material-input {
+        border-bottom-color: transparent;
+      }
+    }
+
+    // Disabled state:
+    &.material--disabled {
+      .material-input {
+        color: var(--ef-ink-muted, #626262);
+        border-bottom-style: dashed;
+      }
+      .material-label {
+        color: var(--ef-ink-muted, #626262);
+      }
+    }
+
+    // Errors:
+    &.material--has-errors {
+      &.material--active .material-label {
+        color: #f74040;
+      }
+      .material-input-bar {
+        &:before,
+        &:after {
+          background: #f74040;
+        }
+      }
+    }
+  }
 </style>

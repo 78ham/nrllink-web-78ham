@@ -48,4 +48,19 @@ export default {
 .hamburger.is-active {
   transform: rotate(180deg);
 }
+
+/* Endfield industrial theme — sharp 2px toggle */
+[data-theme='endfield'] {
+  .menu-toggle {
+    background: transparent;
+  }
+
+  .hamburger {
+    fill: #b3b3b3;
+  }
+
+  .menu-toggle:hover .hamburger {
+    fill: #fffa00;
+  }
+}
 </style>

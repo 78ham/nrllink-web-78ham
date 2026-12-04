@@ -229,4 +229,139 @@ export default {
     }
   }
 }
+
+/* ==========================================================================
+   ENDFIELD INDUSTRIAL — 404（仅 [data-theme='endfield']，回首页逻辑未改）
+   ========================================================================== */
+[data-theme='endfield'] .wscn-http404-container {
+  font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 128px 128px,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 128px 128px,
+    radial-gradient(circle at 1px 1px, rgba(255, 250, 0, 0.05) 1px, transparent 0) 0 0 / 32px 32px,
+    var(--ef-surface, #141414);
+  position: relative;
+  overflow: hidden;
+
+  /* 巨型描边 404 */
+  &::before {
+    content: '404';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(180px, 30vw, 420px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 250, 0, 0.12);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* 扫描线 */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--ef-signal, #fffa00), transparent);
+    opacity: 0.55;
+    animation: ef-404-scan 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .wscn-http404 {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pic-404 {
+    /* 工业主题下隐藏原插画与云朵动画，改为终端风格 */
+    .pic-404__parent,
+    .pic-404__child {
+      display: none;
+    }
+
+    &::before {
+      content: 'ERR::NODE_NOT_FOUND';
+      display: block;
+      padding: 28px 20px;
+      border: 1px solid var(--ef-line, #383838);
+      background: var(--ef-surface, #141414);
+      color: var(--ef-ink-muted, #626262);
+      font-size: clamp(16px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-align: center;
+      clip-path: polygon(0 0, calc(100% - var(--ef-cut, 10px)) 0, 100% var(--ef-cut, 10px), 100% 100%, var(--ef-cut, 10px) 100%, 0 calc(100% - var(--ef-cut, 10px)));
+    }
+  }
+
+  .bullshit {
+    padding: 12px 0;
+
+    &__oops {
+      display: none;
+    }
+
+    &__headline {
+      color: var(--ef-signal, #fffa00);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      animation: none;
+      opacity: 1;
+    }
+
+    &__info {
+      color: var(--ef-ink-dim, #b3b3b3);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      animation: none;
+      opacity: 1;
+
+      a {
+        color: var(--ef-signal, #fffa00);
+      }
+    }
+
+    &__return-home {
+      width: auto;
+      padding: 0 22px;
+      height: 40px;
+      line-height: 38px;
+      background: var(--ef-signal, #fffa00);
+      border-radius: 2px;
+      color: var(--ef-on-signal, #191919);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      animation: none;
+      opacity: 1;
+      float: none;
+      display: inline-block;
+      text-decoration: none;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        background: var(--ef-signal-pressed, #eeea00);
+        box-shadow: 0 0 0 3px rgba(255, 250, 0, 0.2);
+      }
+    }
+  }
+}
+
+@keyframes ef-404-scan {
+  0% { top: 0; opacity: 0; }
+  12% { opacity: 0.55; }
+  88% { opacity: 0.55; }
+  100% { top: 100%; opacity: 0; }
+}
 </style>

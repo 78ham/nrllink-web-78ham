@@ -215,4 +215,58 @@ export default {
     color: #ef4444;
   }
 }
+
+// Endfield industrial theme — sidebar rail footer
+[data-theme='endfield'] {
+  .sidebar-wrapper-inner {
+    background-color: #000000;
+  }
+
+  .sidebar-rail-footer {
+    background: #050505;
+    border-top: 1px solid #383838;
+  }
+
+  .rail-user-info {
+    border-radius: 0;
+    background: #0a0a0a;
+    border: 1px solid #383838;
+
+    &:hover {
+      border-color: rgba(255, 250, 0, 0.55);
+    }
+
+    .rail-avatar {
+      border-radius: 2px;
+      border-color: #383838;
+    }
+
+    .rail-user-name {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fafafa;
+    }
+
+    .rail-user-callsign {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #626262;
+    }
+  }
+
+  .rail-logout-action {
+    border-radius: 0;
+    border-color: #383838;
+
+    &:hover {
+      border-color: #f74040;
+      background: rgba(247, 64, 64, 0.14);
+      color: #f74040;
+    }
+  }
+}
 </style>

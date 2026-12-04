@@ -1,0 +1,923 @@
+@use './endfield-element.scss';
+
+// ============================================================================
+// Endfield 终末地工业 — 全局页面皮肤（代理 B 专属文件）
+// ----------------------------------------------------------------------------
+// 只改两个文件：本文件（新建）+ src/styles/index.scss（仅追加一行 @use）。
+// 1. 在 [data-theme='endfield'] 作用域声明契约 §3 的 --ef-* 与契约 §5 平台变量；
+// 2. 提供非 Element Plus 的页面底、排版、母题工具类、关键动效与通用容器皮肤；
+// 3. Element Plus 组件覆盖全部位于 ./endfield-element.scss（代理 C），此处只 @use。
+// 约束：所有规则包在 [data-theme='endfield'] / html[data-theme='endfield'] 下；
+//       圆角仅 0 / 2px；不用 9999px 胶囊、玻璃模糊、彩色渐变、彩色柔光。
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 0. 内部 mixin：四角括号
+//    八段单色 linear-gradient 拼四条 L 形角标；参数传字面值，避免变量解析歧义。
+// ----------------------------------------------------------------------------
+@mixin ef-brackets($color: #626262, $arm: 10px, $weight: 1px) {
+  background-image:
+    linear-gradient($color, $color),
+    linear-gradient($color, $color),
+    linear-gradient($color, $color),
+    linear-gradient($color, $color),
+    linear-gradient($color, $color),
+    linear-gradient($color, $color),
+    linear-gradient($color, $color),
+    linear-gradient($color, $color);
+  background-size:
+    $arm $weight,
+    $weight $arm,
+    $arm $weight,
+    $weight $arm,
+    $arm $weight,
+    $weight $arm,
+    $arm $weight,
+    $weight $arm;
+  background-position:
+    left top,
+    left top,
+    right top,
+    right top,
+    left bottom,
+    left bottom,
+    right bottom,
+    right bottom;
+  background-repeat: no-repeat;
+}
+
+// ----------------------------------------------------------------------------
+// 1. 设计令牌
+// ----------------------------------------------------------------------------
+[data-theme='endfield'] {
+  color-scheme: dark;
+
+  // 契约 §3 局部令牌
+  --ef-signal: #fffa00;
+  --ef-signal-pressed: #eeea00;
+  --ef-ink: #fafafa;
+  --ef-ink-dim: #b3b3b3;
+  --ef-ink-muted: #626262;
+  --ef-line: #383838;
+  --ef-line-strong: #626262;
+  --ef-surface: #141414;
+  --ef-surface-raised: #1f1f1f;
+  --ef-on-signal: #191919;
+  --ef-cut: 10px;
+  --ef-cut-sm: 6px;
+  --ef-cut-lg: 16px;
+  --ef-mono: 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+
+  // 契约 §5 平台变量映射（深色）
+  --platform-ink: #fafafa;
+  --platform-ink-dim: #b3b3b3;
+  --platform-ink-muted: #626262;
+  --platform-on-accent: #191919;
+  --platform-shell: #0a0a0a;
+  --platform-surface: #141414;
+  --platform-surface-soft: #1a1a1a;
+  --platform-surface-light: #222222;
+  --platform-surface-xlight: #2a2a2a;
+  --platform-deep: #000000;
+  --platform-field-bg: #1f1f1f;
+  --platform-field-bg-hover: #282828;
+  --platform-border: rgba(255, 255, 255, 0.12);
+  --platform-border-light: rgba(255, 255, 255, 0.07);
+  --platform-border-lighter: rgba(255, 255, 255, 0.04);
+  --platform-border-strong: rgba(255, 255, 255, 0.35);
+  --platform-border-input: rgba(255, 255, 255, 0.18);
+  --platform-border-stronger: rgba(255, 255, 255, 0.55);
+  --platform-border-accent: rgba(255, 250, 0, 0.55);
+  --platform-accent: #fffa00;
+  --platform-accent-2: #b3b3b3;
+  --sidebar-bg: #0a0a0a;
+  --sidebar-text: #8a8a8a;
+  --sidebar-active-text: #fffa00;
+  --sidebar-hover: rgba(255, 250, 0, 0.08);
+  --sidebar-sub-bg: #050505;
+  --sidebar-sub-hover: rgba(255, 250, 0, 0.12);
+}
+
+// ----------------------------------------------------------------------------
+// 2. 页面底：近黑底 + 点阵网格 + 轻微暗角 + 黄底黑字选中 + 细滚动条
+// ----------------------------------------------------------------------------
+html[data-theme='endfield'] body {
+  min-height: 100%;
+  color: var(--ef-ink, #fafafa);
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.055) 1px, transparent 1.6px),
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
+  background-size: 16px 16px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-attachment: fixed, fixed;
+  caret-color: var(--ef-signal, #fffa00);
+}
+
+html[data-theme='endfield'] ::selection {
+  background-color: var(--ef-signal, #fffa00);
+  color: #141414;
+  text-shadow: none;
+}
+
+html[data-theme='endfield'] ::-moz-selection {
+  background-color: var(--ef-signal, #fffa00);
+  color: #141414;
+  text-shadow: none;
+}
+
+html[data-theme='endfield'] input::selection,
+html[data-theme='endfield'] textarea::selection {
+  background-color: var(--ef-signal, #fffa00);
+  color: #141414;
+}
+
+html[data-theme='endfield'] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ef-line, #383838) #0a0a0a;
+}
+
+html[data-theme='endfield'] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-theme='endfield'] ::-webkit-scrollbar-track {
+  background-color: #0a0a0a;
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+html[data-theme='endfield'] ::-webkit-scrollbar-thumb {
+  background-color: var(--ef-line, #383838);
+  border: 2px solid #0a0a0a;
+  border-radius: 0;
+}
+
+html[data-theme='endfield'] ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ef-line-strong, #626262);
+}
+
+html[data-theme='endfield'] ::-webkit-scrollbar-corner {
+  background-color: #0a0a0a;
+}
+
+// ----------------------------------------------------------------------------
+// 3. 排版：标题 800 字重 + 负字距；正文 Manrope；链接信号黄；代码等宽
+// ----------------------------------------------------------------------------
+html[data-theme='endfield'] body {
+  font-family: 'Manrope', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-theme='endfield'] h1,
+html[data-theme='endfield'] h2,
+html[data-theme='endfield'] h3,
+html[data-theme='endfield'] h4,
+html[data-theme='endfield'] h5,
+html[data-theme='endfield'] h6 {
+  margin: 0;
+  font-family: 'Manrope', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ef-ink, #fafafa);
+  text-transform: none;
+}
+
+html[data-theme='endfield'] h1 {
+  letter-spacing: -0.04em;
+}
+
+html[data-theme='endfield'] h2 {
+  letter-spacing: -0.035em;
+}
+
+html[data-theme='endfield'] p {
+  color: var(--ef-ink-dim, #b3b3b3);
+  letter-spacing: 0.01em;
+}
+
+html[data-theme='endfield'] strong,
+html[data-theme='endfield'] b {
+  font-weight: 700;
+  color: var(--ef-ink, #fafafa);
+}
+
+html[data-theme='endfield'] small,
+html[data-theme='endfield'] .text-muted {
+  color: var(--ef-ink-muted, #626262);
+}
+
+html[data-theme='endfield'] a {
+  color: var(--ef-ink-dim, #b3b3b3);
+  text-decoration: none;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+
+  &:focus-visible {
+    outline: 1px solid var(--ef-signal, #fffa00);
+    outline-offset: 2px;
+  }
+
+  &:hover {
+    color: var(--ef-signal, #fffa00);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(255, 250, 0, 0.5);
+  }
+}
+
+html[data-theme='endfield'] code,
+html[data-theme='endfield'] pre,
+html[data-theme='endfield'] kbd,
+html[data-theme='endfield'] samp {
+  font-family: var(--ef-mono, ui-monospace, monospace);
+  font-variant-ligatures: none;
+  letter-spacing: 0.02em;
+}
+
+html[data-theme='endfield'] code {
+  display: inline-block;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  background-color: #1a1a1a;
+  color: #d9d9d9;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+html[data-theme='endfield'] pre {
+  position: relative;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ef-line, #383838);
+  border-left: 2px solid var(--ef-signal, #fffa00);
+  background-color: #0f0f0f;
+  color: var(--ef-ink-dim, #b3b3b3);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+html[data-theme='endfield'] hr {
+  height: 1px;
+  border: 0;
+  background-color: var(--ef-line, #383838);
+}
+
+// ----------------------------------------------------------------------------
+// 4. 母题工具类：.ef-label / .ef-index / .ef-ghost / .ef-corners /
+//    .ef-hazard / .ef-cut / .ef-scan / .ef-grid
+// ----------------------------------------------------------------------------
+html[data-theme='endfield'] .ef-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ef-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ef-ink-muted, #626262);
+  white-space: nowrap;
+}
+
+html[data-theme='endfield'] .ef-label::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 4px;
+  height: 4px;
+  background-color: var(--ef-signal, #fffa00);
+}
+
+html[data-theme='endfield'] .ef-index {
+  display: inline-block;
+  padding-right: 8px;
+  border-right: 1px solid rgba(255, 250, 0, 0.25);
+  font-family: var(--ef-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  color: var(--ef-signal, #fffa00);
+}
+
+html[data-theme='endfield'] .ef-ghost {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(250, 250, 250, 0.28);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  pointer-events: none;
+  user-select: none;
+  animation: ef-flicker 2200ms steps(1, end) both;
+}
+
+html[data-theme='endfield'] .ef-corners {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.85;
+    @include ef-brackets(#626262, 10px, 1px);
+  }
+}
+
+html[data-theme='endfield'] .ef-hazard {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 3px;
+    pointer-events: none;
+    background-color: #191919;
+    background-image: repeating-linear-gradient(-45deg, #fffa00 0 6px, transparent 6px 12px);
+  }
+}
+
+html[data-theme='endfield'] .ef-cut {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+html[data-theme='endfield'] .ef-scan {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -2px;
+    z-index: 3;
+    height: 1px;
+    pointer-events: none;
+    background-color: rgba(255, 250, 0, 0.55);
+    animation: ef-scan 7000ms linear infinite;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px);
+    opacity: 0.7;
+  }
+}
+
+html[data-theme='endfield'] .ef-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 12px 12px, 12px 12px, 72px 72px, 72px 72px;
+}
+
+// ----------------------------------------------------------------------------
+// 5. 动效：闪烁 / 扫描 / 点闪 / 擦除
+// ----------------------------------------------------------------------------
+@keyframes ef-flicker {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.45;
+  }
+  9% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.6;
+  }
+  19% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.75;
+  }
+  43% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ef-scan {
+  0% {
+    top: -2px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes ef-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ef-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='endfield'] .ef-scan::before,
+  html[data-theme='endfield'] .ef-ghost,
+  html[data-theme='endfield'] .callsign-tag::before,
+  html[data-theme='endfield'] .floating-panel {
+    animation: none;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 6. 页面骨架与通用容器
+// ----------------------------------------------------------------------------
+html[data-theme='endfield'] .app-container {
+  position: relative;
+  padding: 20px 22px 26px;
+  color: var(--ef-ink-dim, #b3b3b3);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 6px;
+    width: 2px;
+    height: 22px;
+    pointer-events: none;
+    background-color: var(--ef-signal, #fffa00);
+    opacity: 0.6;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    width: 28px;
+    height: 1px;
+    pointer-events: none;
+    background-color: rgba(255, 250, 0, 0.25);
+  }
+}
+
+html[data-theme='endfield'] .platform-theme-card {
+  position: relative;
+  border: 1px solid var(--ef-line, #383838);
+  border-radius: 0;
+  background-color: var(--ef-surface, #141414);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: border-color 200ms ease, background-color 200ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 2px;
+    pointer-events: none;
+    background-color: var(--ef-signal, #fffa00);
+    opacity: 0.75;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    pointer-events: none;
+    opacity: 0.8;
+    @include ef-brackets(#626262, 8px, 1px);
+  }
+
+  &:hover {
+    border-color: rgba(255, 250, 0, 0.55);
+    background-color: var(--ef-surface-raised, #1f1f1f);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--ef-signal, #fffa00);
+    outline-offset: 2px;
+  }
+
+  &.is-active,
+  &.active {
+    border-color: var(--ef-signal, #fffa00);
+    background-color: #1a1a1a;
+  }
+}
+
+html[data-theme='endfield'] .dashboard-shell {
+  position: relative;
+  padding: 20px 22px;
+  border: 1px solid var(--ef-line, #383838);
+  background-color: #101010;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 12px 12px, 12px 12px, 72px 72px, 72px 72px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: 3px;
+    pointer-events: none;
+    background-color: #191919;
+    background-image: repeating-linear-gradient(-45deg, #fffa00 0 6px, transparent 6px 12px);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    pointer-events: none;
+    opacity: 0.7;
+    @include ef-brackets(#626262, 12px, 1px);
+  }
+}
+
+html[data-theme='endfield'] .unified-stat-card {
+  position: relative;
+  border: 1px solid var(--ef-line, #383838);
+  border-radius: 0;
+  background-color: var(--ef-surface-raised, #1f1f1f);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  transition: border-color 200ms ease, background-color 200ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    pointer-events: none;
+    background-color: var(--ef-signal, #fffa00);
+    opacity: 0.55;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      linear-gradient(#626262, #626262),
+      linear-gradient(#626262, #626262);
+    background-size: 100% 1px, 1px 100%;
+    background-position: right bottom, right bottom;
+    background-repeat: no-repeat;
+  }
+
+  &:hover {
+    border-color: rgba(255, 250, 0, 0.45);
+    background-color: #242424;
+  }
+}
+
+html[data-theme='endfield'] .table-shell {
+  position: relative;
+  border: 1px solid var(--ef-line, #383838);
+  border-radius: 0;
+  background-color: var(--ef-surface, #141414);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    z-index: 1;
+    height: 3px;
+    pointer-events: none;
+    background-color: #191919;
+    background-image: repeating-linear-gradient(-45deg, #fffa00 0 6px, transparent 6px 12px);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    pointer-events: none;
+    opacity: 0.55;
+    @include ef-brackets(#626262, 10px, 1px);
+  }
+}
+
+html[data-theme='endfield'] .toolbar-capsule {
+  position: relative;
+  border: 1px solid var(--ef-line, #383838);
+  border-radius: 0;
+  background-color: rgba(31, 31, 31, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  transition: border-color 200ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    pointer-events: none;
+    background-color: var(--ef-signal, #fffa00);
+    opacity: 0.5;
+  }
+
+  &:hover {
+    border-color: var(--ef-line-strong, #626262);
+  }
+}
+
+html[data-theme='endfield'] .metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--ef-line, #383838);
+  border-left: 2px solid var(--ef-signal, #fffa00);
+  border-radius: 2px;
+  background-color: #1a1a1a;
+  font-family: var(--ef-mono, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--ef-ink-dim, #b3b3b3);
+  white-space: nowrap;
+}
+
+html[data-theme='endfield'] .callsign-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--ef-line-strong, #626262);
+  border-radius: 0;
+  background-color: #0f0f0f;
+  font-family: var(--ef-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ef-ink, #fafafa);
+
+  &::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    background-color: var(--ef-signal, #fffa00);
+    animation: ef-blink 1600ms steps(1, end) infinite;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 10px;
+    height: 1px;
+    pointer-events: none;
+    background-color: var(--ef-signal, #fffa00);
+    opacity: 0.6;
+  }
+}
+
+html[data-theme='endfield'] .filter-container {
+  position: relative;
+  padding: 12px 0 14px;
+  border-bottom: 1px solid var(--ef-line, #383838);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 40px;
+    height: 1px;
+    pointer-events: none;
+    background-color: var(--ef-signal, #fffa00);
+  }
+
+  .filter-item {
+    margin-bottom: 8px;
+  }
+}
+
+html[data-theme='endfield'] .pagination-container {
+  position: relative;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ef-line, #383838);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 26px;
+    height: 1px;
+    pointer-events: none;
+    background-color: var(--ef-signal, #fffa00);
+  }
+}
+
+html[data-theme='endfield'] .floating-panel {
+  border: 1px solid var(--ef-line-strong, #626262);
+  border-radius: 0;
+  background-color: var(--ef-surface-raised, #1f1f1f);
+  background-image: linear-gradient(#fffa00, #fffa00);
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: left top;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  animation: ef-wipe 260ms ease;
+}
+
+html[data-theme='endfield'] .panel {
+  position: relative;
+  border: 1px solid var(--ef-line, #383838);
+  border-radius: 0;
+  background-color: var(--ef-surface, #141414);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 3px;
+    pointer-events: none;
+    background-color: #191919;
+    background-image: repeating-linear-gradient(-45deg, #fffa00 0 6px, transparent 6px 12px);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    pointer-events: none;
+    opacity: 0.7;
+    @include ef-brackets(#626262, 10px, 1px);
+  }
+}
+
+html[data-theme='endfield'] .topbar-button {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ef-ink-dim, #b3b3b3);
+  font-family: var(--ef-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+    border-right: 1px solid rgba(255, 250, 0, 0.5);
+    border-bottom: 1px solid rgba(255, 250, 0, 0.5);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  &:hover {
+    color: var(--ef-signal, #fffa00);
+    border-color: var(--ef-line, #383838);
+    background-color: rgba(255, 250, 0, 0.06);
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &:active {
+    background-color: rgba(255, 250, 0, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--ef-signal, #fffa00);
+    outline-offset: 2px;
+  }
+}
+
+html[data-theme='endfield'] .action-btn-secondary {
+  position: relative;
+  border: 1px solid var(--ef-line, #383838);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ef-ink-dim, #b3b3b3);
+  font-family: var(--ef-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+
+  &:hover {
+    color: var(--ef-signal, #fffa00);
+    border-color: var(--ef-signal, #fffa00);
+    background-color: rgba(255, 250, 0, 0.1);
+  }
+
+  &:active {
+    color: var(--ef-on-signal, #191919);
+    background-color: var(--ef-signal, #fffa00);
+    border-color: var(--ef-signal, #fffa00);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--ef-signal, #fffa00);
+    outline-offset: 2px;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 7. 窄屏兜底
+// ----------------------------------------------------------------------------
+@media (max-width: 768px) {
+  html[data-theme='endfield'] .app-container {
+    padding: 14px 14px 18px;
+  }
+
+  html[data-theme='endfield'] .dashboard-shell {
+    padding: 14px;
+  }
+
+  html[data-theme='endfield'] .panel::after,
+  html[data-theme='endfield'] .dashboard-shell::after {
+    display: none;
+  }
+
+  html[data-theme='endfield'] .ef-scan::after {
+    opacity: 0.4;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 8. Fix global aside light background inherited from index.scss
+// ----------------------------------------------------------------------------
+html[data-theme='endfield'] aside {
+  background: transparent;
+  color: var(--platform-ink, #fafafa);
+  border-radius: 0;
+}

@@ -92,7 +92,10 @@
         </el-table-column>
         <el-table-column :label="$t('operator_log.event_type')" min-width="180" align="center">
           <template #default="scope">
-            <el-tag class="event-type-tag">{{ scope.row.event_type || '--' }}</el-tag>
+            <el-tag
+              class="event-type-tag"
+              :data-ef-level="levelOf(scope.row).toUpperCase()"
+            >{{ scope.row.event_type || '--' }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column :label="$t('operator_log.operator')" min-width="150" align="center">
@@ -109,7 +112,11 @@
         <div class="log-card__header">
           <el-tag size="small" effect="dark" class="log-id-tag">#{{ item.id }}</el-tag>
           <el-tag size="small" class="operator-tag">{{ item.operator || '--' }}</el-tag>
-          <el-tag size="small" class="event-type-tag">{{ item.event_type || '--' }}</el-tag>
+          <el-tag
+            size="small"
+            class="event-type-tag"
+            :data-ef-level="levelOf(item).toUpperCase()"
+          >{{ item.event_type || '--' }}</el-tag>
         </div>
         <div class="log-card__body">
           <div class="log-card__timestamp">{{ item.timestamp || '--' }}</div>
@@ -191,6 +198,17 @@ export default {
     handleModifiStatus(row, status) {
       ElMessage.success('操作成功')
       row.status = status
+    },
+    // 纯展示分级：仅按日志文本推断 info / warn / error，供主题级别标签着色
+    levelOf(row) {
+      const text = `${row?.event_type || ''} ${row?.content || ''}`.toLowerCase()
+      if (/error|fail|失败|错误|异常/.test(text)) {
+        return 'error'
+      }
+      if (/warn|警告|告警|超时/.test(text)) {
+        return 'warn'
+      }
+      return 'info'
     },
     sortChange(data) {
       const { prop, order } = data
@@ -352,4 +370,251 @@ export default {
   }
 }
 .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ==========================================================================
+   Endfield 终末地工业 —— 操作日志（仅 [data-theme='endfield']）
+   LOG-01 为纯展示伪元素；表头等宽大写 + 黄底边、行等宽、
+   级别方角标签（info #2d8fc2 / warn #fc6c00 / error #f74040）、
+   时间 tabular-nums、工具栏方角、主按钮黄底黑字。接口与排序未改。
+   ========================================================================== */
+
+[data-theme='endfield'] {
+  .operatorlog-page::before {
+    content: 'LOG-01';
+    display: block;
+    margin: 0 0 12px;
+    padding: 2px 0 2px 12px;
+    border-left: 2px solid var(--ef-signal, #fffa00);
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ef-signal, #fffa00);
+  }
+
+  .operatorlog-page .filter-container {
+    padding: 12px;
+    border: 1px solid var(--ef-line, #383838);
+    border-radius: 0;
+    background: var(--ef-surface, #141414);
+  }
+
+  .operatorlog-page .filter-container :deep(.el-input__wrapper),
+  .operatorlog-page .filter-container :deep(.el-select__wrapper) {
+    border-radius: 0 !important;
+    background: var(--ef-surface-raised, #1f1f1f) !important;
+    box-shadow: 0 0 0 1px var(--ef-line, #383838) inset !important;
+
+    &:hover {
+      background: #282828 !important;
+      box-shadow: 0 0 0 1px var(--ef-line-strong, #626262) inset !important;
+    }
+
+    &.is-focus {
+      background: #282828 !important;
+      box-shadow: 0 0 0 1px var(--ef-signal, #fffa00) inset !important;
+    }
+  }
+
+  .operatorlog-page .filter-container :deep(.el-input__inner),
+  .operatorlog-page .filter-container :deep(.el-range-input) {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ef-ink, #fafafa);
+  }
+
+  .operatorlog-page .filter-container :deep(.el-range-editor) {
+    border-radius: 0 !important;
+  }
+
+  .operatorlog-page .filter-container .admin-list-actions {
+    gap: 8px;
+  }
+
+  .operatorlog-page .filter-container .action-btn.el-button--primary {
+    border-radius: 0;
+    border-color: var(--ef-signal, #fffa00);
+    background: var(--ef-signal, #fffa00);
+    color: var(--ef-on-signal, #191919);
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus {
+      border-color: var(--ef-signal-pressed, #eeea00);
+      background: var(--ef-signal-pressed, #eeea00);
+      color: var(--ef-on-signal, #191919);
+    }
+  }
+
+  .operatorlog-page .filter-container .toolbar-capsule {
+    border-radius: 0;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ef-ink-dim, #b3b3b3);
+  }
+
+  .operatorlog-page .filter-container .toolbar-capsule .capsule-indicator {
+    border-radius: 0;
+  }
+
+  .operatorlog-page .table-shell :deep(.el-table) {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-border-color: var(--ef-line, #383838);
+    --el-table-header-bg-color: var(--ef-surface-raised, #1f1f1f);
+    --el-table-header-text-color: var(--ef-ink-muted, #626262);
+    --el-table-text-color: var(--ef-ink-dim, #b3b3b3);
+    --el-table-row-hover-bg-color: rgba(255, 250, 0, 0.06);
+    background: transparent;
+  }
+
+  .operatorlog-page .table-shell :deep(.el-table th.el-table__cell) {
+    height: 46px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ef-signal, #fffa00) !important;
+    background: var(--ef-surface-raised, #1f1f1f) !important;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ef-ink-muted, #626262);
+  }
+
+  .operatorlog-page .table-shell :deep(.el-table td.el-table__cell) {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ef-line, #383838) !important;
+    background: transparent;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    color: var(--ef-ink-dim, #b3b3b3);
+  }
+
+  .operatorlog-page .table-shell :deep(.el-table .cell) {
+    line-height: 1.6;
+  }
+
+  .operatorlog-page .mono-cell {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    color: var(--ef-signal, #fffa00);
+  }
+
+  .operatorlog-page .content-cell {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    color: var(--ef-ink-dim, #b3b3b3);
+  }
+
+  .operatorlog-page .event-type-tag,
+  .operatorlog-page .operator-tag {
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .operatorlog-page .event-type-tag {
+    border-color: var(--ef-line-strong, #626262) !important;
+    color: var(--ef-ink-dim, #b3b3b3) !important;
+  }
+
+  .operatorlog-page .operator-tag {
+    border-color: var(--ef-line, #383838) !important;
+    color: var(--ef-ink, #fafafa) !important;
+  }
+
+  // 级别方角标签：info #2d8fc2 / warn #fc6c00 / error #f74040
+  // 用 ::before + data-ef-level 生成，仅本主题出现，其它主题无任何伪元素内容。
+  .operatorlog-page .event-type-tag::before {
+    content: attr(data-ef-level);
+    display: inline-flex;
+    align-items: center;
+    height: 16px;
+    margin-right: 6px;
+    padding: 0 5px;
+    border-radius: 0;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #141414;
+    background: #2d8fc2;
+  }
+
+  .operatorlog-page .event-type-tag[data-ef-level='WARN']::before {
+    background: #fc6c00;
+  }
+
+  .operatorlog-page .event-type-tag[data-ef-level='ERROR']::before {
+    background: #f74040;
+  }
+
+  .operatorlog-page .log-card-grid .log-card {
+    padding: 16px;
+    border-radius: 0;
+    border: 1px solid var(--ef-line, #383838);
+    border-left: 2px solid var(--ef-signal, #fffa00);
+    background: var(--ef-surface, #141414);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      transform: none;
+      border-color: var(--ef-line-strong, #626262);
+      border-left-color: var(--ef-signal, #fffa00);
+      background: rgba(255, 250, 0, 0.05);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .operatorlog-page .log-card-grid .log-card__timestamp {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ef-signal, #fffa00);
+  }
+
+  .operatorlog-page .log-card-grid .log-card__content {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ef-ink-dim, #b3b3b3);
+  }
+
+  .operatorlog-page .log-card-grid .log-id-tag {
+    border-radius: 0 !important;
+    border-color: var(--ef-signal, #fffa00) !important;
+    background: var(--ef-signal, #fffa00) !important;
+    color: var(--ef-on-signal, #191919) !important;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .operatorlog-page .log-card-grid :deep(.el-tag) {
+    border-radius: 0;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
 </style>

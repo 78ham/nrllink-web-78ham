@@ -95,4 +95,21 @@ export default {
     align-items: center;
   }
 }
+
+// Endfield industrial theme — thin yellow scrollbar
+[data-theme='endfield'] {
+  .scroll-container {
+    :deep(.el-scrollbar__bar.is-horizontal) {
+      height: 4px;
+    }
+
+    :deep(.el-scrollbar__thumb) {
+      background-color: rgba(255, 250, 0, 0.35);
+
+      &:hover {
+        background-color: rgba(255, 250, 0, 0.6);
+      }
+    }
+  }
+}
 </style>

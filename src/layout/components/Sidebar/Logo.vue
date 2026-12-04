@@ -1,5 +1,6 @@
 <template>
   <div class="sidebar-logo-container" :class="{'collapse': collapse}">
+    <span aria-hidden="true" class="ef-logo-marker" />
     <router-link class="sidebar-logo-link" to="/dashboard">
       <img v-if="logourl" :src="logourl" class="sidebar-logo-img" alt="">
       <div v-else class="sidebar-logo-symbol">
@@ -143,6 +144,55 @@ export default {
 
     .sidebar-logo-img {
       max-width: 34px;
+    }
+  }
+}
+
+// Endfield industrial theme — logo bay
+[data-theme='endfield'] {
+  .sidebar-logo-container {
+    background: #000000;
+    border-bottom: 1px solid #383838;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+
+    .ef-logo-marker {
+      position: absolute;
+      left: 14px;
+      top: 11px;
+      width: 18px;
+      height: 3px;
+      background: #fffa00;
+      z-index: 1;
+    }
+
+    .sidebar-logo-symbol {
+      border-radius: 2px;
+      background: #0a0a0a;
+      border: 1px solid #fffa00;
+      color: #fffa00;
+      box-shadow: none;
+    }
+
+    .sidebar-title {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-weight: 800;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fafafa;
+    }
+
+    .sidebar-version {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #626262;
+    }
+
+    &.collapse .ef-logo-marker {
+      display: none;
     }
   }
 }

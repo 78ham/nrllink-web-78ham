@@ -570,4 +570,169 @@ export default {
     }
   }
 }
+
+/* ==========================================================================
+   Endfield 终末地工业 —— 账户参数表（仅 [data-theme='endfield']）
+   参数行 = 等宽大写标签 + 等宽值 + #383838 分隔线；表单规则与接口未改。
+   ========================================================================== */
+
+[data-theme='endfield'] {
+  .profile-account {
+    padding: 0;
+  }
+
+  .profile-account .profile-account-form :deep(.el-form-item) {
+    margin-bottom: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ef-line, #383838);
+  }
+
+  .profile-account .profile-account-form :deep(.el-form-item:last-child) {
+    margin-top: 18px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .profile-account .profile-account-form :deep(.el-form-item__label) {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.8;
+    text-transform: uppercase;
+    color: var(--ef-ink-muted, #626262) !important;
+  }
+
+  .profile-account .static-field {
+    min-height: 32px;
+    padding: 0 2px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--ef-ink, #fafafa);
+  }
+
+  .profile-account .profile-account-form :deep(.el-input__wrapper) {
+    border-radius: 0 !important;
+    background: var(--ef-surface-raised, #1f1f1f) !important;
+    box-shadow: 0 0 0 1px var(--ef-line, #383838) inset !important;
+
+    &:hover {
+      background: #282828 !important;
+      box-shadow: 0 0 0 1px var(--ef-line-strong, #626262) inset !important;
+    }
+
+    &.is-focus {
+      background: #282828 !important;
+      box-shadow: 0 0 0 1px var(--ef-signal, #fffa00) inset !important;
+    }
+  }
+
+  .profile-account .profile-account-form :deep(.el-input__inner) {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    color: var(--ef-ink, #fafafa) !important;
+  }
+
+  .profile-account .profile-account-form :deep(.el-form-item__error) {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #f74040;
+  }
+
+  .profile-account .profile-account-form .profile-submit-btn {
+    min-width: 140px;
+    border-radius: 0;
+    border: 1px solid var(--ef-signal, #fffa00);
+    background: var(--ef-signal, #fffa00);
+    color: var(--ef-on-signal, #191919);
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow: none;
+
+    &:hover,
+    &:focus {
+      border-color: var(--ef-signal-pressed, #eeea00);
+      background: var(--ef-signal-pressed, #eeea00);
+      color: var(--ef-on-signal, #191919);
+    }
+  }
+
+  .profile-account :deep(.el-divider) {
+    background: transparent;
+    border-color: var(--ef-line, #383838);
+  }
+
+  .profile-account :deep(.el-divider--horizontal) {
+    margin: 22px 0 16px;
+    border-top-color: var(--ef-line, #383838);
+  }
+
+  .profile-account :deep(.el-divider__text) {
+    padding: 0 10px 0 0;
+    background: var(--ef-surface, #141414);
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ef-signal, #fffa00);
+  }
+
+  .profile-account .security-section .security-item {
+    padding-left: 14px;
+    border-left: 2px solid var(--ef-line-strong, #626262);
+  }
+
+  .profile-account .security-section .security-item-info h4 {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ef-ink, #fafafa);
+  }
+
+  .profile-account .security-section .security-item-info p,
+  .profile-account .security-section .security-item-info .status-tag {
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--ef-ink-dim, #b3b3b3);
+  }
+
+  .profile-account .security-section :deep(.el-tag) {
+    border-radius: 0;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .profile-account .security-section :deep(.el-table th.el-table__cell) {
+    background: var(--ef-surface-raised, #1f1f1f) !important;
+    border-bottom: 1px solid var(--ef-signal, #fffa00) !important;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ef-ink-muted, #626262);
+  }
+
+  .profile-account .security-section :deep(.el-table td.el-table__cell) {
+    background: transparent;
+    border-bottom: 1px solid var(--ef-line, #383838) !important;
+    font-family: var(--ef-mono, ui-monospace, monospace);
+    font-size: 12px;
+    color: var(--ef-ink-dim, #b3b3b3);
+  }
+}
 </style>

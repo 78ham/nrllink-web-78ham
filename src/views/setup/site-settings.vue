@@ -149,4 +149,134 @@ export default {
  .settings-form { padding:16px; }
  .settings-grid { grid-template-columns:1fr; }
 }
+
+/* ==================================================================
+   Endfield Industrial 主题覆盖（仅 html[data-theme='endfield'] 生效）
+   ================================================================== */
+[data-theme='endfield'] {
+  .site-settings-page {
+    .page-heading {
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--ef-line, #383838);
+    }
+
+    .page-heading h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 0 0 8px;
+      color: var(--ef-ink, #fafafa);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+
+      &::before {
+        content: '01';
+        margin-right: 10px;
+        padding-right: 10px;
+        border-right: 1px solid rgba(255, 250, 0, 0.3);
+        color: var(--ef-signal, #fffa00);
+        font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+    }
+
+    .page-heading p {
+      color: var(--ef-ink-muted, #626262);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .heading-actions :deep(.el-button) {
+      border-radius: 2px;
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      box-shadow: none;
+    }
+
+    .heading-actions :deep(.el-button--primary) {
+      color: var(--ef-on-signal, #191919);
+      background: var(--ef-signal, #fffa00);
+      border-color: var(--ef-signal, #fffa00);
+      font-weight: 700;
+    }
+
+    .heading-actions :deep(.el-button--primary:hover) {
+      color: var(--ef-signal, #fffa00);
+      background: var(--ef-on-signal, #191919);
+      border-color: var(--ef-signal, #fffa00);
+    }
+
+    .heading-actions :deep(.el-button--warning.is-plain) {
+      color: var(--ef-signal, #fffa00);
+      background: rgba(255, 250, 0, 0.06);
+      border-color: rgba(255, 250, 0, 0.45);
+    }
+
+    .settings-form {
+      position: relative;
+      padding: 30px 24px 24px;
+      border: 1px solid var(--ef-line, #383838);
+      border-radius: 0;
+      background: var(--ef-surface, #141414);
+      box-shadow: none;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        pointer-events: none;
+        background-color: #191919;
+        background-image: repeating-linear-gradient(-45deg, #fffa00 0 6px, transparent 6px 12px);
+      }
+    }
+
+    .settings-form :deep(.el-form-item) {
+      margin-bottom: 18px;
+    }
+
+    .settings-form :deep(.el-form-item__label) {
+      padding-bottom: 6px;
+      color: var(--ef-ink-muted, #626262);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .settings-form :deep(.el-input__wrapper),
+    .settings-form :deep(.el-textarea__inner),
+    .settings-form :deep(.el-select__wrapper) {
+      border-radius: 0;
+      background: var(--ef-surface-raised, #1f1f1f);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .settings-form :deep(.el-input__wrapper.is-focus),
+    .settings-form :deep(.el-select__wrapper.is-focused),
+    .settings-form :deep(.el-textarea__inner:focus) {
+      box-shadow: inset 0 0 0 1px var(--ef-signal, #fffa00);
+    }
+
+    .settings-form :deep(.el-input__inner),
+    .settings-form :deep(.el-textarea__inner) {
+      color: var(--ef-ink, #fafafa);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+  }
+}
 </style>

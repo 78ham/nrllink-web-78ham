@@ -136,21 +136,21 @@
             highlight-current-row
             style="width: 100%"
           >
-            <el-table-column prop="id" label="ID" width="80" align="center" />
+            <el-table-column prop="id" label="ID" width="80" align="center" class-name="ef-mono" />
             <el-table-column prop="name" :label="$t('bm.configName')" min-width="140" align="center" />
-            <el-table-column :label="$t('bm.serverAddr')" min-width="180" align="center">
+            <el-table-column :label="$t('bm.serverAddr')" min-width="180" align="center" class-name="ef-mono">
               <template #default="{ row }">
                 <span>{{ row.server_address }}:{{ row.server_port }}</span>
               </template>
             </el-table-column>
-            <el-table-column prop="callsign" :label="$t('bm.callsign')" width="120" align="center" />
-            <el-table-column prop="dmrid" :label="$t('bm.dmrid')" width="120" align="center" />
-            <el-table-column :label="$t('bm.defaultTG')" width="130" align="center">
+            <el-table-column prop="callsign" :label="$t('bm.callsign')" width="120" align="center" class-name="ef-mono" />
+            <el-table-column prop="dmrid" :label="$t('bm.dmrid')" width="120" align="center" class-name="ef-mono" />
+            <el-table-column :label="$t('bm.defaultTG')" width="130" align="center" class-name="ef-mono">
               <template #default="{ row }">
                 <span>TG {{ row.default_tg }} (TS{{ row.timeslot }})</span>
               </template>
             </el-table-column>
-            <el-table-column prop="heartbeat_interval" :label="$t('bm.heartbeat')" width="120" align="center">
+            <el-table-column prop="heartbeat_interval" :label="$t('bm.heartbeat')" width="120" align="center" class-name="ef-mono">
               <template #default="{ row }">
                 <span>{{ row.heartbeat_interval }}s</span>
               </template>
@@ -669,6 +669,327 @@ export default {
           padding: 10px;
         }
       }
+    }
+  }
+}
+
+/* ==========================================================================
+   Endfield 终末地工业主题 —— BM 网络桥接页
+   全部规则包在 [data-theme='endfield'] 内，其余主题不受影响。
+   ========================================================================== */
+
+[data-theme='endfield'] {
+  $ef-signal: var(--ef-signal, #fffa00);
+  $ef-signal-pressed: var(--ef-signal-pressed, #eeea00);
+  $ef-on-signal: var(--ef-on-signal, #191919);
+  $ef-ink: var(--ef-ink, #fafafa);
+  $ef-ink-dim: var(--ef-ink-dim, #b3b3b3);
+  $ef-ink-muted: var(--ef-ink-muted, #626262);
+  $ef-line: var(--ef-line, #383838);
+  $ef-line-strong: var(--ef-line-strong, #626262);
+  $ef-surface: var(--ef-surface, #141414);
+  $ef-surface-raised: var(--ef-surface-raised, #1f1f1f);
+  $ef-mono: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+  $ef-success: #00d872;
+  $ef-danger: #f74040;
+  $ef-header: #0f0f0f;
+  $ef-hover: rgba(255, 250, 0, 0.06);
+  $ef-current: rgba(255, 250, 0, 0.08);
+
+  .bm-network-page {
+    // ---------- 页头 ----------
+    .bm-header-card {
+      position: relative;
+      background: #{$ef-surface};
+      border: 1px solid #{$ef-line};
+      border-radius: 2px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      padding: 18px 24px;
+
+      h2 {
+        font-family: #{$ef-mono};
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: #{$ef-ink};
+      }
+
+      .bm-header-subtitle {
+        font-family: #{$ef-mono};
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #{$ef-ink-muted};
+      }
+    }
+
+    // ---------- 桥接控制台 ----------
+    .bm-bridge-panel {
+      position: relative;
+      background: #{$ef-surface};
+      border: 1px solid #{$ef-line};
+      border-radius: 2px;
+      padding-top: 24px;
+
+      // 顶部 3px 警示斜纹
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: repeating-linear-gradient(-45deg, #fffa00 0 9px, #101010 9px 18px);
+        opacity: 0.85;
+        pointer-events: none;
+      }
+
+      .panel-header h3 {
+        font-family: #{$ef-mono};
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #{$ef-ink};
+      }
+
+      .bridge-status-badge {
+        border-radius: 0;
+        font-family: #{$ef-mono};
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+
+        &.el-tag--success {
+          color: #{$ef-success} !important;
+          border-color: rgba(0, 216, 114, 0.55) !important;
+          background: rgba(0, 216, 114, 0.1) !important;
+
+          &::before {
+            content: '';
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 6px;
+            background: #{$ef-success};
+            box-shadow: 0 0 6px rgba(0, 216, 114, 0.6);
+          }
+        }
+
+        &.el-tag--danger {
+          color: #{$ef-danger} !important;
+          border-color: rgba(247, 64, 64, 0.55) !important;
+          background: rgba(247, 64, 64, 0.1) !important;
+
+          &::before {
+            content: '';
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 6px;
+            background: #{$ef-danger};
+          }
+        }
+
+        &.el-tag--info {
+          color: #{$ef-ink-muted} !important;
+          border-color: rgba(98, 98, 98, 0.6) !important;
+          background: rgba(98, 98, 98, 0.12) !important;
+
+          &::before {
+            content: '';
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 6px;
+            background: #{$ef-ink-muted};
+          }
+        }
+      }
+
+      .selector-item {
+        label {
+          font-family: #{$ef-mono};
+          font-size: 10px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #{$ef-ink-muted};
+        }
+
+        :deep(.el-select__wrapper) {
+          border-radius: 0 !important;
+          background: #{$ef-surface-raised} !important;
+          box-shadow: 0 0 0 1px #{$ef-line} inset !important;
+
+          &:hover {
+            box-shadow: 0 0 0 1px #{$ef-line-strong} inset !important;
+          }
+
+          &.is-focus {
+            box-shadow: 0 0 0 1px #{$ef-signal} inset !important;
+          }
+        }
+
+        :deep(.el-select__selected-item) {
+          font-family: #{$ef-mono};
+          letter-spacing: 0.02em;
+        }
+      }
+
+      .bridge-action-btns .action-btn {
+        border-radius: 0;
+        font-family: #{$ef-mono};
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      // 实时指标：等宽读数
+      .metric-card {
+        background: #{$ef-header};
+        border: 1px solid #{$ef-line};
+        border-radius: 0;
+        padding: 12px 16px;
+
+        .metric-label {
+          font-family: #{$ef-mono};
+          font-size: 10px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #{$ef-ink-muted};
+        }
+
+        .metric-val {
+          font-family: #{$ef-mono};
+          font-size: 22px;
+          font-weight: 700;
+          font-variant-numeric: tabular-nums;
+          color: #{$ef-signal};
+
+          &.text-sm {
+            font-family: #{$ef-mono};
+            font-size: 13px;
+            font-weight: 400;
+            color: #{$ef-ink-dim};
+          }
+        }
+      }
+    }
+
+    // ---------- 配置列表 ----------
+    .bm-network-list-section {
+      background: #{$ef-surface};
+      border: 1px solid #{$ef-line};
+      border-radius: 2px;
+
+      .section-toolbar h3 {
+        font-family: #{$ef-mono};
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #{$ef-ink};
+      }
+
+      .add-network-btn {
+        border-radius: 0;
+        background: #{$ef-signal} !important;
+        border-color: #{$ef-signal} !important;
+        color: #{$ef-on-signal} !important;
+        font-family: #{$ef-mono};
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+
+        &:hover,
+        &:focus {
+          background: #{$ef-signal-pressed} !important;
+          border-color: #{$ef-signal-pressed} !important;
+          color: #{$ef-on-signal} !important;
+        }
+      }
+
+      :deep(.el-table) {
+        --el-table-border-color: #{$ef-line};
+        --el-table-header-bg-color: #{$ef-header};
+        --el-table-tr-bg-color: #{$ef-surface-raised};
+        --el-table-row-hover-bg-color: #{$ef-hover};
+        --el-table-header-text-color: #{$ef-signal};
+        --el-table-text-color: #{$ef-ink};
+        --el-table-current-row-bg-color: #{$ef-current};
+        background-color: transparent;
+      }
+
+      :deep(.el-table th.el-table__cell) {
+        background: #{$ef-header} !important;
+        color: #{$ef-signal} !important;
+        font-family: #{$ef-mono};
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        border-bottom: 1px solid #{$ef-line-strong} !important;
+        height: 42px;
+      }
+
+      :deep(.el-table td.el-table__cell) {
+        background: transparent;
+        border-bottom: 1px solid #{$ef-line};
+        padding: 6px 0;
+        font-size: 12.5px;
+        color: #{$ef-ink};
+      }
+
+      :deep(.el-table tr:hover > td.el-table__cell) {
+        background: #{$ef-hover} !important;
+      }
+
+      :deep(.el-table tr.current-row > td.el-table__cell) {
+        background: #{$ef-current} !important;
+      }
+
+      :deep(.el-table tr.current-row > td.el-table__cell:first-child) {
+        box-shadow: inset 2px 0 0 0 #{$ef-signal};
+      }
+
+      :deep(.el-table td.ef-mono) {
+        font-family: #{$ef-mono};
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.03em;
+      }
+
+      :deep(.el-button) {
+        border-radius: 0;
+        font-family: #{$ef-mono};
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+    }
+
+    // ---------- 配置弹窗 ----------
+    :deep(.el-dialog .el-button) {
+      border-radius: 0;
+      font-family: #{$ef-mono};
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    :deep(.el-dialog .el-button--primary) {
+      background: #{$ef-signal} !important;
+      border-color: #{$ef-signal} !important;
+      color: #{$ef-on-signal} !important;
+
+      &:hover,
+      &:focus {
+        background: #{$ef-signal-pressed} !important;
+        border-color: #{$ef-signal-pressed} !important;
+        color: #{$ef-on-signal} !important;
+      }
+    }
+
+    :deep(.el-dialog .el-input__inner) {
+      font-family: #{$ef-mono};
+      font-variant-numeric: tabular-nums;
     }
   }
 }

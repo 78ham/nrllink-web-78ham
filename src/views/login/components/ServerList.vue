@@ -203,4 +203,63 @@ export default {
     }
   }
 }
+
+/* ENDFIELD INDUSTRIAL — 仅 [data-theme='endfield'] */
+[data-theme='endfield'] .server-list-component {
+  border-radius: 2px;
+  background: var(--ef-surface, #141414);
+  border: 1px solid var(--ef-line, #383838);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  .server-item {
+    position: relative;
+    border-radius: 2px;
+    background: var(--ef-surface-raised, #1f1f1f);
+    border: 1px solid var(--ef-line, #383838);
+    padding-left: 24px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 15px;
+      width: 6px;
+      height: 6px;
+      background: #00d872;
+      box-shadow: 0 0 0 3px rgba(0, 216, 114, 0.18);
+    }
+
+    &:hover {
+      background: rgba(255, 250, 0, 0.08);
+      border-color: var(--ef-signal, #fffa00);
+    }
+  }
+
+  .server-name {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ef-ink, #fafafa);
+  }
+
+  .server-host {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ef-ink-muted, #626262);
+  }
+
+  .server-online {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    color: #00d872;
+  }
+
+  .server-peak {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    color: var(--ef-ink-dim, #b3b3b3);
+  }
+}
 </style>

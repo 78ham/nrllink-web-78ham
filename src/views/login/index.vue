@@ -1,5 +1,7 @@
 <template>
   <div class="login-container">
+    <p class="ef-ghost-text ef-ghost-left" aria-hidden="true">NRL</p>
+    <p class="ef-ghost-text ef-ghost-right" aria-hidden="true">ACCESS</p>
     <div ref="topbar" class="topbar" :class="{ 'topbar-stacked': topbarStacked }">
       <div ref="brandBlock" class="brand-block">
         <img :src="logo_url || '/images/logo.png'" alt="Logo" class="topbar-logo">

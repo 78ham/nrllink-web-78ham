@@ -244,4 +244,226 @@ export default {
   }
 }
 
+/* ==========================================================================
+   Endfield 终末地工业主题 —— AT 指令终端
+   仅 [data-theme='endfield'] 生效；不改动指令逻辑与校验。
+   ========================================================================== */
+
+$ef-mono-at: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+
+// 对话框外壳（el-dialog 元素不在本组件作用域内，用 :global + 主题祖先约束）
+:global([data-theme='endfield'] .device-at-dialog.el-dialog) {
+  background: #000000 !important;
+  border: 1px solid var(--ef-line, #383838);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+:global([data-theme='endfield'] .device-at-dialog .el-dialog__header) {
+  border-bottom: 1px solid var(--ef-line, #383838);
+  margin-right: 0;
+  padding-bottom: 14px;
+}
+
+:global([data-theme='endfield'] .device-at-dialog .el-dialog__title) {
+  color: var(--ef-signal, #fffa00) !important;
+  font-family: #{$ef-mono-at};
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+:global([data-theme='endfield'] .device-at-dialog .el-dialog__headerbtn .el-dialog__close) {
+  color: var(--ef-ink-muted, #626262);
+
+  &:hover {
+    color: var(--ef-signal, #fffa00);
+  }
+}
+
+:global([data-theme='endfield'] .device-at-dialog .el-dialog__footer) {
+  border-top: 1px solid var(--ef-line, #383838);
+}
+
+:global([data-theme='endfield'] .device-at-dialog .dialog-footer .el-button) {
+  border-radius: 0;
+  font-family: #{$ef-mono-at};
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme='endfield'] {
+  $ef-signal: var(--ef-signal, #fffa00);
+  $ef-signal-pressed: var(--ef-signal-pressed, #eeea00);
+  $ef-on-signal: var(--ef-on-signal, #191919);
+  $ef-ink: var(--ef-ink, #fafafa);
+  $ef-ink-dim: var(--ef-ink-dim, #b3b3b3);
+  $ef-ink-muted: var(--ef-ink-muted, #626262);
+  $ef-line: var(--ef-line, #383838);
+  $ef-line-strong: var(--ef-line-strong, #626262);
+  $ef-mono: $ef-mono-at;
+  $ef-green: #00d872;
+  $ef-header: #0f0f0f;
+
+  .device-at-form {
+    position: relative;
+    font-family: #{$ef-mono};
+    counter-reset: ef-at-line;
+
+    // 表单标签：等宽大写命令风格
+    :deep(.el-form-item__label) {
+      font-family: #{$ef-mono};
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #{$ef-signal};
+    }
+
+    // 输入读数：等宽绿字（终端回显）
+    :deep(.el-input__wrapper),
+    :deep(.el-select__wrapper) {
+      border-radius: 0;
+      background: #0a0a0a;
+      box-shadow: 0 0 0 1px #{$ef-line} inset;
+    }
+
+    :deep(.el-input__inner) {
+      font-family: #{$ef-mono};
+      font-variant-numeric: tabular-nums;
+      color: #{$ef-green};
+      letter-spacing: 0.02em;
+    }
+
+    :deep(.el-select__selected-item),
+    :deep(.el-select__placeholder) {
+      font-family: #{$ef-mono};
+      color: #{$ef-green};
+    }
+
+    :deep(.el-input__inner::placeholder) {
+      color: #{$ef-ink-muted};
+    }
+  }
+
+  // 系统版本行：终端提示符
+  .device-at-version {
+    display: inline-flex;
+    align-items: center;
+    font-family: #{$ef-mono};
+    font-variant-numeric: tabular-nums;
+    color: #{$ef-green};
+    letter-spacing: 0.02em;
+
+    &::before {
+      content: 'SYS>';
+      margin-right: 8px;
+      color: #{$ef-signal};
+      font-weight: 700;
+    }
+  }
+
+  // 折叠面板：等宽大写分区
+  .device-at-collapse {
+    border-top: 1px solid #{$ef-line};
+    border-bottom: 1px solid #{$ef-line};
+
+    :deep(.el-collapse-item__header) {
+      background: #{$ef-header};
+      border-bottom: 1px solid #{$ef-line};
+      border-top: 1px solid #{$ef-line};
+      color: #{$ef-ink-dim};
+      font-family: #{$ef-mono};
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    :deep(.el-collapse-item__header.is-active) {
+      color: #{$ef-signal};
+      box-shadow: inset 2px 0 0 0 #{$ef-signal};
+    }
+
+    :deep(.el-collapse-item__wrap) {
+      background: transparent;
+      border-bottom: 1px solid #{$ef-line};
+    }
+  }
+
+  // 指令行号：CSS 计数器，纯展示
+  .device-at-form .at-form-item {
+    counter-increment: ef-at-line;
+
+    &::before {
+      content: counter(ef-at-line, decimal-leading-zero);
+      min-width: 26px;
+      padding-top: 6px;
+      font-family: #{$ef-mono};
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: #{$ef-ink-muted};
+      flex-shrink: 0;
+    }
+  }
+
+  .at-control-row .at-exec-btn {
+    border-radius: 0;
+    background: #{$ef-signal} !important;
+    border-color: #{$ef-signal} !important;
+    color: #{$ef-on-signal} !important;
+    font-family: #{$ef-mono};
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus {
+      background: #{$ef-signal-pressed} !important;
+      border-color: #{$ef-signal-pressed} !important;
+      color: #{$ef-on-signal} !important;
+    }
+  }
+
+  .at-readme-hint {
+    font-family: #{$ef-mono};
+    color: #{$ef-ink-muted};
+  }
+
+  // 自定义指令行：黄色 > 提示符
+  .custom-at-row {
+    &::before {
+      content: '>';
+      color: #{$ef-signal};
+      font-family: #{$ef-mono};
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .custom-at-eq {
+      font-family: #{$ef-mono};
+      color: #{$ef-ink-dim};
+    }
+  }
+
+  .custom-at-row .el-button {
+    border-radius: 0;
+    background: #{$ef-signal} !important;
+    border-color: #{$ef-signal} !important;
+    color: #{$ef-on-signal} !important;
+    font-family: #{$ef-mono};
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus {
+      background: #{$ef-signal-pressed} !important;
+      border-color: #{$ef-signal-pressed} !important;
+      color: #{$ef-on-signal} !important;
+    }
+  }
+}
 </style>

@@ -76,6 +76,16 @@
 import { getToken } from '@/utils/auth'
 import { Grid, Microphone, Bell, Connection } from '@element-plus/icons-vue'
 
+// 终末地工业主题的监控配色（只走 CSS 变量，其它主题保持原有写死值）
+const ENDFIELD_MONITOR_PALETTE = {
+  signal: '#fffa00',
+  ok: '#00d872',
+  warn: '#fc6c00',
+  danger: '#f74040',
+  info: '#2d8fc2',
+  line: '#383838'
+}
+
 export default {
   name: 'RealtimeMonitorPanel',
   components: {
@@ -142,6 +152,15 @@ export default {
     this.destroyCallMonitor()
   },
   methods: {
+    // 主题判断：只有 data-theme='endfield' 时返回工业配色，其它主题返回 null，
+    // 于是原有写死颜色（#10b981 / rgba(16,185,129,...)）完全不变。
+    isEndfieldTheme() {
+      return typeof document !== 'undefined' && document.documentElement.dataset.theme === 'endfield'
+    },
+    // 供外部/后续可视化（canvas、SVG）取用的监控配色入口；当前渲染只走 CSS 变量。
+    monitorPalette() {
+      return this.isEndfieldTheme() ? { ...ENDFIELD_MONITOR_PALETTE } : null
+    },
     emitStatsChange() {
       this.$emit('stats-change', {
         totalSubs: this.totalSubs,
@@ -742,6 +761,295 @@ export default {
     grid-area: time;
     white-space: nowrap;
     justify-self: end;
+  }
+}
+</style>
+
+<style lang="scss">
+// ===========================================================================
+// 终末地工业（endfield）作战监控台 —— 全部规则包在 [data-theme='endfield'] 内。
+// 组件本身没有 canvas / SVG，只有 el-icon(SVG) 与 CSS 状态灯：写死的
+// #10b981 / rgba(16,185,129,...) 一律只在主题块内覆盖，其它主题原样保留。
+// ===========================================================================
+$ef-signal: #fffa00;
+$ef-ok: #00d872;
+$ef-warn: #fc6c00;
+$ef-danger: #f74040;
+$ef-line: #383838;
+$ef-mono: 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+
+[data-theme='endfield'] {
+  .realtime-monitor-panel {
+    --ef-signal: #{$ef-signal};
+    --ef-ok: #{$ef-ok};
+    --ef-warn: #{$ef-warn};
+    --ef-danger: #{$ef-danger};
+    --ef-line: #{$ef-line};
+    --ef-mono: #{$ef-mono};
+  }
+
+  // ---- 容器：卡片方角 + 硬边阴影 -----------------------------------------
+  .realtime-monitor-panel .monitor-card {
+    border-radius: 0;
+    border-color: var(--ef-line);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+    padding: 16px 18px;
+  }
+
+  .realtime-monitor-panel .monitor-header {
+    border-bottom: 1px solid var(--ef-line);
+    padding-bottom: 12px;
+  }
+
+  .realtime-monitor-panel .monitor-header h4 {
+    font-family: var(--ef-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $ef-signal;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      margin-right: 8px;
+      vertical-align: -1px;
+      background: $ef-signal;
+    }
+  }
+
+  // ---- 顶部读数：胶囊 → 方角等宽读数 --------------------------------------
+  .realtime-monitor-panel .monitor-stats-inline {
+    gap: 6px;
+  }
+
+  .realtime-monitor-panel .stat-item {
+    border-radius: 0;
+    border-color: var(--ef-line);
+    background: #1f1f1f;
+    padding: 3px 7px;
+    font-family: var(--ef-mono);
+  }
+
+  .realtime-monitor-panel .stat-item strong {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // ---- 状态灯：写死的绿色 → 方角黄/绿/红指示灯 ----------------------------
+  .realtime-monitor-panel .stat-item::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 0;
+    flex: 0 0 auto;
+    background: #626262;
+    box-shadow: none;
+  }
+
+  .realtime-monitor-panel .stat-item.online::before {
+    background: $ef-ok;
+    animation: efMonitorLamp 1.4s steps(1, end) infinite;
+  }
+
+  .realtime-monitor-panel .stat-item.online .el-icon {
+    color: $ef-ok;
+  }
+
+  // ---- 房间卡：方角 + 左侧信号条（黄/绿/红） ------------------------------
+  .realtime-monitor-panel .monitor-room-button {
+    --room-lamp: #626262;
+    position: relative;
+    border-radius: 0;
+    border-color: var(--ef-line);
+    background: #1a1a1a;
+    padding-left: 18px;
+    // 右上切角：mask 挖角，保留硬边阴影
+    -webkit-mask:
+      conic-gradient(from -45deg at 100% 0, #0000 0deg, #000 0deg 360deg),
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: source-in;
+    mask:
+      conic-gradient(from -45deg at 100% 0, #0000 0deg, #000 0deg 360deg),
+      linear-gradient(#000 0 0);
+    mask-composite: intersect;
+
+    &:hover {
+      border-color: rgba(255, 250, 0, 0.45);
+      background: #222222;
+    }
+
+    // 信号条
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--room-lamp);
+    }
+
+    &.active {
+      --room-lamp: #{$ef-signal};
+      border-color: rgba(255, 250, 0, 0.55);
+      background: rgba(255, 250, 0, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(255, 250, 0, 0.3);
+    }
+
+    &.speaking {
+      --room-lamp: #{$ef-ok};
+      border-color: rgba(0, 216, 114, 0.65);
+      animation-name: efSpeakingPulse;
+    }
+
+    &.multi-speakers.speaking {
+      --room-lamp: #{$ef-warn};
+      border-color: rgba(252, 108, 0, 0.65);
+    }
+  }
+
+  .realtime-monitor-panel .room-title {
+    font-family: var(--ef-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .realtime-monitor-panel .room-caller {
+    font-family: var(--ef-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: $ef-signal;
+  }
+
+  .realtime-monitor-panel .room-idle {
+    font-family: var(--ef-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #626262;
+  }
+
+  // ---- 通话记录表：方角行 + 等宽数字 --------------------------------------
+  .realtime-monitor-panel .recent-call-panel {
+    border-top-color: var(--ef-line);
+  }
+
+  .realtime-monitor-panel .section-title {
+    font-family: var(--ef-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b3b3b3;
+  }
+
+  .realtime-monitor-panel .recent-call-head {
+    font-family: var(--ef-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #626262;
+    border-bottom: 1px solid var(--ef-line);
+  }
+
+  .realtime-monitor-panel .recent-call-item {
+    --row-lamp: #626262;
+    position: relative;
+    border-radius: 0;
+    border-color: var(--ef-line);
+    background: #1a1a1a;
+    padding-left: 18px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--row-lamp);
+    }
+
+    &:hover {
+      transform: none;
+      border-color: rgba(255, 250, 0, 0.35);
+    }
+
+    &.active {
+      --row-lamp: #{$ef-ok};
+      border-color: rgba(0, 216, 114, 0.6);
+      animation-name: efSpeakingPulse;
+    }
+  }
+
+  .realtime-monitor-panel .recent-room {
+    font-family: var(--ef-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .realtime-monitor-panel .recent-caller {
+    font-family: var(--ef-mono);
+    color: $ef-signal;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .realtime-monitor-panel .recent-duration {
+    font-family: var(--ef-mono);
+    color: #fafafa;
+    letter-spacing: 0.04em;
+  }
+
+  .realtime-monitor-panel .recent-time,
+  .realtime-monitor-panel .empty-state {
+    font-family: var(--ef-mono);
+    color: #b3b3b3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // ---- 滚动条：去渐变，改方角黄色 ----------------------------------------
+  .realtime-monitor-panel:hover .recent-call-list::-webkit-scrollbar-thumb,
+  .realtime-monitor-panel:focus-within .recent-call-list::-webkit-scrollbar-thumb {
+    background: $ef-signal;
+    border-radius: 0;
+  }
+
+  @keyframes efSpeakingPulse {
+    0%,
+    100% {
+      box-shadow: inset 0 0 0 1px rgba(0, 216, 114, 0.3);
+    }
+
+    50% {
+      box-shadow: inset 0 0 0 1px rgba(0, 216, 114, 0.85), 0 0 12px rgba(0, 216, 114, 0.2);
+    }
+  }
+
+  @keyframes efMonitorLamp {
+    0%,
+    60% {
+      opacity: 1;
+    }
+
+    61%,
+    100% {
+      opacity: 0.3;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .realtime-monitor-panel .stat-item.online::before,
+    .realtime-monitor-panel .monitor-room-button.speaking,
+    .realtime-monitor-panel .recent-call-item.active {
+      animation: none;
+    }
   }
 }
 </style>

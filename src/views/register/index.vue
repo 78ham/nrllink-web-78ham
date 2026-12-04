@@ -450,6 +450,56 @@ body,
     border-radius: 12px;
   }
 }
+
+/* ENDFIELD INDUSTRIAL — 注册页全局覆盖（仅 [data-theme='endfield']） */
+html[data-theme='endfield'],
+html[data-theme='endfield'] body,
+html[data-theme='endfield'] #app {
+  background: var(--ef-surface, #141414);
+}
+
+html[data-theme='endfield'] .register-container {
+  .el-form-item.el-form-item {
+    border-radius: 2px !important;
+    background: var(--ef-surface-raised, #1f1f1f) !important;
+    border: 1px solid var(--ef-line, #383838) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: var(--ef-line-strong, #626262) !important;
+      box-shadow: none;
+    }
+
+    &:focus-within {
+      border-color: var(--ef-signal, #fffa00) !important;
+      box-shadow: 0 0 0 1px rgba(255, 250, 0, 0.35) inset !important;
+    }
+  }
+
+  &.embedded .el-form-item.el-form-item {
+    border-radius: 2px !important;
+  }
+
+    .el-form-item__label {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ef-ink-muted, #626262);
+    }
+
+    .el-input__inner,
+    .el-textarea__inner {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      letter-spacing: 0.02em;
+      caret-color: var(--ef-signal, #fffa00);
+    }
+
+    .el-button {
+      border-radius: 2px;
+    }
+}
 </style>
 
 <style lang="scss" scoped>
@@ -825,6 +875,199 @@ body,
           font-size: 14px;
         }
       }
+    }
+  }
+}
+
+/* ==========================================================================
+   ENDFIELD INDUSTRIAL — 注册页（仅 [data-theme='endfield']）
+   ========================================================================== */
+
+[data-theme='endfield'] .register-container {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 250, 0, 0.06) 1px, transparent 0) 0 0 / 28px 28px,
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 128px 128px,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 128px 128px,
+    var(--ef-surface, #141414);
+
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  .login-form-card {
+    position: relative;
+    border-radius: 0;
+    background: var(--ef-surface, #141414);
+    border: 1px solid var(--ef-line, #383838);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+    clip-path: polygon(0 0, calc(100% - var(--ef-cut-lg, 16px)) 0, 100% var(--ef-cut-lg, 16px), 100% 100%, var(--ef-cut-lg, 16px) 100%, 0 calc(100% - var(--ef-cut-lg, 16px)));
+
+    /* 四角括号 */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 14px;
+      height: 14px;
+      border-top: 2px solid var(--ef-signal, #fffa00);
+      border-left: 2px solid var(--ef-signal, #fffa00);
+      pointer-events: none;
+    }
+  }
+
+  .title-container {
+    text-align: left;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ef-line, #383838);
+    margin-bottom: 18px;
+
+    .title {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--ef-ink, #fafafa);
+
+      /* 编号 */
+      &::before {
+        content: 'REG-01';
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: var(--ef-signal, #fffa00);
+        margin-bottom: 6px;
+      }
+    }
+
+    .subtitle {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ef-ink-muted, #626262);
+      opacity: 1;
+    }
+
+    .back-link {
+      position: static;
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ef-signal, #fffa00);
+      border-bottom: 1px solid rgba(255, 250, 0, 0.4);
+      padding-bottom: 2px;
+
+      &:hover {
+        color: var(--ef-ink, #fafafa);
+        border-bottom-color: var(--ef-ink, #fafafa);
+      }
+    }
+  }
+
+  .register-form {
+    counter-reset: ef-field;
+  }
+
+  /* 字段编号（纯 CSS，不改模板） */
+  :deep(.register-form > .el-form-item .el-form-item__label)::before,
+  :deep(.form-grid .el-form-item .el-form-item__label)::before {
+    counter-increment: ef-field;
+    content: counter(ef-field, decimal-leading-zero) ' / ';
+    color: var(--ef-signal, #fffa00);
+    letter-spacing: 0.14em;
+  }
+
+  .upload-inner {
+    border-radius: 2px;
+    border: 1px dashed var(--ef-line-strong, #626262);
+    background: var(--ef-surface-raised, #1f1f1f);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: repeating-linear-gradient(135deg, var(--ef-signal, #fffa00) 0 8px, transparent 8px 16px);
+      opacity: 0.7;
+    }
+  }
+
+  .upload-title {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .upload-meta {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ef-ink-muted, #626262);
+  }
+
+  .upload-button {
+    border-radius: 2px;
+    border: 1px solid var(--ef-line-strong, #626262);
+    background: transparent;
+    color: var(--ef-ink, #fafafa);
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    &:hover {
+      border-color: var(--ef-signal, #fffa00);
+      background: var(--ef-signal, #fffa00);
+      color: var(--ef-on-signal, #191919);
+    }
+  }
+
+  .register-button {
+    border-radius: 2px !important;
+    background: var(--ef-signal, #fffa00) !important;
+    color: var(--ef-on-signal, #191919) !important;
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: none !important;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: none;
+      background: var(--ef-signal-pressed, #eeea00) !important;
+      box-shadow: 0 0 0 3px rgba(255, 250, 0, 0.2) !important;
+    }
+  }
+
+  /* 内嵌（登录弹窗）模式 */
+  &.embedded {
+    background: transparent;
+
+    .login-form-card {
+      clip-path: none;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .el-form-item {
+      border-radius: 2px !important;
     }
   }
 }

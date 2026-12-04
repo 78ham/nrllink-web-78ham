@@ -28,7 +28,7 @@
       </button>
 
       <el-dropdown class="theme-picker-container right-menu-item hover-effect" trigger="click" popper-class="platform-theme-user-dropdown">
-        <div class="theme-trigger" :aria-label="$t('navbar.theme')">
+        <div class="theme-trigger" :class="{ 'is-endfield': platformThemeKey === 'endfield' }" :aria-label="$t('navbar.theme')">
           <span class="theme-icon">{{ currentTheme.icon }}</span>
           <span class="theme-name">{{ currentTheme.name }}</span>
         </div>
@@ -224,6 +224,45 @@ export default {
 
   a {
     text-decoration: none;
+  }
+}
+
+// Endfield industrial theme — teleported dropdowns (theme + avatar)
+[data-theme='endfield'] .platform-theme-user-dropdown {
+  border: 1px solid #383838 !important;
+  border-radius: 0 !important;
+  background: #141414 !important;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6) !important;
+
+  .el-dropdown-menu {
+    padding: 4px;
+  }
+
+  .el-dropdown-menu__item {
+    border-radius: 0;
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b3b3b3 !important;
+
+    &:not(.is-disabled):hover,
+    &:not(.is-disabled):focus {
+      background: rgba(255, 250, 0, 0.1) !important;
+      color: #fffa00 !important;
+      transform: none;
+      box-shadow: inset 2px 0 0 #fffa00;
+    }
+  }
+
+  .el-dropdown-menu__item--divided {
+    border-top: 1px solid #383838 !important;
+  }
+
+  .el-popper__arrow::before {
+    background: #141414 !important;
+    border-color: #383838 !important;
   }
 }
 </style>
@@ -440,6 +479,111 @@ export default {
         display: none;
       }
     }
+  }
+}
+
+// Endfield industrial theme — top command bar
+[data-theme='endfield'] {
+  .navbar {
+    background: #0a0a0a !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid #383838;
+    box-shadow: none;
+
+    // 3px diagonal hazard strip along the bottom edge
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: repeating-linear-gradient(135deg, #fffa00 0 5px, #1f1f1f 5px 10px);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .hamburger-container {
+      border-radius: 2px;
+      border: 1px solid #383838;
+      align-self: center;
+      height: 34px;
+      margin: 0 2px;
+
+      &:hover {
+        background: rgba(255, 250, 0, 0.08);
+        border-color: rgba(255, 250, 0, 0.55);
+      }
+    }
+
+    .right-menu {
+      .lang-toggle,
+      .expire-toggle,
+      .theme-picker-container .theme-trigger {
+        border-radius: 2px;
+        border: 1px solid #383838;
+        background: #141414;
+        font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+
+        &:hover {
+          border-color: rgba(255, 250, 0, 0.55);
+          color: #fffa00;
+          background: rgba(255, 250, 0, 0.08);
+        }
+      }
+
+      .expire-toggle {
+        &.expire-toggle--warning {
+          color: #fc6c00;
+          border-color: rgba(252, 108, 0, 0.5);
+          background: rgba(252, 108, 0, 0.12);
+        }
+
+        &.expire-toggle--danger {
+          color: #f74040;
+          border-color: rgba(247, 64, 64, 0.5);
+          background: rgba(247, 64, 64, 0.12);
+        }
+      }
+
+      .theme-picker-container .theme-trigger {
+        .theme-name {
+          font-size: 12px;
+        }
+
+        // active endfield trigger: signal yellow
+        &.is-endfield {
+          border-color: rgba(255, 250, 0, 0.55);
+          background: rgba(255, 250, 0, 0.1);
+
+          .theme-icon,
+          .theme-name {
+            color: #fffa00;
+          }
+        }
+      }
+
+      .avatar-container .avatar-wrapper .user-avatar {
+        border-radius: 2px;
+        border: 1px solid #383838;
+
+        &:hover {
+          border-color: #fffa00;
+        }
+      }
+    }
+  }
+
+  .mobile-page-title {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fffa00;
   }
 }
 </style>

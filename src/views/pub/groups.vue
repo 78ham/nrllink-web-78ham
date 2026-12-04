@@ -558,4 +558,238 @@ export default {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* ==========================================================================
+   Endfield 终末地工业主题 —— 分组页（编组卡）
+   全部规则包在 [data-theme='endfield'] 内，其余主题不受影响。
+   卡片左上编号为 CSS 计数器，纯展示。
+   ========================================================================== */
+
+[data-theme='endfield'] {
+  $ef-signal: var(--ef-signal, #fffa00);
+  $ef-signal-pressed: var(--ef-signal-pressed, #eeea00);
+  $ef-on-signal: var(--ef-on-signal, #191919);
+  $ef-ink: var(--ef-ink, #fafafa);
+  $ef-ink-dim: var(--ef-ink-dim, #b3b3b3);
+  $ef-ink-muted: var(--ef-ink-muted, #626262);
+  $ef-line: var(--ef-line, #383838);
+  $ef-line-strong: var(--ef-line-strong, #626262);
+  $ef-surface: var(--ef-surface, #141414);
+  $ef-surface-raised: var(--ef-surface-raised, #1f1f1f);
+  $ef-mono: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+  $ef-success: #00d872;
+  $ef-header: #0f0f0f;
+
+  // 筛选栏：底部细线 + 方角搜索框
+  .groups-page .filter-container {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #{$ef-line};
+  }
+
+  .groups-page .filter-container :deep(.el-input__wrapper) {
+    border-radius: 0 !important;
+    background: #{$ef-surface-raised} !important;
+    box-shadow: 0 0 0 1px #{$ef-line} inset !important;
+
+    &:hover {
+      background: #222222 !important;
+      box-shadow: 0 0 0 1px #{$ef-line-strong} inset !important;
+    }
+
+    &.is-focus {
+      background: #222222 !important;
+      box-shadow: 0 0 0 1px #{$ef-signal} inset !important;
+    }
+  }
+
+  .groups-page .filter-container :deep(.el-input__inner) {
+    font-family: #{$ef-mono};
+    letter-spacing: 0.02em;
+  }
+
+  // 编组卡网格：卡片左上编号
+  .group-grid {
+    counter-reset: ef-group;
+  }
+
+  // 编组卡：方角、右上切角、hover 黄边
+  .groups-page .box-card {
+    position: relative;
+    border-radius: 2px;
+    border: 1px solid #{$ef-line};
+    background: #{$ef-surface};
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: #{$ef-signal};
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .groups-page .box-card .card-header {
+    background: #{$ef-header};
+    border-bottom: 1px solid #{$ef-line};
+    padding: 14px 18px;
+
+    // 左上编号（CSS 计数器，纯展示）
+    &::before {
+      counter-increment: ef-group;
+      content: counter(ef-group, decimal-leading-zero);
+      flex-shrink: 0;
+      font-family: #{$ef-mono};
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #{$ef-signal};
+      letter-spacing: 0.04em;
+    }
+
+    &.type-hall {
+      box-shadow: inset 3px 0 0 #{$ef-signal};
+    }
+
+    &.type-room {
+      box-shadow: inset 3px 0 0 #{$ef-ink-dim};
+    }
+
+    &.type-link {
+      box-shadow: inset 3px 0 0 #{$ef-ink-muted};
+    }
+  }
+
+  .groups-page .box-card .group-title {
+    font-family: #{$ef-mono};
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .groups-page .box-card .card-content {
+    padding: 18px;
+  }
+
+  // 成员数：等宽大字读数
+  .groups-page .panel-tab {
+    border-radius: 0;
+    background: #{$ef-surface-raised};
+    border: 1px solid #{$ef-line};
+    transform: none;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+
+    span {
+      font-family: #{$ef-mono};
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #{$ef-ink-dim};
+    }
+
+    strong {
+      font-family: #{$ef-mono};
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #{$ef-ink};
+      opacity: 1;
+      letter-spacing: 0.02em;
+    }
+
+    &:hover {
+      border-color: #{$ef-signal};
+      color: #{$ef-ink};
+      transform: none;
+      background: rgba(255, 250, 0, 0.06);
+    }
+
+    &.primary-action {
+      background: transparent;
+      border-color: #{$ef-line-strong};
+
+      strong {
+        color: #{$ef-signal};
+      }
+    }
+
+    &.primary-action:hover {
+      border-color: #{$ef-signal};
+      background: rgba(255, 250, 0, 0.06);
+    }
+  }
+
+  // 设备列表弹窗：方角等宽设备条目
+  .groups-page {
+    :deep(.el-tag) {
+      border-radius: 0 !important;
+      font-family: #{$ef-mono};
+      font-variant-numeric: tabular-nums;
+    }
+
+    .group-device-online-tag {
+      color: #{$ef-success} !important;
+      border-color: rgba(0, 216, 114, 0.55) !important;
+      background: rgba(0, 216, 114, 0.1) !important;
+      box-shadow: none !important;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 6px;
+        background: #{$ef-success};
+        box-shadow: 0 0 6px rgba(0, 216, 114, 0.6);
+        flex-shrink: 0;
+      }
+    }
+
+    .group-device-offline-tag {
+      color: #{$ef-ink-muted} !important;
+      border-color: rgba(98, 98, 98, 0.6) !important;
+      background: rgba(98, 98, 98, 0.12) !important;
+      box-shadow: none !important;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 6px;
+        background: #{$ef-ink-muted};
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  .groups-page .join-device-btn {
+    border-radius: 0;
+    font-family: #{$ef-mono};
+    font-variant-numeric: tabular-nums;
+    transform: none;
+
+    &:hover,
+    &:focus {
+      transform: none;
+      color: #{$ef-signal} !important;
+      border-color: #{$ef-signal} !important;
+      background: rgba(255, 250, 0, 0.08) !important;
+      box-shadow: none !important;
+    }
+  }
+
+  .groups-page .group-empty-state {
+    font-family: #{$ef-mono};
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #{$ef-ink-muted};
+  }
+
+  .groups-page .dialog-footer .el-button {
+    border-radius: 0;
+    font-family: #{$ef-mono};
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
 </style>

@@ -338,6 +338,548 @@
   line-height: 1.1;
 }
 
+/* ==========================================================================
+   Endfield 终末地工业主题 —— 设备页
+   全部规则包在 [data-theme='endfield'] 内，其余主题不受影响。
+   ========================================================================== */
+
+[data-theme='endfield'] {
+  $ef-signal: var(--ef-signal, #fffa00);
+  $ef-signal-pressed: var(--ef-signal-pressed, #eeea00);
+  $ef-on-signal: var(--ef-on-signal, #191919);
+  $ef-ink: var(--ef-ink, #fafafa);
+  $ef-ink-dim: var(--ef-ink-dim, #b3b3b3);
+  $ef-ink-muted: var(--ef-ink-muted, #626262);
+  $ef-line: var(--ef-line, #383838);
+  $ef-line-strong: var(--ef-line-strong, #626262);
+  $ef-surface: var(--ef-surface, #141414);
+  $ef-surface-raised: var(--ef-surface-raised, #1f1f1f);
+  $ef-mono: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+  $ef-success: #00d872;
+  $ef-warn: #fc6c00;
+  $ef-danger: #f74040;
+  $ef-info: #2d8fc2;
+  $ef-header: #0f0f0f;
+  $ef-hover: rgba(255, 250, 0, 0.06);
+  $ef-current: rgba(255, 250, 0, 0.08);
+
+  // ---------- 筛选/工具栏 ----------
+  .device-page .filter-container {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #{$ef-line};
+  }
+
+  .device-page .filter-container :deep(.el-input__wrapper),
+  .device-page .filter-container :deep(.el-select__wrapper) {
+    border-radius: 0 !important;
+    background: #{$ef-surface-raised} !important;
+    box-shadow: 0 0 0 1px #{$ef-line} inset !important;
+
+    &:hover {
+      background: #222222 !important;
+      box-shadow: 0 0 0 1px #{$ef-line-strong} inset !important;
+    }
+
+    &.is-focus {
+      background: #222222 !important;
+      box-shadow: 0 0 0 1px #{$ef-signal} inset !important;
+    }
+  }
+
+  .device-page .filter-container :deep(.el-input__inner),
+  .device-page .filter-container :deep(.el-select__selected-item) {
+    font-family: #{$ef-mono};
+    letter-spacing: 0.02em;
+  }
+
+  // 主按钮：黄底黑字
+  .device-page .filter-container .action-row .action-btn {
+    border-radius: 0 !important;
+    background: #{$ef-signal} !important;
+    border-color: #{$ef-signal} !important;
+    color: #{$ef-on-signal} !important;
+    font-family: #{$ef-mono};
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.65) !important;
+
+    &:hover,
+    &:focus {
+      background: #{$ef-signal-pressed} !important;
+      border-color: #{$ef-signal-pressed} !important;
+      color: #{$ef-on-signal} !important;
+      transform: none;
+    }
+
+    &:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65) !important;
+    }
+  }
+
+  // 工具开关：方角 + 方形状态灯
+  .device-page .toolbar-capsule {
+    border-radius: 0;
+    border-color: #{$ef-line};
+    background: #{$ef-surface-raised};
+    color: #{$ef-ink-dim};
+    font-family: #{$ef-mono};
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    .capsule-indicator {
+      border-radius: 0;
+      background: #{$ef-ink-muted};
+      box-shadow: none;
+    }
+
+    &:hover {
+      border-color: #{$ef-line-strong};
+      background: #222222;
+      color: #{$ef-ink};
+    }
+
+    &.is-active {
+      border-color: #{$ef-signal};
+      background: rgba(255, 250, 0, 0.12);
+      color: #{$ef-signal};
+      box-shadow: none;
+
+      .capsule-indicator {
+        background: #{$ef-signal};
+        box-shadow: none;
+      }
+    }
+  }
+
+  // ---------- 表格外壳：1px 线框 + 右上切角 + 四角括号 + 顶部警示条 ----------
+  .device-page .table-shell {
+    position: relative;
+    padding: 18px 14px 14px;
+    background: #{$ef-surface};
+    border: 1px solid #{$ef-line};
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+
+    // 顶部 3px 斜向警示条
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: repeating-linear-gradient(-45deg, #fffa00 0 9px, #101010 9px 18px);
+      opacity: 0.85;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    // 四角括号（右上切角处省略，避免与切边交叠）
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(#{$ef-line-strong}, #{$ef-line-strong}) left top / 14px 2px,
+        linear-gradient(#{$ef-line-strong}, #{$ef-line-strong}) left top / 2px 14px,
+        linear-gradient(#{$ef-line-strong}, #{$ef-line-strong}) left bottom / 14px 2px,
+        linear-gradient(#{$ef-line-strong}, #{$ef-line-strong}) left bottom / 2px 14px,
+        linear-gradient(#{$ef-line-strong}, #{$ef-line-strong}) right bottom / 14px 2px,
+        linear-gradient(#{$ef-line-strong}, #{$ef-line-strong}) right bottom / 2px 14px;
+      background-repeat: no-repeat;
+    }
+  }
+
+  // ---------- 工业控制台表格 ----------
+  .device-page {
+    :deep(.el-table) {
+      --el-table-border-color: #{$ef-line};
+      --el-table-header-bg-color: #{$ef-header};
+      --el-table-tr-bg-color: #{$ef-surface-raised};
+      --el-table-row-hover-bg-color: #{$ef-hover};
+      --el-table-header-text-color: #{$ef-signal};
+      --el-table-text-color: #{$ef-ink};
+      --el-table-current-row-bg-color: #{$ef-current};
+      background-color: transparent;
+    }
+
+    :deep(.el-table th.el-table__cell) {
+      background: #{$ef-header} !important;
+      color: #{$ef-signal} !important;
+      font-family: #{$ef-mono};
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border-bottom: 1px solid #{$ef-line-strong} !important;
+      height: 42px;
+    }
+
+    :deep(.el-table td.el-table__cell) {
+      background: transparent;
+      border-bottom: 1px solid #{$ef-line};
+      padding: 6px 0;
+      font-size: 12.5px;
+      color: #{$ef-ink};
+    }
+
+    :deep(.el-table .cell) {
+      line-height: 1.45;
+    }
+
+    // 行 hover：淡黄
+    :deep(.el-table tr:hover > td.el-table__cell) {
+      background: #{$ef-hover} !important;
+    }
+
+    // 选中行：淡黄底 + 左侧 2px 黄线
+    :deep(.el-table tr.current-row > td.el-table__cell) {
+      background: #{$ef-current} !important;
+    }
+
+    :deep(.el-table tr.current-row > td.el-table__cell:first-child) {
+      box-shadow: inset 2px 0 0 0 #{$ef-signal};
+    }
+
+    // 等宽 tabular-nums 数据列（ID / DMRID / 优先级 / 时长 / 流量 / 时间）
+    :deep(.el-table td.ef-mono) {
+      font-family: #{$ef-mono};
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+
+    // 固定列保持不透明（继承行底色），避免横向滚动透视
+    :deep(.el-table tr td.el-table-fixed-column--left),
+    :deep(.el-table tr td.el-table-fixed-column--right),
+    :deep(.el-table tr th.el-table-fixed-column--left),
+    :deep(.el-table tr th.el-table-fixed-column--right) {
+      background: #{$ef-surface-raised} !important;
+    }
+
+    :deep(.el-table tr:hover > td.el-table-fixed-column--left),
+    :deep(.el-table tr:hover > td.el-table-fixed-column--right) {
+      background: #{$ef-hover} !important;
+    }
+
+    :deep(.el-table tr.current-row > td.el-table-fixed-column--left),
+    :deep(.el-table tr.current-row > td.el-table-fixed-column--right) {
+      background: #{$ef-current} !important;
+    }
+  }
+
+  // ---------- 标签与状态灯 ----------
+  .device-page {
+    :deep(.el-tag) {
+      border-radius: 0;
+      font-family: #{$ef-mono};
+    }
+
+    // 呼号标签：方形状态灯 + 文本（在线绿 / 离线灰）
+    .callsign-online-tag {
+      color: #{$ef-success} !important;
+      border-color: rgba(0, 216, 114, 0.55) !important;
+      background: rgba(0, 216, 114, 0.1) !important;
+      box-shadow: none !important;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 6px;
+        background: #{$ef-success};
+        box-shadow: 0 0 6px rgba(0, 216, 114, 0.6);
+        flex-shrink: 0;
+      }
+    }
+
+    .callsign-offline-tag {
+      color: #{$ef-ink-muted} !important;
+      border-color: rgba(98, 98, 98, 0.6) !important;
+      background: rgba(98, 98, 98, 0.12) !important;
+      box-shadow: none !important;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 6px;
+        background: #{$ef-ink-muted};
+        flex-shrink: 0;
+      }
+    }
+
+    .tag-wrap :deep(.el-tag) {
+      box-shadow: none !important;
+    }
+
+    .codec-tags :deep(.el-tag) {
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      background: transparent !important;
+    }
+  }
+
+  // ---------- 操作按钮：方角、等宽、按契约动作色 ----------
+  .device-page {
+    .compact-btn {
+      border-radius: 0 !important;
+      font-family: #{$ef-mono};
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transform: none !important;
+      box-shadow: none !important;
+
+      &:hover {
+        transform: none !important;
+        box-shadow: none !important;
+      }
+    }
+
+    .status-actions,
+    .operation-actions {
+      gap: 0;
+    }
+
+    .status-actions .compact-btn,
+    .operation-actions .compact-btn {
+      margin: 0 !important;
+    }
+
+    // 批量操作按钮组：1px 分隔的方角按钮（拼接式分段控制条）
+    .status-actions .compact-btn + .compact-btn,
+    .operation-actions .compact-btn + .compact-btn {
+      margin-left: -1px !important;
+    }
+
+    .status-receive-btn {
+      color: #{$ef-success} !important;
+      border-color: rgba(0, 216, 114, 0.5) !important;
+      background: rgba(0, 216, 114, 0.08) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-success} !important;
+        background: #{$ef-success} !important;
+        box-shadow: none !important;
+      }
+
+      &.is-disabled,
+      &.is-disabled:hover,
+      &.is-disabled:focus {
+        color: rgba(0, 216, 114, 0.35) !important;
+        border-color: rgba(0, 216, 114, 0.18) !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+
+    // 接收已禁用（danger 态）：红色告警灯效
+    .status-receive-btn.el-button--danger {
+      color: #{$ef-danger} !important;
+      border-color: rgba(247, 64, 64, 0.55) !important;
+      background: rgba(247, 64, 64, 0.08) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-danger} !important;
+        background: #{$ef-danger} !important;
+        box-shadow: none !important;
+      }
+    }
+
+    .status-transmit-btn {
+      color: #{$ef-warn} !important;
+      border-color: rgba(252, 108, 0, 0.5) !important;
+      background: rgba(252, 108, 0, 0.08) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-warn} !important;
+        background: #{$ef-warn} !important;
+        box-shadow: none !important;
+      }
+
+      &.is-disabled,
+      &.is-disabled:hover,
+      &.is-disabled:focus {
+        color: rgba(252, 108, 0, 0.35) !important;
+        border-color: rgba(252, 108, 0, 0.18) !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+
+    // 发射已禁用（danger 态）：红色告警灯效
+    .status-transmit-btn.el-button--danger {
+      color: #{$ef-danger} !important;
+      border-color: rgba(247, 64, 64, 0.55) !important;
+      background: rgba(247, 64, 64, 0.08) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-danger} !important;
+        background: #{$ef-danger} !important;
+        box-shadow: none !important;
+      }
+    }
+
+    .action-edit-btn {
+      color: #{$ef-signal} !important;
+      border-color: rgba(255, 250, 0, 0.55) !important;
+      background: rgba(255, 250, 0, 0.1) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-signal} !important;
+        background: #{$ef-signal} !important;
+      }
+    }
+
+    .action-change-btn {
+      color: #{$ef-warn} !important;
+      border-color: rgba(252, 108, 0, 0.55) !important;
+      background: rgba(252, 108, 0, 0.1) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-warn} !important;
+        background: #{$ef-warn} !important;
+      }
+    }
+
+    .action-at-btn {
+      color: #{$ef-success} !important;
+      border-color: rgba(0, 216, 114, 0.5) !important;
+      background: rgba(0, 216, 114, 0.08) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-success} !important;
+        background: #{$ef-success} !important;
+      }
+    }
+
+    .action-bm-btn {
+      color: #{$ef-info} !important;
+      border-color: rgba(45, 143, 194, 0.55) !important;
+      background: rgba(45, 143, 194, 0.1) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-info} !important;
+        background: #{$ef-info} !important;
+      }
+    }
+
+    .action-delete-btn {
+      color: #{$ef-danger} !important;
+      border-color: rgba(247, 64, 64, 0.55) !important;
+      background: rgba(247, 64, 64, 0.08) !important;
+
+      &:hover,
+      &:focus {
+        color: #{$ef-on-signal} !important;
+        border-color: #{$ef-danger} !important;
+        background: #{$ef-danger} !important;
+      }
+    }
+  }
+
+  // ---------- 移动端编组卡片（box-item）----------
+  .device-page {
+    .box-item {
+      position: relative;
+      background: #{$ef-surface};
+      border: 1px solid #{$ef-line};
+      border-radius: 2px;
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+      transform: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: none;
+        border-color: #{$ef-line-strong};
+        box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    .box-header {
+      .callsign {
+        font-family: #{$ef-mono};
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+    }
+
+    .info-row {
+      .label {
+        font-family: #{$ef-mono};
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #{$ef-ink-muted};
+      }
+
+      .value {
+        font-family: #{$ef-mono};
+        font-variant-numeric: tabular-nums;
+        color: #{$ef-ink-dim};
+
+        &.freq {
+          color: #{$ef-success};
+        }
+      }
+    }
+  }
+
+  // ---------- 编辑弹窗 ----------
+  .device-page {
+    .channel-grid :deep(.el-input__inner) {
+      font-family: #{$ef-mono};
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dialog-footer .el-button {
+      border-radius: 0;
+      font-family: #{$ef-mono};
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dialog-footer .el-button--primary {
+      background: #{$ef-signal} !important;
+      border-color: #{$ef-signal} !important;
+      color: #{$ef-on-signal} !important;
+      font-weight: 700;
+
+      &:hover,
+      &:focus {
+        background: #{$ef-signal-pressed} !important;
+        border-color: #{$ef-signal-pressed} !important;
+        color: #{$ef-on-signal} !important;
+      }
+    }
+  }
+}
+
 @media (max-width: 767px) {
   .device-page .filter-container {
     display: grid;

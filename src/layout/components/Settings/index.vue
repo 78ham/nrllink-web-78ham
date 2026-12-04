@@ -1,7 +1,7 @@
 <template>
   <div class="drawer-container">
     <div>
-      <h3 class="drawer-title">{{ $t('settings.title') }}</h3>
+      <h3 class="drawer-title"><span aria-hidden="true" class="ef-drawer-index">01</span>{{ $t('settings.title') }}</h3>
 
       <div class="drawer-item">
         <span>{{ $t('settings.theme') }}</span>
@@ -119,6 +119,57 @@ export default {
 
   .drawer-switch {
     float: right
+  }
+}
+
+// Endfield industrial theme — dark settings drawer
+[data-theme='endfield'] {
+  .drawer-container {
+    min-height: 100%;
+    background: #141414;
+    color: #b3b3b3;
+
+    .drawer-title {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      color: #fafafa;
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+
+      .ef-drawer-index {
+        margin-right: 8px;
+        color: #fffa00;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      // hazard rule under the numbered title
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: repeating-linear-gradient(135deg, #fffa00 0 5px, #1f1f1f 5px 10px);
+        opacity: 0.85;
+      }
+    }
+
+    .drawer-item {
+      color: #b3b3b3;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
   }
 }
 </style>

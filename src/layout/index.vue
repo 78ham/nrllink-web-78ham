@@ -111,4 +111,30 @@ export default {
     padding: 0 0 var(--sab);
   }
 }
+
+// Endfield industrial theme — mobile navigation drawer
+[data-theme='endfield'] .el-drawer.mobile-navigation {
+  --el-drawer-bg-color: #000000;
+
+  .el-drawer__header {
+    position: relative;
+    color: #fafafa;
+    border-bottom: 1px solid #383838;
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: repeating-linear-gradient(135deg, #fffa00 0 5px, #1f1f1f 5px 10px);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+  }
+}
 </style>

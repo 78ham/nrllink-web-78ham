@@ -110,4 +110,126 @@ export default {
  .full-width { grid-column:auto; }
  .form-actions .el-button { width:100%; }
 }
+
+/* ==========================================================================
+   ENDFIELD INDUSTRIAL — 服务器注册（仅 [data-theme='endfield']，逻辑未改）
+   ========================================================================== */
+[data-theme='endfield'] .server-register-page {
+ max-width:760px;
+
+ .page-heading {
+  position:relative;
+  padding:0 0 16px 16px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--ef-line, #383838);
+
+  &::before {
+   content:'';
+   position:absolute;
+   left:0;
+   top:2px;
+   bottom:16px;
+   width:3px;
+   background:var(--ef-signal, #fffa00);
+  }
+
+  h2 {
+   font-family:var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+   font-size:22px;
+   font-weight:800;
+   letter-spacing:-0.03em;
+   text-transform:uppercase;
+   color:var(--ef-ink, #fafafa);
+  }
+
+  /* 终端状态行（纯展示） */
+  &::after {
+   content:'STATUS: AWAITING INPUT';
+   display:block;
+   margin-top:8px;
+   font-family:var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+   font-size:10px;
+   letter-spacing:0.14em;
+   color:var(--ef-signal, #fffa00);
+  }
+
+  p {
+   font-family:var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+   font-size:12px;
+   letter-spacing:0.02em;
+   color:var(--ef-ink-dim, #b3b3b3);
+  }
+ }
+
+ .register-form {
+  position:relative;
+  padding:24px;
+  background:var(--ef-surface, #141414);
+  border:1px solid var(--ef-line, #383838);
+  border-radius:0;
+  clip-path:polygon(0 0, calc(100% - var(--ef-cut-lg, 16px)) 0, 100% var(--ef-cut-lg, 16px), 100% 100%, var(--ef-cut-lg, 16px) 100%, 0 calc(100% - var(--ef-cut-lg, 16px)));
+
+  &::before {
+   content:'';
+   position:absolute;
+   top:0;
+   left:0;
+   right:0;
+   height:3px;
+   background:repeating-linear-gradient(135deg, var(--ef-signal, #fffa00) 0 8px, transparent 8px 16px);
+   opacity:0.85;
+  }
+ }
+
+ .form-grid { gap:10px 20px; }
+
+ :deep(.el-form-item__label) {
+  font-family:var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--ef-ink-muted, #626262);
+ }
+
+ :deep(.el-input__wrapper),
+ :deep(.el-textarea__inner) {
+  background:var(--ef-surface-raised, #1f1f1f) !important;
+  border:1px solid var(--ef-line, #383838) !important;
+  border-radius:2px !important;
+  box-shadow:none !important;
+  caret-color:var(--ef-signal, #fffa00);
+ }
+
+ :deep(.el-input__inner),
+ :deep(.el-textarea__inner) {
+  font-family:var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+  letter-spacing:0.02em;
+ }
+
+ :deep(.el-input__wrapper:hover),
+ :deep(.el-textarea__inner:hover),
+ :deep(.el-input__wrapper.is-focus),
+ :deep(.el-textarea__inner:focus) {
+  border-color:var(--ef-signal, #fffa00) !important;
+ }
+
+ .form-actions .el-button {
+  border-radius:2px;
+  font-family:var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  background:var(--ef-signal, #fffa00);
+  border-color:var(--ef-signal, #fffa00);
+  color:var(--ef-on-signal, #191919);
+
+  &:hover,
+  &:focus {
+   background:var(--ef-signal-pressed, #eeea00);
+   border-color:var(--ef-signal-pressed, #eeea00);
+   color:var(--ef-on-signal, #191919);
+  }
+ }
+}
 </style>

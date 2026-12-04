@@ -13,6 +13,7 @@
       :model="temp.device_parm"
       :label-position="device === 'mobile' ? 'top' : 'right'"
       label-width="100px"
+      class="device-param-form"
     >
       <el-form-item :label="$t('device.deviceInfo') + ':'" prop="dev">
         {{ temp.callsign }}-{{ temp.ssid }} {{ temp.name }}
@@ -527,3 +528,132 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+/* ==========================================================================
+   Endfield 终末地工业主题 —— 设备参数控制台
+   仅 [data-theme='endfield'] 生效；分区编号为 CSS 计数器，纯展示，
+   不改动参数读写、校验与保存逻辑。
+   ========================================================================== */
+
+[data-theme='endfield'] {
+  $ef-signal: var(--ef-signal, #fffa00);
+  $ef-signal-pressed: var(--ef-signal-pressed, #eeea00);
+  $ef-on-signal: var(--ef-on-signal, #191919);
+  $ef-ink: var(--ef-ink, #fafafa);
+  $ef-ink-dim: var(--ef-ink-dim, #b3b3b3);
+  $ef-ink-muted: var(--ef-ink-muted, #626262);
+  $ef-line: var(--ef-line, #383838);
+  $ef-line-strong: var(--ef-line-strong, #626262);
+  $ef-mono: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+  $ef-green: #00d872;
+  $ef-header: #0f0f0f;
+
+  .device-param-form {
+    counter-reset: ef-param-section;
+
+    // 参数读数：等宽 tabular-nums
+    :deep(.el-input__inner) {
+      font-family: #{$ef-mono};
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    :deep(.el-select__selected-item) {
+      font-family: #{$ef-mono};
+    }
+
+    // 只读参数显示为绿色读数
+    :deep(.el-input.is-disabled .el-input__inner) {
+      color: #{$ef-green};
+      -webkit-text-fill-color: #{$ef-green};
+      font-family: #{$ef-mono};
+    }
+
+    // 表单标签：等宽小标签
+    :deep(.el-form-item__label) {
+      font-family: #{$ef-mono};
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #{$ef-ink-dim};
+    }
+
+    // 设备信息行：等宽黄字
+    > .el-form-item:first-of-type {
+      font-family: #{$ef-mono};
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      color: #{$ef-signal};
+      font-weight: 700;
+    }
+
+    // 开关方角化（契约禁止胶囊）
+    :deep(.el-switch__core),
+    :deep(.el-switch__action) {
+      border-radius: 2px;
+    }
+
+    // 分区折叠：等宽大写 + CSS 计数器编号
+    :deep(.el-collapse) {
+      border-top: 1px solid #{$ef-line};
+      border-bottom: 1px solid #{$ef-line};
+    }
+
+    :deep(.el-collapse-item__header) {
+      background: #{$ef-header};
+      border-bottom: 1px solid #{$ef-line};
+      color: #{$ef-ink};
+      font-family: #{$ef-mono};
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+
+      &::before {
+        counter-increment: ef-param-section;
+        content: counter(ef-param-section, decimal-leading-zero);
+        margin-right: 10px;
+        color: #{$ef-signal};
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    :deep(.el-collapse-item__header.is-active) {
+      color: #{$ef-signal};
+      box-shadow: inset 2px 0 0 0 #{$ef-signal};
+    }
+
+    :deep(.el-collapse-item__wrap) {
+      background: transparent;
+      border-bottom: 1px solid #{$ef-line};
+    }
+
+    // 保存按钮：黄底黑字方角
+    .el-button--primary {
+      border-radius: 0;
+      background: #{$ef-signal} !important;
+      border-color: #{$ef-signal} !important;
+      color: #{$ef-on-signal} !important;
+      font-family: #{$ef-mono};
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+
+      &:hover,
+      &:focus {
+        background: #{$ef-signal-pressed} !important;
+        border-color: #{$ef-signal-pressed} !important;
+        color: #{$ef-on-signal} !important;
+      }
+    }
+  }
+
+  .dialog-footer .el-button {
+    border-radius: 0;
+    font-family: #{$ef-mono};
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+</style>

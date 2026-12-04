@@ -296,4 +296,224 @@ export default {
     aspect-ratio: 1;
   }
 }
+
+/* ==========================================================================
+   ENDFIELD INDUSTRIAL — 续费页（仅 [data-theme='endfield']，支付逻辑未改动）
+   ========================================================================== */
+
+[data-theme='endfield'] .renew-page {
+  gap: 18px;
+
+  .renew-summary {
+    position: relative;
+    padding: 22px 24px;
+    background: var(--ef-surface, #141414);
+    border: 1px solid var(--ef-line, #383838);
+    clip-path: polygon(0 0, calc(100% - var(--ef-cut, 10px)) 0, 100% var(--ef-cut, 10px), 100% 100%, var(--ef-cut, 10px) 100%, 0 calc(100% - var(--ef-cut, 10px)));
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      bottom: 0;
+      background: var(--ef-signal, #fffa00);
+    }
+
+    h2 {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--ef-ink, #fafafa);
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ef-signal, #fffa00);
+  }
+
+  .summary-line {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ef-ink-dim, #b3b3b3);
+
+    strong {
+      color: var(--ef-ink, #fafafa);
+    }
+  }
+
+  .expire-tag {
+    border-radius: 2px !important;
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .expire-ok {
+    color: #00d872 !important;
+    border-color: rgba(0, 216, 114, 0.45) !important;
+    background: rgba(0, 216, 114, 0.1) !important;
+  }
+
+  .expire-danger {
+    color: #f74040 !important;
+    border-color: rgba(247, 64, 64, 0.45) !important;
+    background: rgba(247, 64, 64, 0.1) !important;
+  }
+
+  .package-card {
+    position: relative;
+    min-height: 168px;
+    padding: 20px 20px 22px;
+    background: var(--ef-surface, #141414);
+    border: 1px solid var(--ef-line, #383838);
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - var(--ef-cut, 10px)) 0, 100% var(--ef-cut, 10px), 100% 100%, 0 100%);
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &:hover {
+      transform: none;
+      border-color: var(--ef-line-strong, #626262);
+      background: var(--ef-surface-raised, #1f1f1f);
+    }
+
+    &.selected {
+      border-color: var(--ef-signal, #fffa00);
+      background: var(--ef-surface-raised, #1f1f1f);
+      box-shadow: 0 0 0 1px var(--ef-signal, #fffa00) inset;
+
+      /* 选中态：顶部斜向警示条 */
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: repeating-linear-gradient(135deg, var(--ef-signal, #fffa00) 0 8px, transparent 8px 16px);
+      }
+
+      /* 选中态：右上角黄色角标 */
+      &::after {
+        content: 'SELECTED';
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 3px 8px;
+        background: var(--ef-signal, #fffa00);
+        color: var(--ef-on-signal, #191919);
+        font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+    }
+  }
+
+  .package-months {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ef-ink-muted, #626262);
+  }
+
+  .package-name {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ef-ink, #fafafa);
+  }
+
+  .package-price {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--ef-signal, #fffa00);
+  }
+
+  .renew-actions {
+    .el-button {
+      border-radius: 2px;
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .el-button--primary {
+      background: var(--ef-signal, #fffa00);
+      border-color: var(--ef-signal, #fffa00);
+      color: var(--ef-on-signal, #191919);
+
+      &:hover,
+      &:focus {
+        background: var(--ef-signal-pressed, #eeea00);
+        border-color: var(--ef-signal-pressed, #eeea00);
+        color: var(--ef-on-signal, #191919);
+      }
+
+      &.is-disabled {
+        background: var(--ef-surface-raised, #1f1f1f);
+        border-color: var(--ef-line, #383838);
+        color: var(--ef-ink-muted, #626262);
+      }
+    }
+  }
+
+  .pay-panel {
+    position: relative;
+    background: var(--ef-surface, #141414);
+    border: 1px solid var(--ef-line, #383838);
+    clip-path: polygon(0 0, calc(100% - var(--ef-cut-lg, 16px)) 0, 100% var(--ef-cut-lg, 16px), 100% 100%, var(--ef-cut-lg, 16px) 100%, 0 calc(100% - var(--ef-cut-lg, 16px)));
+  }
+
+  .qr-box {
+    background: #fafafa;
+    border: 1px solid var(--ef-line-strong, #626262);
+    border-radius: 0;
+    padding: 10px;
+    box-sizing: content-box;
+  }
+
+  .qr-empty {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ef-ink-muted, #626262);
+  }
+
+  .order-info {
+    h3 {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ef-ink, #fafafa);
+    }
+
+    p {
+      font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--ef-ink-dim, #b3b3b3);
+      line-height: 2;
+    }
+  }
+}
 </style>

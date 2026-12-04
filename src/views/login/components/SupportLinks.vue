@@ -119,4 +119,51 @@ export default {
     line-height: 1.45;
   }
 }
+
+/* ENDFIELD INDUSTRIAL — 仅 [data-theme='endfield'] */
+[data-theme='endfield'] .support-links-component {
+  border-radius: 2px;
+  background: var(--ef-surface, #141414);
+  border: 1px solid var(--ef-line, #383838);
+  box-shadow: none;
+
+  ul {
+    gap: 6px;
+  }
+
+  .special-link {
+    position: relative;
+    border-radius: 2px;
+    background: var(--ef-surface-raised, #1f1f1f);
+    border: 1px solid var(--ef-line, #383838);
+    text-align: left;
+    padding: 10px 14px 10px 26px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &::before {
+      content: '▸';
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ef-signal, #fffa00);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    &:hover {
+      border-color: var(--ef-signal, #fffa00);
+      background: rgba(255, 250, 0, 0.08);
+      transform: none;
+    }
+  }
+
+  .special-text {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ef-ink, #fafafa);
+  }
+}
 </style>

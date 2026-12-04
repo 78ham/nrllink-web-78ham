@@ -124,4 +124,60 @@ export default {
   line-height: 1;
   letter-spacing: 0.02em;
 }
+
+// Endfield industrial theme — square bottom command rail
+[data-theme='endfield'] {
+  .mobile-tabbar {
+    background: #000000;
+    border-top: 1px solid #383838;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 -4px 0 rgba(0, 0, 0, 0.6);
+
+    // 3px hazard rule riding the top edge
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: repeating-linear-gradient(135deg, #fffa00 0 5px, #1f1f1f 5px 10px);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+  }
+
+  .tabbar-item {
+    color: #626262;
+
+    &:active {
+      transform: none;
+    }
+
+    &.active {
+      color: #fffa00;
+
+      .tabbar-icon {
+        transform: none;
+      }
+
+      &::after {
+        left: 0;
+        right: 0;
+        height: 2px;
+        border-radius: 0;
+        background: #fffa00;
+        box-shadow: none;
+      }
+    }
+  }
+
+  .tabbar-label {
+    font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
 </style>

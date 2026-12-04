@@ -569,4 +569,116 @@ export default {
     transform: rotate(360deg);
   }
 }
+
+/* ==========================================================================
+   Endfield 终末地工业主题 —— 移动端卡片流
+   仅 [data-theme='endfield'] 生效，不改动默认外观。
+   ========================================================================== */
+[data-theme='endfield'] {
+  $ef-signal: var(--ef-signal, #fffa00);
+  $ef-signal-pressed: var(--ef-signal-pressed, #eeea00);
+  $ef-on-signal: var(--ef-on-signal, #191919);
+  $ef-ink: var(--ef-ink, #fafafa);
+  $ef-ink-dim: var(--ef-ink-dim, #b3b3b3);
+  $ef-ink-muted: var(--ef-ink-muted, #626262);
+  $ef-line: var(--ef-line, #383838);
+  $ef-line-strong: var(--ef-line-strong, #626262);
+  $ef-surface: var(--ef-surface, #141414);
+  $ef-surface-raised: var(--ef-surface-raised, #1f1f1f);
+  $ef-mono: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace);
+
+  .rt-card {
+    background: #{$ef-surface};
+    border: 1px solid #{$ef-line};
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+    padding: 12px 14px;
+    transform: none;
+
+    &:active {
+      transform: none;
+    }
+
+    &:hover {
+      border-color: #{$ef-line-strong};
+    }
+
+    &__head {
+      border-bottom: 1px solid #{$ef-line};
+      padding-bottom: 8px;
+    }
+
+    &__title {
+      font-family: #{$ef-mono};
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #{$ef-ink};
+    }
+
+    &__actions {
+      border-top: 1px solid #{$ef-line};
+    }
+  }
+
+  .rt-field {
+    dt {
+      font-family: #{$ef-mono};
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #{$ef-ink-muted};
+    }
+
+    dd {
+      font-family: #{$ef-mono};
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: #{$ef-ink};
+    }
+  }
+
+  .rt-load-more {
+    border-radius: 0;
+    border: 1px solid #{$ef-line};
+    background: #{$ef-surface-raised};
+    color: #{$ef-ink-dim};
+    font-family: #{$ef-mono};
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: #{$ef-signal};
+      color: #{$ef-signal};
+    }
+
+    &:active:not(:disabled) {
+      background: #{$ef-surface-raised};
+      transform: translate(1px, 1px);
+    }
+  }
+
+  .rt-empty__text {
+    font-family: #{$ef-mono};
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #{$ef-ink-muted};
+  }
+
+  .rt-pull-refresh__text {
+    font-family: #{$ef-mono};
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .rt-spinner {
+    border: 2px solid rgba(255, 250, 0, 0.2);
+    border-top-color: #{$ef-signal};
+    border-radius: 0;
+  }
+}
 </style>

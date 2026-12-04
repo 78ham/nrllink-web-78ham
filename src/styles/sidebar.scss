@@ -250,3 +250,135 @@
     }
   }
 }
+
+// ============================================================
+// Endfield industrial theme — sidebar shell only
+// ============================================================
+[data-theme='endfield'] {
+  #app {
+    .main-container {
+      background: #0a0a0a;
+    }
+
+    .sidebar-container {
+      background-color: #000000;
+      border-right: 1px solid #383838;
+    }
+
+    .sidebar-wrapper-inner {
+      background-color: #000000;
+
+      .el-scrollbar__view {
+        padding: 8px 0;
+      }
+
+      // thin industrial scrollbar
+      .el-scrollbar__bar.is-vertical {
+        width: 6px;
+        right: 1px;
+      }
+
+      .el-scrollbar__thumb {
+        background-color: rgba(255, 250, 0, 0.22);
+
+        &:hover {
+          background-color: rgba(255, 250, 0, 0.42);
+        }
+      }
+
+      .el-menu {
+        background-color: #000000 !important;
+      }
+
+      // square menu items, edge-to-edge so the yellow marker sits on the rail
+      .el-menu-item,
+      .el-sub-menu__title {
+        border-radius: 0;
+        margin: 2px 0;
+        position: relative;
+      }
+
+      // hover: yellow left marker
+      .el-menu-item:not(.is-active):hover::before,
+      .el-sub-menu__title:hover::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(255, 250, 0, 0.65);
+        pointer-events: none;
+      }
+
+      // active: yellow text + 2px yellow left edge + faint yellow wash
+      .el-menu-item.is-active {
+        background-color: rgba(255, 250, 0, 0.1) !important;
+        color: #fffa00 !important;
+        font-weight: 600;
+        box-shadow: inset 2px 0 0 #fffa00;
+      }
+
+      .is-active > .el-sub-menu__title {
+        color: #fffa00 !important;
+      }
+
+      // nested levels: deeper black well
+      .el-menu--inline,
+      .nest-menu {
+        background-color: #050505;
+      }
+
+      .el-sub-menu .el-menu-item,
+      .nest-menu .el-sub-menu > .el-sub-menu__title {
+        background-color: #050505 !important;
+
+        &.is-active {
+          background-color: rgba(255, 250, 0, 0.1) !important;
+          color: #fffa00 !important;
+          box-shadow: inset 2px 0 0 #fffa00;
+        }
+      }
+
+      // hierarchy micro labels: mono, spaced capitals
+      .menu-title {
+        font-family: var(--ef-mono, 'Space Grotesk', 'JetBrains Mono', ui-monospace, monospace);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .el-sub-menu__icon-arrow {
+        color: #626262;
+      }
+    }
+  }
+
+  // collapsed sidebar popup: square cut-corner industrial popper
+  .el-menu--vertical {
+    & > .el-menu {
+      background-color: #0a0a0a !important;
+      border: 1px solid #383838 !important;
+      border-radius: 0;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6) !important;
+      padding: 6px;
+    }
+
+    .el-menu-item {
+      border-radius: 0;
+      color: #b3b3b3 !important;
+
+      &:hover {
+        background-color: rgba(255, 250, 0, 0.08) !important;
+        color: #fffa00 !important;
+      }
+
+      &.is-active {
+        background-color: rgba(255, 250, 0, 0.1) !important;
+        color: #fffa00 !important;
+        box-shadow: inset 2px 0 0 #fffa00;
+      }
+    }
+  }
+}
