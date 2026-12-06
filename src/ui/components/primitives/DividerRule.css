@@ -1,0 +1,173 @@
+/* =============================================================================
+   OBSIDIAN // DIVIDER RULE
+   Hairline separator with optional centred label, ruler ticks and accent glow.
+   ============================================================================= */
+
+.ob-divider {
+  --local-line: var(--border-default);
+  --local-line-width: var(--bw-hairline);
+  --local-line-style: solid;
+  --local-tick: var(--border-strong);
+  --local-tick-size: 6px;
+  --local-gap: var(--space-3);
+
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  gap: var(--local-gap);
+  min-width: 0;
+}
+
+/* --- Orientation ------------------------------------------------------------ */
+.ob-divider--horizontal {
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+}
+
+/* Vertical dividers inherit their height from the flex/grid parent. */
+.ob-divider--vertical {
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  width: max-content;
+  min-width: var(--space-4);
+  min-height: var(--space-4);
+}
+
+/* --- Lines ------------------------------------------------------------------ */
+.ob-divider__line {
+  flex: 1 1 auto;
+  border: 0;
+}
+
+.ob-divider--horizontal .ob-divider__line {
+  min-width: var(--space-2);
+  height: 0;
+  border-block-start: var(--local-line-width) var(--local-line-style) var(--local-line);
+}
+
+.ob-divider--vertical .ob-divider__line {
+  width: 0;
+  min-height: var(--space-2);
+  border-inline-start: var(--local-line-width) var(--local-line-style) var(--local-line);
+}
+
+/* --- Label ------------------------------------------------------------------ */
+.ob-divider__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ob-divider--vertical .ob-divider__label {
+  display: block;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: var(--ls-wide);
+  white-space: nowrap;
+}
+
+.ob-divider__meta {
+  font-size: var(--fs-nano);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-wide);
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+.ob-divider__meta::before {
+  content: '//';
+  margin-inline-end: var(--space-2);
+  opacity: 0.7;
+}
+
+/* --- Variants --------------------------------------------------------------- */
+.ob-divider--solid {
+  --local-line-style: solid;
+}
+
+.ob-divider--dashed {
+  --local-line-style: dashed;
+}
+
+/* Double needs >= 3px to read as two rules. */
+.ob-divider--double {
+  --local-line-style: double;
+  --local-line-width: 3px;
+}
+
+/* --- Accent ----------------------------------------------------------------- */
+.ob-divider--accent {
+  --local-line: var(--border-active);
+  --local-tick: var(--border-active);
+}
+
+.ob-divider--accent .ob-divider__line {
+  box-shadow: 0 0 10px -2px var(--accent-primary-glow);
+}
+
+.ob-divider--accent .ob-divider__label,
+.ob-divider--accent .ob-divider__meta {
+  color: var(--text-accent);
+}
+
+.ob-divider--accent .ob-divider__meta {
+  opacity: 0.7;
+}
+
+/* --- Ruler ticks: 5 even marks above (or beside) the rule ------------------- */
+.ob-divider__ticks {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.ob-divider--horizontal .ob-divider__ticks {
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: var(--local-tick-size);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--local-tick) 0 1px,
+    transparent 1px 20%
+  );
+}
+
+.ob-divider--vertical .ob-divider__ticks {
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--local-tick-size);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--local-tick) 0 1px,
+    transparent 1px 20%
+  );
+}
+
+/* Reserve room so ticks never sit on top of the line or label. */
+.ob-divider--horizontal.ob-divider--ticks {
+  padding-block-start: calc(var(--local-tick-size) + var(--space-1));
+}
+
+.ob-divider--vertical.ob-divider--ticks {
+  padding-inline-start: calc(var(--local-tick-size) + var(--space-1));
+}
+
+/* --- Narrow screens --------------------------------------------------------- */
+@media (max-width: 480px) {
+  .ob-divider__label {
+    letter-spacing: var(--ls-wide);
+    font-size: var(--fs-nano);
+  }
+}

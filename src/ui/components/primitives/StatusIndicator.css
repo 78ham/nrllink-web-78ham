@@ -1,0 +1,146 @@
+/* =============================================================================
+   OBSIDIAN // STATUS INDICATOR
+   Square signal dot + label column. `pulse` broadcasts a two-layer expanding
+   ring; `ended` / `locked` turn the dot hollow. Rings stop under reduced motion.
+   ============================================================================= */
+
+.ob-status {
+  --local-tone: var(--status-success);
+  --local-dot: 8px;
+  --local-ring-duration: 1.8s;
+  --local-label: var(--text-primary);
+  --local-detail: var(--text-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-family: var(--font-mono);
+  color: var(--local-label);
+  line-height: var(--lh-snug);
+}
+
+.ob-status__dot {
+  position: relative;
+  flex: none;
+  width: var(--local-dot);
+  height: var(--local-dot);
+  background: var(--local-tone);
+}
+
+.ob-status__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ob-status__label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ob-status__detail {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-nano);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--local-detail);
+  overflow-wrap: anywhere;
+}
+
+/* --- states --------------------------------------------------------------- */
+.ob-status--online {
+  --local-tone: var(--status-success);
+}
+
+.ob-status--active {
+  --local-tone: var(--accent-primary);
+}
+
+.ob-status--pending {
+  --local-tone: var(--status-warning);
+}
+
+.ob-status--ended {
+  --local-tone: var(--status-locked);
+}
+
+.ob-status--locked {
+  --local-tone: var(--status-locked);
+}
+
+.ob-status--danger {
+  --local-tone: var(--status-danger);
+}
+
+/* Hollow core reads as "closed" / "unavailable". */
+.ob-status--ended .ob-status__dot,
+.ob-status--locked .ob-status__dot {
+  background: transparent;
+  border: var(--bw-hairline) solid var(--local-tone);
+}
+
+/* --- sizes ---------------------------------------------------------------- */
+.ob-status--sm {
+  --local-dot: 6px;
+  --local-ring-duration: 1.6s;
+  gap: var(--space-1);
+}
+
+.ob-status--sm .ob-status__label {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-wider);
+}
+
+.ob-status--md .ob-status__label {
+  font-size: var(--fs-xs);
+}
+
+/* --- pulse beacon --------------------------------------------------------- */
+.ob-status--pulse .ob-status__dot::before,
+.ob-status--pulse .ob-status__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--bw-hairline) solid var(--local-tone);
+  pointer-events: none;
+  animation: ob-status-ring var(--local-ring-duration) var(--ease-snap) infinite;
+}
+
+.ob-status--pulse .ob-status__dot::after {
+  animation-delay: calc(var(--local-ring-duration) / 2);
+}
+
+@keyframes ob-status-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  40% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* --- invert --------------------------------------------------------------- */
+.ob-status--invert {
+  --local-label: var(--text-inverse);
+  --local-detail: color-mix(in srgb, var(--text-inverse) 58%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-status--pulse .ob-status__dot::before,
+  .ob-status--pulse .ob-status__dot::after {
+    animation: none;
+    opacity: 0;
+  }
+}

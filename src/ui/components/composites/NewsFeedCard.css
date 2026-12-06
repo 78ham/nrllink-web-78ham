@@ -1,0 +1,332 @@
+/* =============================================================================
+   NEWS FEED CARD // editorial feed entry
+   One interactive surface. The left rule grows on hover/focus, the card lifts
+   one surface step, the arrow slides. Featured swaps cyan for warm amber.
+   ============================================================================= */
+
+.ob-newsfeed {
+  --local-rule: var(--accent-primary);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: var(--bw-hairline) solid var(--border-subtle);
+  color: var(--text-primary);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-base) var(--ease-out-quart),
+    border-color var(--dur-base) var(--ease-out-quart);
+}
+
+.ob-newsfeed--interactive {
+  cursor: pointer;
+}
+
+.ob-newsfeed--button {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+}
+
+/* Rule grows from the top edge on interaction. */
+.ob-newsfeed::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  width: var(--bw-thick);
+  background-color: var(--local-rule);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--dur-base) var(--ease-out-quart);
+}
+
+.ob-newsfeed:hover,
+.ob-newsfeed:focus-visible {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--border-default);
+}
+
+.ob-newsfeed:hover::before,
+.ob-newsfeed:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.ob-newsfeed:focus-visible {
+  outline: var(--bw-thick) solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+/* --- Body ------------------------------------------------------------------ */
+.ob-newsfeed__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-6);
+}
+
+.ob-newsfeed__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+}
+
+.ob-newsfeed__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  padding: 0.2em 0.35em;
+  border: var(--bw-hairline) solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--fs-nano);
+  line-height: 1;
+  letter-spacing: var(--ls-wide);
+}
+
+.ob-newsfeed__category {
+  color: var(--text-secondary);
+  letter-spacing: var(--ls-widest);
+}
+
+.ob-newsfeed__sep {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.ob-newsfeed__date {
+  letter-spacing: var(--ls-wide);
+  white-space: nowrap;
+}
+
+.ob-newsfeed__pinned {
+  margin-inline-start: auto;
+  padding: 0.22em 0.5em;
+  border: var(--bw-hairline) solid color-mix(in srgb, var(--accent-warm) 42%, transparent);
+  background-color: var(--accent-warm-dim);
+  color: var(--accent-warm);
+  font-size: var(--fs-nano);
+  line-height: 1;
+  letter-spacing: var(--ls-widest);
+}
+
+.ob-newsfeed__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-snug);
+  text-wrap: pretty;
+}
+
+.ob-newsfeed__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  max-width: var(--size-prose);
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}
+
+.ob-newsfeed__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-5);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  line-height: 1;
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  transition: color var(--dur-base) var(--ease-out-quart);
+}
+
+.ob-newsfeed__arrow {
+  font-size: var(--fs-sm);
+  line-height: 1;
+  transition: transform var(--dur-base) var(--ease-out-quart);
+}
+
+.ob-newsfeed:hover .ob-newsfeed__more,
+.ob-newsfeed:focus-visible .ob-newsfeed__more {
+  color: var(--text-accent);
+}
+
+.ob-newsfeed:hover .ob-newsfeed__arrow,
+.ob-newsfeed:focus-visible .ob-newsfeed__arrow {
+  transform: translateX(4px);
+}
+
+/* --- Media ----------------------------------------------------------------- */
+.ob-newsfeed__media {
+  position: relative;
+  display: block;
+  min-height: 11rem;
+  overflow: hidden;
+  background-color: var(--bg-sunken);
+  box-shadow: inset var(--bw-hairline) 0 0 var(--border-subtle);
+}
+
+.ob-newsfeed__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) brightness(0.9);
+  transition: filter var(--dur-base) var(--ease-out-quart);
+}
+
+/* Dark wash so artwork never competes with the copy. */
+.ob-newsfeed__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bg-scrim) 0%, transparent 70%),
+    linear-gradient(0deg, var(--bg-scrim) 0%, transparent 46%);
+  opacity: 0.85;
+}
+
+.ob-newsfeed:hover .ob-newsfeed__media img,
+.ob-newsfeed:focus-visible .ob-newsfeed__media img {
+  filter: saturate(1) brightness(1);
+}
+
+.ob-newsfeed--media {
+  grid-template-columns: minmax(0, 1fr) 9rem;
+}
+
+.ob-newsfeed--featured.ob-newsfeed--media {
+  grid-template-columns: minmax(0, 1fr) 40%;
+}
+
+/* --- Featured -------------------------------------------------------------- */
+.ob-newsfeed--featured {
+  --local-rule: var(--accent-warm);
+
+  background-color: var(--bg-surface);
+  background-image: linear-gradient(135deg, var(--accent-warm-dim) 0%, transparent 46%);
+  border-color: color-mix(in srgb, var(--accent-warm) 22%, var(--border-subtle));
+}
+
+/* Featured cards keep the warm rule visible; hover only brightens the card. */
+.ob-newsfeed--featured::before {
+  transform: scaleY(1);
+}
+
+.ob-newsfeed--featured:hover,
+.ob-newsfeed--featured:focus-visible {
+  border-color: color-mix(in srgb, var(--accent-warm) 40%, var(--border-default));
+}
+
+.ob-newsfeed--featured .ob-newsfeed__body {
+  padding: clamp(var(--space-6), 4vw, var(--space-10));
+}
+
+.ob-newsfeed--featured .ob-newsfeed__title {
+  font-size: clamp(1.5rem, 2.4vw + 0.6rem, 2rem);
+  line-height: var(--lh-tight);
+}
+
+.ob-newsfeed--featured .ob-newsfeed__excerpt {
+  max-width: 56ch;
+  font-size: var(--fs-base);
+}
+
+.ob-newsfeed--featured .ob-newsfeed__more {
+  color: var(--text-secondary);
+}
+
+.ob-newsfeed--featured:hover .ob-newsfeed__more,
+.ob-newsfeed--featured:focus-visible .ob-newsfeed__more {
+  color: var(--accent-warm);
+}
+
+.ob-newsfeed--featured .ob-newsfeed__media {
+  min-height: 15rem;
+}
+
+/* --- Responsive ------------------------------------------------------------ */
+@media (max-width: 720px) {
+  .ob-newsfeed--featured.ob-newsfeed--media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ob-newsfeed--featured .ob-newsfeed__media {
+    order: -1;
+    height: 13rem;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .ob-newsfeed--media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ob-newsfeed--media .ob-newsfeed__media {
+    order: -1;
+    height: 9rem;
+    min-height: 0;
+  }
+
+  .ob-newsfeed__body {
+    padding: var(--space-5);
+  }
+
+  .ob-newsfeed--featured .ob-newsfeed__body {
+    padding: var(--space-6);
+  }
+
+  .ob-newsfeed--featured .ob-newsfeed__media {
+    height: 11rem;
+  }
+}
+
+/* State changes stay, displacement stops. */
+@media (prefers-reduced-motion: reduce) {
+  .ob-newsfeed__arrow {
+    transition: none;
+  }
+
+  .ob-newsfeed:hover .ob-newsfeed__arrow,
+  .ob-newsfeed:focus-visible .ob-newsfeed__arrow {
+    transform: none;
+  }
+}
+
+/* Featured entries run wider text: a third line beats an ellipsis in Chinese. */
+.ob-newsfeed--featured .ob-newsfeed__title {
+  font-size: clamp(1.375rem, 1.4vw + 0.85rem, 1.75rem);
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}

@@ -1,0 +1,242 @@
+/* =============================================================================
+   Blue Archive theme overrides
+   Only active while the ba theme is selected (html[data-theme='ba']).
+   The BA design-system styles are vendored in src/styles; no React runtime.
+   This file aligns the app shell, login flow, Element Plus and page chrome with
+   the library's sky-blue/white-glass visual language.
+   ========================================================================== */
+
+html[data-theme='ba'] {
+  --brand-primary: #0f93cf;
+  --brand-primary-strong: #08668f;
+  --brand-primary-soft: #e3f6ff;
+  --brand-cyan: #36d6e8;
+  --brand-accent: #ffb020;
+  --gradient-brand: linear-gradient(180deg, #45c4ef 0%, #14a3dd 52%, #0b82bb 100%);
+  --focus-ring: #0f93cf;
+  --ring-brand: 0 0 0 3px rgba(15, 147, 207, 0.28);
+  --text-main: #16233f;
+  --text-secondary: #566b8a;
+  --bg-page: #f2f9ff;
+  --bg-card: #ffffff;
+  --border-light: #dbebf9;
+  --border-default: #c3ddf2;
+  --border-strong: #a5c6e4;
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  font-family: var(--font-sans, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif);
+}
+
+html[data-theme='ba'] .app-main,
+html[data-theme='ba'] .main-container,
+html[data-theme='ba'] .platform-theme-page {
+  background: var(--bg-page, #f2f9ff) !important;
+}
+
+html[data-theme='ba'] .platform-theme-page,
+html[data-theme='ba'] .app-container {
+  color: var(--text-main, #16233f);
+}
+
+html[data-theme='ba'] h1,
+html[data-theme='ba'] h2,
+html[data-theme='ba'] h3,
+html[data-theme='ba'] .section-title,
+html[data-theme='ba'] .brand-text h1 {
+  font-family: var(--font-display, 'M PLUS Rounded 1c', 'Noto Sans SC', sans-serif);
+  letter-spacing: var(--ls-tight, -0.02em);
+}
+
+/* The library's button language is rounded, not the old parallelogram. */
+html[data-theme='ba'] .el-button--primary:not(.is-circle):not(.is-link),
+html[data-theme='ba'] .topbar-button.solid {
+  border-radius: 10px !important;
+  box-shadow: 0 6px 16px -8px rgba(8, 110, 160, 0.85) !important;
+}
+
+html[data-theme='ba'] .el-button--primary:not(.is-circle):not(.is-link):hover,
+html[data-theme='ba'] .topbar-button.solid:hover {
+  transform: translateY(-1px);
+}
+
+html[data-theme='ba'] .topbar-stat {
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  border-color: #dbebf9 !important;
+  box-shadow: 0 8px 20px -14px rgba(16, 70, 120, 0.35) !important;
+}
+
+html[data-theme='ba'] .topbar-stat strong {
+  color: #0f93cf;
+  font-family: var(--font-display, 'M PLUS Rounded 1c', sans-serif);
+}
+
+html[data-theme='ba'] .topbar-stat span {
+  color: #566b8a;
+}
+
+html[data-theme='ba'] .floating-panel,
+html[data-theme='ba'] .support-links-component,
+html[data-theme='ba'] .server-list-component,
+html[data-theme='ba'] .monitor-card {
+  background: #ffffff !important;
+  border-color: #dbebf9 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 40px -28px rgba(12, 70, 120, 0.38) !important;
+}
+
+html[data-theme='ba'] .special-link,
+html[data-theme='ba'] .server-item {
+  border-radius: 12px !important;
+  border-color: #e4f3ff !important;
+  background: #ffffff !important;
+}
+
+html[data-theme='ba'] .special-link:hover,
+html[data-theme='ba'] .server-item:hover {
+  border-color: #8fd3f2 !important;
+  background: #f2f9ff !important;
+}
+
+html[data-theme='ba'] .el-dialog {
+  border-radius: 24px !important;
+  border: 1px solid #dbebf9 !important;
+  background: #ffffff !important;
+  box-shadow: 0 30px 70px -24px rgba(10, 50, 90, 0.4), 0 1px 0 rgba(255, 255, 255, 0.7) inset !important;
+}
+
+html[data-theme='ba'] .el-overlay {
+  background-color: rgba(8, 22, 42, 0.62) !important;
+}
+
+html[data-theme='ba'] .login-button {
+  border-radius: 10px !important;
+  background: var(--gradient-brand) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 18px -10px rgba(30, 100, 190, 0.9), 0 1px 0 rgba(255, 255, 255, 0.35) inset !important;
+}
+
+html[data-theme='ba'] .el-popper,
+html[data-theme='ba'] .el-select-dropdown,
+html[data-theme='ba'] .el-dropdown-menu,
+html[data-theme='ba'] .el-picker-panel {
+  border-radius: 14px !important;
+  border-color: #dbebf9 !important;
+  box-shadow: 0 10px 28px -10px rgba(16, 70, 120, 0.22) !important;
+}
+
+html[data-theme='ba'] .el-table {
+  --el-table-border-color: #dbebf9;
+  --el-table-header-bg-color: #f4f9fd;
+  --el-table-row-hover-bg-color: #e6f4ff;
+  border-radius: 14px;
+}
+
+html[data-theme='ba'] .el-table th.el-table__cell {
+  color: #566b8a;
+  font-weight: 700;
+}
+
+html[data-theme='ba'] .el-pagination {
+  --el-pagination-button-bg-color: #ffffff;
+  --el-pagination-hover-color: #0f93cf;
+}
+
+html[data-theme='ba'] .sidebar-container .el-menu-item.is-active,
+html[data-theme='ba'] .sidebar-container .el-sub-menu.is-active > .el-sub-menu__title {
+  background: #e6f4ff !important;
+  color: #08668f !important;
+  border-radius: 10px !important;
+}
+
+html[data-theme='ba'] .sidebar-logo-container {
+  background: #0f7fb5 !important;
+}
+
+html[data-theme='ba'] .el-dialog.login-dialog,
+html[data-theme='ba'] .el-dialog.portal-dialog,
+html[data-theme='ba'] .el-dialog.platform-theme-dialog {
+  background: #ffffff !important;
+  border: 1px solid #dbebf9 !important;
+  box-shadow: 0 30px 70px -24px rgba(10, 50, 90, 0.4), 0 1px 0 rgba(255, 255, 255, 0.7) inset !important;
+}
+
+
+html[data-theme='ba'] .login-button-wrapper .login-button {
+  background: var(--gradient-brand) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 18px -10px rgba(30, 100, 190, 0.9), 0 1px 0 rgba(255, 255, 255, 0.35) inset !important;
+}
+
+
+html[data-theme='ba'] #app .login-button-wrapper .login-button {
+  background: var(--gradient-brand) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 18px -10px rgba(30, 100, 190, 0.9), 0 1px 0 rgba(255, 255, 255, 0.35) inset !important;
+}
+
+
+html[data-theme='ba'] .el-overlay .login-button-wrapper .login-button,
+html[data-theme='ba'] .el-dialog .login-button-wrapper .login-button {
+  background: var(--gradient-brand) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 18px -10px rgba(30, 100, 190, 0.9), 0 1px 0 rgba(255, 255, 255, 0.35) inset !important;
+}
+
+
+html[data-theme='ba'] {
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 999px;
+  --el-border-radius-circle: 50%;
+  --el-fill-color: #f4f9fd;
+  --el-fill-color-light: #f2f9ff;
+  --el-fill-color-lighter: #f8fcff;
+  --el-fill-color-extra-light: #ffffff;
+  --el-fill-color-dark: #e6f4ff;
+  --el-fill-color-darker: #d3ecff;
+  --el-fill-color-blank: #ffffff;
+  --el-color-success-light-3: #5bc99a;
+  --el-color-success-light-5: #90dbb9;
+  --el-color-success-light-7: #c0ebd8;
+  --el-color-success-light-8: #d9f4e9;
+  --el-color-success-light-9: #eefaf5;
+  --el-color-warning-light-3: #f5b95a;
+  --el-color-warning-light-5: #f8cc8c;
+  --el-color-warning-light-7: #fbe3bd;
+  --el-color-warning-light-8: #fdeed6;
+  --el-color-warning-light-9: #fef7ec;
+  --el-color-danger-light-3: #ef7a8d;
+  --el-color-danger-light-5: #f3a3b0;
+  --el-color-danger-light-7: #f8cbd3;
+  --el-color-danger-light-8: #fadce2;
+  --el-color-danger-light-9: #fceef1;
+}
+
+
+html[data-theme='ba'] .topbar-button.solid {
+  background: var(--gradient-brand) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 18px -10px rgba(30, 100, 190, 0.9), 0 1px 0 rgba(255, 255, 255, 0.35) inset !important;
+}
+
+html[data-theme='ba'] .topbar-button.ghost {
+  background: #ffffff !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: 10px !important;
+  color: var(--brand-primary-strong) !important;
+}
+
+
+html[data-theme='ba'] body {
+  font-family: var(--font-sans) !important;
+}
+

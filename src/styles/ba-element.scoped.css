@@ -1,0 +1,159 @@
+/* ============================================================================
+   Element Plus 主题映射（蔚蓝档案）
+   ----------------------------------------------------------------------------
+   依赖 src/styles/ba-tokens.css 提供的 BA tokens。
+   引入顺序：
+     import 'element-plus/dist/index.css';
+     import '@/styles/ba-tokens.css';
+     import '@/styles/ba-element.scoped.css';
+     import '@/styles/index.scss';
+     import '@/styles/ba-overrides.css';
+   之后 el-button / el-dialog / el-tabs / el-input 等自动使用 BA 的天蓝主色、
+   圆角、字体与阴影。
+   ========================================================================== */
+
+html[data-theme='ba'] {
+  /* 品牌色：Element Plus 用 light-3/5/7/8/9 做悬浮与描边 */
+  --el-color-primary: var(--brand-primary);
+  --el-color-primary-light-3: color-mix(in srgb, var(--brand-primary) 70%, #ffffff);
+  --el-color-primary-light-5: color-mix(in srgb, var(--brand-primary) 50%, #ffffff);
+  --el-color-primary-light-7: color-mix(in srgb, var(--brand-primary) 30%, #ffffff);
+  --el-color-primary-light-8: color-mix(in srgb, var(--brand-primary) 20%, #ffffff);
+  --el-color-primary-light-9: var(--brand-primary-soft);
+  --el-color-primary-dark-2: var(--brand-primary-strong);
+
+  --el-color-success: var(--state-success);
+  --el-color-warning: var(--state-warning);
+  --el-color-danger: var(--state-danger);
+  --el-color-error: var(--state-danger);
+  --el-color-info: var(--badge-neutral);
+
+  /* 文本与背景 */
+  --el-text-color-primary: var(--text-main);
+  --el-text-color-regular: var(--text-secondary);
+  --el-text-color-secondary: var(--text-tertiary);
+  --el-text-color-placeholder: var(--text-tertiary);
+  --el-bg-color: var(--bg-card);
+  --el-bg-color-page: var(--bg-page);
+  --el-bg-color-overlay: var(--bg-card);
+  --el-fill-color-blank: var(--bg-card);
+  --el-fill-color-light: var(--bg-subtle);
+  --el-fill-color-lighter: color-mix(in srgb, var(--bg-subtle) 60%, #ffffff);
+
+  /* 描边 */
+  --el-border-color: var(--border-default);
+  --el-border-color-light: var(--border-light);
+  --el-border-color-lighter: var(--border-light);
+  --el-border-color-extra-light: var(--border-light);
+  --el-border-color-hover: var(--border-brand);
+
+  /* 字体与圆角 */
+  --el-font-family: var(--font-sans);
+  --el-font-size-base: var(--fs-14);
+  --el-font-size-small: var(--fs-13);
+  --el-font-size-large: var(--fs-16);
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: var(--r-pill);
+
+  /* 阴影：与 .ba-* 卡片同一套蓝调 */
+  --el-box-shadow: var(--shadow-md);
+  --el-box-shadow-light: var(--shadow-sm);
+  --el-box-shadow-lighter: var(--shadow-xs);
+  --el-box-shadow-dark: var(--shadow-lg);
+
+  /* 层级：让 el-dialog / el-message-box 压在本库弹窗之上 */
+  --el-index-normal: var(--z-base);
+  --el-index-top: var(--z-sticky);
+  --el-index-popper: 2000;
+  --el-mask-color: var(--bg-overlay);
+  --el-overlay-color-lighter: var(--bg-overlay);
+
+  /* 组件级微调 */
+  --el-card-border-radius: var(--r-lg);
+  --el-disabled-bg-color: var(--bg-subtle);
+  --el-disabled-text-color: var(--text-tertiary);
+  --el-disabled-border-color: var(--border-light);
+}
+
+/* 按钮：贴齐 ActionButton 的渐变与白描边 */
+html[data-theme='ba'] .el-button {
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.02em;
+}
+
+html[data-theme='ba'] .el-button--primary {
+  border: 0;
+  background: var(--gradient-brand);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.45),
+    0 6px 16px -8px rgba(8, 110, 160, 0.85);
+  text-shadow: 0 1px 2px rgba(6, 60, 95, 0.28);
+}
+
+html[data-theme='ba'] .el-button--primary:hover,
+html[data-theme='ba'] .el-button--primary:focus {
+  background: var(--gradient-brand);
+  filter: brightness(1.05);
+}
+
+html[data-theme='ba'] .el-button--primary:active {
+  filter: brightness(0.97);
+}
+
+/* 边框型：白玻璃质感，和 .ba-action-button--secondary 一致 */
+html[data-theme='ba'] .el-button--default {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: color-mix(in srgb, var(--brand-primary) 32%, transparent);
+  color: var(--brand-primary-strong);
+}
+
+/* 卡片 / 弹窗 / 输入：白玻璃 + 蓝调阴影 */
+html[data-theme='ba'] .el-card,
+html[data-theme='ba'] .el-dialog,
+html[data-theme='ba'] .el-drawer,
+html[data-theme='ba'] .el-message-box {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--surface-glass-border);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: var(--surface-blur);
+}
+
+html[data-theme='ba'] .el-dialog__title,
+html[data-theme='ba'] .el-message-box__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  color: var(--text-main);
+}
+
+html[data-theme='ba'] .el-tabs__item.is-active {
+  color: var(--brand-primary-strong);
+  font-weight: var(--fw-bold);
+}
+
+html[data-theme='ba'] .el-tabs__active-bar {
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-cyan));
+  height: 3px;
+  border-radius: 2px;
+}
+
+html[data-theme='ba'] .el-tag {
+  border-radius: 7px;
+  font-weight: var(--fw-bold);
+}
+
+html[data-theme='ba'] .el-input__wrapper,
+html[data-theme='ba'] .el-textarea__inner {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border-default) inset;
+}
+
+html[data-theme='ba'] .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--brand-primary) inset, var(--ring-brand);
+}
+
+/* Element Plus 的遮罩默认灰黑，换成与 DetailModal 同源的深蓝 */
+html[data-theme='ba'] .el-overlay {
+  background-color: var(--bg-scrim);
+}

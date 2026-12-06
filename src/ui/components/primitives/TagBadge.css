@@ -1,0 +1,146 @@
+/* =============================================================================
+   OBSIDIAN // TAG BADGE
+   Mono micro-label. Chamfered corner by default; `square` restores the hard box.
+   Tones resolve into local vars only: ink, tint, cut.
+   ============================================================================= */
+
+.ob-tag {
+  --local-tone: var(--text-secondary);
+  --local-tint: var(--status-locked-dim);
+  --local-cut: 5px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: var(--bw-hairline) solid transparent;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-nano);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--local-tone);
+  vertical-align: middle;
+  /* Cut the top-left and bottom-right corners. */
+  clip-path: polygon(
+    var(--local-cut) 0,
+    100% 0,
+    100% calc(100% - var(--local-cut)),
+    calc(100% - var(--local-cut)) 100%,
+    0 100%,
+    0 var(--local-cut)
+  );
+}
+
+.ob-tag__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ob-tag__dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+}
+
+/* --- tones ---------------------------------------------------------------- */
+.ob-tag--neutral {
+  --local-tone: var(--text-secondary);
+  --local-tint: var(--status-locked-dim);
+}
+
+.ob-tag--cyan {
+  --local-tone: var(--accent-primary);
+  --local-tint: var(--accent-primary-dim);
+}
+
+.ob-tag--warm {
+  --local-tone: var(--accent-warm);
+  --local-tint: var(--accent-warm-dim);
+}
+
+.ob-tag--danger {
+  --local-tone: var(--status-danger);
+  --local-tint: var(--status-danger-dim);
+}
+
+.ob-tag--success {
+  --local-tone: var(--status-success);
+  --local-tint: var(--status-success-dim);
+}
+
+.ob-tag--info {
+  --local-tone: var(--status-info);
+  --local-tint: var(--status-info-dim);
+}
+
+.ob-tag--locked {
+  /* Grey stays legible on near-black without reading as interactive. */
+  --local-tone: color-mix(in srgb, var(--status-locked) 62%, var(--text-secondary));
+  --local-tint: var(--status-locked-dim);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    color-mix(in srgb, var(--status-locked) 34%, transparent) 4px 5px
+  );
+}
+
+/* --- variants ------------------------------------------------------------- */
+.ob-tag--outline {
+  border-color: color-mix(in srgb, var(--local-tone) 52%, transparent);
+}
+
+.ob-tag--solid {
+  background-color: var(--local-tint);
+  border-color: transparent;
+}
+
+.ob-tag--subtle {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* --- sizes ---------------------------------------------------------------- */
+.ob-tag--xs {
+  --local-cut: 3px;
+  gap: var(--space-1);
+  font-size: var(--fs-nano);
+}
+
+.ob-tag--xs .ob-tag__dot {
+  width: 4px;
+  height: 4px;
+}
+
+.ob-tag--sm {
+  --local-cut: 5px;
+  font-size: var(--fs-micro);
+}
+
+.ob-tag--md {
+  --local-cut: 6px;
+  padding: calc(var(--space-1) + 2px) var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.ob-tag--md .ob-tag__dot {
+  width: 6px;
+  height: 6px;
+}
+
+.ob-tag--square {
+  clip-path: none;
+}
+
+/* Cut shapes would slice the focus ring off; drop the chamfer while focused. */
+.ob-tag:focus-visible {
+  clip-path: none;
+  outline-offset: 2px;
+}

@@ -1,0 +1,103 @@
+/* =============================================================================
+   OBSIDIAN // UTILITIES
+   Texture, chamfer, reveal and a11y helper classes. Opt-in only.
+   ============================================================================= */
+
+/* --- Surfaces & texture ---------------------------------------------------- */
+.ob-grid-bg {
+  background-image: var(--texture-grid);
+  background-size: var(--texture-grid-size);
+  background-position: center;
+}
+
+.ob-scanlines-bg {
+  background-image: var(--texture-scanline);
+}
+
+/* Faint film grain. Inline SVG noise keeps it one request and GPU-cheap. */
+.ob-noise-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- Geometry -------------------------------------------------------------- */
+.ob-clip-chamfer {
+  clip-path: var(--clip-chamfer);
+}
+
+.ob-clip-chamfer-sm {
+  clip-path: var(--clip-chamfer-tl-br);
+}
+
+.ob-hairline {
+  border: var(--bw-hairline) solid var(--border-default);
+}
+
+.ob-hairline--subtle {
+  border-color: var(--border-subtle);
+}
+
+/* --- Screen-reader only ---------------------------------------------------- */
+.ob-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Scroll reveal (JS only adds [data-revealed]) --------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-out-expo),
+    transform var(--dur-slow) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal][data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Text emphasis --------------------------------------------------------- */
+.ob-text-accent {
+  color: var(--text-accent);
+}
+
+.ob-text-muted {
+  color: var(--text-muted);
+}
+
+.ob-text-dim {
+  color: var(--text-secondary);
+}
+
+/* --- Gradient edge fades used by media & drawers ---------------------------- */
+.ob-fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.ob-vignette {
+  background:
+    radial-gradient(120% 90% at 50% 10%, transparent 42%, rgba(0, 0, 0, 0.72) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, transparent 46%);
+}

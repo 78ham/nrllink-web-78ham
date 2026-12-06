@@ -1,0 +1,316 @@
+/* =============================================================================
+   OBSIDIAN // DESIGN TOKENS
+   Single source of truth for the whole system.
+   Every component consumes these variables only — no raw hex values in CSS.
+   ============================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------------------
+     0. RAW PALETTE — sampled from the reference AAA game-official site
+        (#18d1ff cyan accent, #1d1f20 surface, #000 canvas, #585858 hairlines)
+        Never use raw tokens directly in components; use semantic tokens below.
+     --------------------------------------------------------------------------- */
+  --ob-black: #000000;
+  --ob-ink-950: #0a0b0c;
+  --ob-ink-900: #101112;
+  --ob-ink-880: #121314;
+  --ob-ink-850: #16181a;
+  --ob-ink-800: #1d1f20;
+  --ob-ink-750: #242424;
+  --ob-ink-700: #272727;
+  --ob-ink-650: #2e3032;
+  --ob-ink-600: #333333;
+  --ob-ink-500: #585858;
+
+  --ob-white: #ffffff;
+  --ob-paper: #f2f3f2;
+  --ob-paper-warm: #e8e6e3;
+  --ob-grey-300: #d2d2d2;
+  --ob-grey-400: #ababab;
+  --ob-grey-500: #8d8d8d;
+  --ob-grey-600: #8b8d8c;
+  --ob-grey-700: #565656;
+
+  --ob-cyan-300: #7be7ff;
+  --ob-cyan-400: #3ad9ff;
+  --ob-cyan-500: #18d1ff;
+  --ob-cyan-600: #06bbff;
+  --ob-cyan-900: #063646;
+
+  --ob-amber-300: #ffd08a;
+  --ob-amber-400: #eeb763;
+  --ob-amber-500: #e0a04a;
+  --ob-amber-900: #3a2a16;
+
+  --ob-lime-500: #8fc31f;
+  --ob-lime-300: #c8eb21;
+  --ob-blue-500: #3387fb;
+  --ob-red-500: #ff5252;
+  --ob-red-600: #e5484d;
+  --ob-red-800: #c7151e;
+  --ob-red-950: #2b0709;
+
+  /* ---------------------------------------------------------------------------
+     1. SEMANTIC COLOR TOKENS
+     --------------------------------------------------------------------------- */
+  /* Backgrounds */
+  --bg-canvas: var(--ob-black);
+  --bg-sunken: var(--ob-ink-950);
+  --bg-surface: var(--ob-ink-880);
+  --bg-surface-raised: var(--ob-ink-800);
+  --bg-surface-active: var(--ob-ink-750);
+  --bg-inverse: var(--ob-paper);
+  --bg-scrim: rgba(0, 0, 0, 0.82);
+  --bg-overlay: rgba(0, 0, 0, 0.64);
+  --bg-glass: rgba(18, 19, 20, 0.72);
+
+  /* Borders / hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --border-active: var(--ob-cyan-500);
+  --border-inverse: rgba(0, 0, 0, 0.65);
+
+  /* Text */
+  --text-primary: var(--ob-paper);
+  --text-secondary: var(--ob-grey-400);
+  --text-muted: var(--ob-grey-600);
+  --text-inverse: var(--ob-ink-950);
+  --text-accent: var(--ob-cyan-500);
+  --text-on-accent: #001318;
+  --text-on-warm: #1a1206;
+
+  /* Accents */
+  --accent-primary: var(--ob-cyan-500);
+  --accent-primary-hover: var(--ob-cyan-300);
+  --accent-primary-dim: rgba(24, 209, 255, 0.16);
+  --accent-primary-line: rgba(24, 209, 255, 0.42);
+  --accent-primary-glow: rgba(24, 209, 255, 0.34);
+  --accent-warm: var(--ob-amber-400);
+  --accent-warm-hover: var(--ob-amber-300);
+  --accent-warm-dim: rgba(238, 183, 99, 0.14);
+  --accent-info: var(--ob-blue-500);
+
+  /* Status */
+  --status-danger: var(--ob-red-500);
+  --status-danger-deep: var(--ob-red-800);
+  --status-danger-dim: rgba(255, 82, 82, 0.14);
+  --status-success: var(--ob-lime-500);
+  --status-success-dim: rgba(143, 195, 31, 0.14);
+  --status-warning: var(--ob-amber-400);
+  --status-warning-dim: rgba(238, 183, 99, 0.14);
+  --status-info: var(--ob-blue-500);
+  --status-info-dim: rgba(51, 135, 251, 0.14);
+  --status-locked: #8b8d8c;
+  --status-locked-dim: rgba(88, 88, 88, 0.18);
+
+  /* ---------------------------------------------------------------------------
+     2. TYPOGRAPHY
+     --------------------------------------------------------------------------- */
+  --font-display: 'Oswald', 'Barlow Condensed', 'Impact', 'Noto Sans SC', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --font-serif: 'Cinzel', 'Songti SC', 'Noto Serif SC', 'SimSun', 'Times New Roman', serif;
+  --font-sans: 'Barlow', 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular', 'Consolas',
+    'Liberation Mono', monospace;
+
+  /* Type scale — fluid, 1.25 ratio at mobile, 1.333 at desktop */
+  --fs-nano: 0.625rem; /* 10px — coordinates, index ticks */
+  --fs-micro: 0.6875rem; /* 11px — eyebrow, meta */
+  --fs-xs: 0.75rem; /* 12px — captions */
+  --fs-sm: 0.8125rem; /* 13px — dense UI */
+  --fs-base: 0.9375rem; /* 15px — body */
+  --fs-md: 1rem; /* 16px */
+  --fs-lg: clamp(1.125rem, 0.6vw + 0.95rem, 1.3125rem);
+  --fs-xl: clamp(1.375rem, 1vw + 1.05rem, 1.75rem);
+  --fs-2xl: clamp(1.75rem, 1.6vw + 1.2rem, 2.5rem);
+  --fs-3xl: clamp(2.25rem, 3vw + 1.2rem, 3.75rem);
+  --fs-4xl: clamp(3rem, 5.4vw + 1rem, 5.5rem);
+  --fs-5xl: clamp(3.5rem, 8vw + 0.5rem, 8.5rem);
+
+  --lh-none: 0.9;
+  --lh-tight: 1.06;
+  --lh-snug: 1.22;
+  --lh-normal: 1.45;
+  --lh-relaxed: 1.65;
+
+  --ls-tighter: -0.03em;
+  --ls-tight: -0.015em;
+  --ls-normal: 0em;
+  --ls-wide: 0.06em;
+  --ls-wider: 0.14em;
+  --ls-widest: 0.3em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------------------------------------------------------------------------
+     3. SPACING / LAYOUT
+     --------------------------------------------------------------------------- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --size-container: 1440px;
+  --size-content: 1200px;
+  --size-prose: 68ch;
+  --size-header: 64px;
+  --size-navrail: 72px;
+  --size-panel-min: 240px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --section-pad-y: clamp(4rem, 9vw, 8rem);
+  --section-min-h: 100svh;
+
+  /* Z-index ladder */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-nav: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-cursor: 600;
+
+  /* ---------------------------------------------------------------------------
+     4. RADIUS / BORDER / ELEVATION
+     --------------------------------------------------------------------------- */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  --bw-hairline: 1px;
+  --bw-thick: 2px;
+  --bw-heavy: 4px;
+
+  --shadow-none: none;
+  --shadow-panel: 0 32px 80px -32px rgba(0, 0, 0, 0.92);
+  --shadow-raised: 0 12px 32px -16px rgba(0, 0, 0, 0.8);
+  --shadow-overlay: 0 48px 120px -40px rgba(0, 0, 0, 0.96);
+  --glow-accent: 0 0 0 1px var(--accent-primary-line), 0 0 28px -6px var(--accent-primary-glow);
+  --glow-danger: 0 0 0 1px rgba(255, 82, 82, 0.45), 0 0 24px -8px rgba(255, 82, 82, 0.4);
+  --glow-warm: 0 0 0 1px rgba(238, 183, 99, 0.4), 0 0 28px -8px rgba(238, 183, 99, 0.35);
+
+  /* Chamfer geometry — one source for clip paths and corner marks */
+  --chamfer-sm: 8px;
+  --chamfer-md: 14px;
+  --chamfer-lg: 22px;
+  --clip-chamfer: polygon(
+    var(--chamfer-md) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-md)),
+    calc(100% - var(--chamfer-md)) 100%,
+    0 100%,
+    0 var(--chamfer-md)
+  );
+  --clip-chamfer-tl-br: polygon(
+    var(--chamfer-sm) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-sm)),
+    calc(100% - var(--chamfer-sm)) 100%,
+    0 100%,
+    0 var(--chamfer-sm)
+  );
+  /* Semantic alias used by small controls (media pager, tags). */
+  --clip-chamfer-sm: var(--clip-chamfer-tl-br);
+
+  /* Texture */
+  --texture-grid: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  --texture-grid-size: 64px 64px;
+  --texture-scanline: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.026) 0px,
+    rgba(255, 255, 255, 0.026) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+
+  /* ---------------------------------------------------------------------------
+     5. MOTION — fast start, crisp landing, no soft bounce
+     --------------------------------------------------------------------------- */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 380ms;
+  --dur-slower: 640ms;
+  --dur-ambient: 8s;
+
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-linear: linear;
+
+  --transition-base: var(--dur-base) var(--ease-out-quart);
+  --transition-fast: var(--dur-fast) var(--ease-snap);
+  --transition-slow: var(--dur-slow) var(--ease-out-expo);
+}
+
+/* -----------------------------------------------------------------------------
+   OPTIONAL LIGHT SURFACE — same geometry, inverted ink ramp.
+   Activated by [data-theme='light'] so a product page can borrow the structure
+   without the night hangar palette.
+   ----------------------------------------------------------------------------- */
+[data-theme='light'] {
+  --bg-canvas: #e9e9e6;
+  --bg-sunken: #dededb;
+  --bg-surface: #f4f4f1;
+  --bg-surface-raised: #ffffff;
+  --bg-surface-active: #ffffff;
+  --bg-scrim: rgba(12, 12, 12, 0.55);
+  --bg-overlay: rgba(12, 12, 12, 0.32);
+  --bg-glass: rgba(250, 250, 248, 0.78);
+
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-default: rgba(0, 0, 0, 0.18);
+  --border-strong: rgba(0, 0, 0, 0.42);
+  --border-active: #007e99;
+
+  --text-primary: #111213;
+  --text-secondary: #4b4d4c;
+  --text-muted: #636665;
+  --text-inverse: #f2f3f2;
+  --text-accent: #007e99;
+  --accent-primary: #007e99;
+  --accent-primary-hover: #00657a;
+  --accent-primary-line: rgba(0, 126, 153, 0.45);
+  --texture-grid: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+/* Global motion kill-switch. Components also opt-in individually for JS motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-slower: 0ms;
+    --dur-ambient: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

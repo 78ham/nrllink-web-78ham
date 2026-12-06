@@ -1,0 +1,293 @@
+/* =============================================================================
+   OBSIDIAN // PANEL FRAME
+   Surface shell with optional header, corner brackets, ruler ticks and texture.
+   ============================================================================= */
+
+.ob-panel {
+  --local-bg: var(--bg-surface);
+  --local-border: var(--border-default);
+  --local-accent: var(--border-strong);
+  --local-tick: var(--border-strong);
+  --local-corner-size: 12px;
+  --local-tick-gap: 14px;
+  --local-sweep-dur: 260ms;
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--bw-hairline) solid var(--local-border);
+  background-color: var(--local-bg);
+  color: var(--text-primary);
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* --- Variants --------------------------------------------------------------- */
+.ob-panel--solid {
+  --local-bg: var(--bg-surface);
+  --local-border: var(--border-default);
+}
+
+.ob-panel--outline {
+  --local-bg: transparent;
+  --local-border: var(--border-default);
+}
+
+.ob-panel--sunken {
+  --local-bg: var(--bg-sunken);
+  --local-border: var(--border-subtle);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+
+.ob-panel--glass {
+  --local-bg: var(--bg-glass);
+  --local-border: var(--border-default);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* --- Accent (corner brackets) ----------------------------------------------- */
+.ob-panel--accent-cyan {
+  --local-accent: var(--accent-primary);
+}
+
+.ob-panel--accent-warm {
+  --local-accent: var(--accent-warm);
+}
+
+.ob-panel--accent-danger {
+  --local-accent: var(--status-danger);
+}
+
+/* --- Padding ---------------------------------------------------------------- */
+.ob-panel--pad-none {
+  padding: 0;
+}
+
+.ob-panel--pad-sm {
+  padding: var(--space-3);
+}
+
+.ob-panel--pad-md {
+  padding: var(--space-5) var(--space-6);
+}
+
+.ob-panel--pad-lg {
+  padding: var(--space-8);
+}
+
+/* --- Header ----------------------------------------------------------------- */
+.ob-panel__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: var(--bw-hairline) solid var(--border-subtle);
+}
+
+.ob-panel__title {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.ob-panel__code {
+  margin-inline-start: auto;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ob-panel__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.ob-panel__code + .ob-panel__action {
+  margin-inline-start: 0;
+}
+
+/* --- Body ------------------------------------------------------------------- */
+.ob-panel__body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.ob-panel--pad-none .ob-panel__header {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: 0;
+}
+
+.ob-panel--pad-none .ob-panel__body {
+  padding: var(--space-4);
+}
+
+/* --- Texture layers --------------------------------------------------------- */
+.ob-panel__textures {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ob-panel__grid,
+.ob-panel__scanlines,
+.ob-panel__noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* --- Ruler ticks (top edge, no extra DOM) ----------------------------------- */
+.ob-panel--ticks::after {
+  content: '';
+  position: absolute;
+  inset-block-start: var(--bw-hairline);
+  inset-inline: 0;
+  z-index: 3;
+  height: 6px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--local-tick) 0 1px,
+    transparent 1px var(--local-tick-gap)
+  );
+  opacity: 0.6;
+}
+
+/* --- Corner brackets -------------------------------------------------------- */
+.ob-panel__corner {
+  position: absolute;
+  z-index: 3;
+  width: var(--local-corner-size);
+  height: var(--local-corner-size);
+  border: 0 solid var(--local-accent);
+  pointer-events: none;
+}
+
+.ob-panel__corner--tl {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-block-start-width: var(--bw-hairline);
+  border-inline-start-width: var(--bw-hairline);
+}
+
+.ob-panel__corner--tr {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  border-block-start-width: var(--bw-hairline);
+  border-inline-end-width: var(--bw-hairline);
+}
+
+.ob-panel__corner--bl {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-block-end-width: var(--bw-hairline);
+  border-inline-start-width: var(--bw-hairline);
+}
+
+.ob-panel__corner--br {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border-block-end-width: var(--bw-hairline);
+  border-inline-end-width: var(--bw-hairline);
+}
+
+/* --- Interactive: border lift + upward sweep -------------------------------- */
+.ob-panel__sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: linear-gradient(to top, var(--accent-primary-dim), transparent 65%);
+  transform: translate3d(0, 100%, 0);
+  transition: transform var(--local-sweep-dur) var(--ease-out-quart);
+  will-change: transform;
+}
+
+.ob-panel--interactive:hover,
+.ob-panel--interactive:focus-within {
+  border-color: var(--local-accent);
+}
+
+.ob-panel--interactive:hover .ob-panel__sweep,
+.ob-panel--interactive:focus-within .ob-panel__sweep {
+  transform: translate3d(0, 0, 0);
+}
+
+/* --- Chamfer (clip-path) ---------------------------------------------------- */
+.ob-panel--chamfer {
+  clip-path: var(--clip-chamfer);
+}
+
+/* The chamfer eats the top-left / bottom-right corners, so those brackets
+   slide inward until they sit on a solid edge. */
+.ob-panel--chamfer .ob-panel__corner--tl {
+  inset-inline-start: var(--chamfer-md);
+}
+
+.ob-panel--chamfer .ob-panel__corner--br {
+  inset-block-end: var(--chamfer-md);
+}
+
+/* Clipped shapes lose an outer outline, so focus is drawn with the border. */
+.ob-panel:focus-visible {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary-line);
+}
+
+/* --- Glass fallback --------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px))) {
+  .ob-panel--glass {
+    --local-bg: var(--bg-surface);
+  }
+}
+
+/* --- Responsive ------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .ob-panel--pad-md {
+    padding: var(--space-4);
+  }
+
+  .ob-panel--pad-lg {
+    padding: var(--space-5);
+  }
+
+  .ob-panel__title {
+    font-size: var(--fs-base);
+  }
+
+  .ob-panel__code {
+    margin-inline-start: 0;
+  }
+}
+
+/* --- Reduced motion --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ob-panel__sweep {
+    display: none;
+  }
+}

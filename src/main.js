@@ -1,8 +1,11 @@
 import { createApp } from 'vue'
 import 'normalize.css/normalize.css' // a modern alternative to CSS resets
+import 'element-plus/dist/index.css'
 
 import 'virtual:svg-icons-register'
 import './styles/element-variables.scss'
+import '@/styles/ba-tokens.css'
+import '@/styles/ba-element.scoped.css'
 import {
   CaretBottom,
   Clock,
@@ -34,6 +37,7 @@ const globalIcons = {
 }
 
 import '@/styles/index.scss'
+import '@/styles/ba-overrides.css'
 import '@/fonts/manrope.css' // local Manrope font
 // global css
 
@@ -43,6 +47,7 @@ import { setupStore, pinia } from './store'
 import { useSettingsStore } from '@/store/modules/settings'
 
 import i18n from './lang' // internationalization
+import ObsidianUI from '@/ui' // @obsidian/ui Vue port
 import { setupIcons } from './icons' // icon
 import './permission' // permission control
 import { setupErrorLog } from './utils/error-log' // error log
@@ -63,6 +68,7 @@ setupStore(app)
 setupIcons(app)
 app.use(router)
 app.use(i18n)
+app.use(ObsidianUI)
 setupErrorLog(app)
 
 const settingsStore = useSettingsStore(pinia)

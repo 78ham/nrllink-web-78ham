@@ -1,0 +1,286 @@
+/* =============================================================================
+   OBSIDIAN // MODAL DIALOG
+   Centered, chamfered dialog. Scrim fades, panel lands crisp. Tokens only.
+   ============================================================================= */
+
+.ob-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  overflow: hidden;
+}
+
+/* --- Scrim ----------------------------------------------------------------- */
+.ob-modal__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-scrim);
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out-quart);
+}
+
+.ob-modal[data-phase='idle'] .ob-modal__scrim {
+  opacity: 1;
+}
+
+.ob-modal[data-phase='exit'] .ob-modal__scrim {
+  opacity: 0;
+}
+
+/* --- Shell / sizing -------------------------------------------------------- */
+.ob-modal__shell {
+  position: relative;
+  z-index: var(--z-raised);
+  display: flex;
+  inline-size: min(640px, calc(100vw - 3rem));
+  max-block-size: 86svh;
+  filter: drop-shadow(0 var(--space-6) var(--space-10) var(--bg-scrim));
+}
+
+.ob-modal--sm .ob-modal__shell {
+  inline-size: min(420px, calc(100vw - 3rem));
+}
+
+.ob-modal--md .ob-modal__shell {
+  inline-size: min(640px, calc(100vw - 3rem));
+}
+
+.ob-modal--lg .ob-modal__shell {
+  inline-size: min(880px, calc(100vw - 3rem));
+}
+
+.ob-modal--full .ob-modal__shell {
+  inline-size: calc(100vw - 3rem);
+}
+
+/* --- Panel ----------------------------------------------------------------- */
+.ob-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-block-size: 86svh;
+  min-block-size: 0;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: var(--bw-hairline) solid var(--border-default);
+  clip-path: var(--clip-chamfer);
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.985);
+  transition:
+    opacity 240ms var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.ob-modal[data-phase='idle'] .ob-modal__panel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ob-modal__panel:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Top accent rule: the panel's 2px cyan stroke. */
+.ob-modal__panel::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 2;
+  block-size: var(--bw-thick);
+  background: var(--accent-primary);
+  pointer-events: none;
+}
+
+/* --- Header ---------------------------------------------------------------- */
+.ob-modal__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4);
+  padding: calc(var(--space-4) + var(--bw-thick)) var(--space-4) var(--space-4)
+    var(--space-5);
+  border-block-end: var(--bw-hairline) solid var(--border-subtle);
+  background-color: var(--bg-surface-raised);
+  background-image: var(--texture-scanline);
+}
+
+.ob-modal__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.ob-modal__eyebrow {
+  color: var(--text-accent);
+  overflow-wrap: anywhere;
+}
+
+.ob-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ob-modal__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.ob-modal__code {
+  max-inline-size: 24ch;
+  overflow: hidden;
+  font-size: var(--fs-micro);
+  line-height: 1;
+  letter-spacing: var(--ls-wide);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+.ob-modal__close {
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: var(--bw-hairline) solid var(--border-default);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.ob-modal__close:hover {
+  color: var(--accent-primary-hover);
+  border-color: var(--border-active);
+  background: var(--accent-primary-dim);
+}
+
+.ob-modal__close:active {
+  background: var(--bg-surface-active);
+}
+
+.ob-modal__close:focus-visible {
+  outline-offset: -3px;
+}
+
+.ob-modal__close svg {
+  display: block;
+}
+
+/* --- Body ------------------------------------------------------------------ */
+.ob-modal__body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  padding: var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--text-primary);
+  font-size: var(--fs-base);
+  line-height: var(--lh-relaxed);
+}
+
+/* --- Footer ---------------------------------------------------------------- */
+.ob-modal__footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-block-start: var(--bw-hairline) solid var(--border-subtle);
+  background: var(--bg-sunken);
+}
+
+/* --- Responsive ------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .ob-modal {
+    padding: var(--space-4);
+  }
+
+  .ob-modal--sm .ob-modal__shell,
+  .ob-modal--md .ob-modal__shell,
+  .ob-modal--lg .ob-modal__shell {
+    inline-size: min(100%, calc(100vw - 2rem));
+  }
+
+  .ob-modal__header {
+    padding: calc(var(--space-4) + var(--bw-thick)) var(--space-4) var(--space-4);
+  }
+
+  .ob-modal__title {
+    font-size: var(--fs-lg);
+  }
+
+  .ob-modal__code {
+    max-inline-size: 12ch;
+  }
+
+  .ob-modal__body {
+    padding: var(--space-4);
+  }
+
+  .ob-modal__footer {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* `full` becomes a true edge-to-edge sheet on small viewports. */
+@media (max-width: 640px) {
+  .ob-modal--full {
+    padding: 0;
+  }
+
+  .ob-modal--full .ob-modal__shell {
+    inline-size: 100vw;
+    block-size: 100svh;
+    max-block-size: 100svh;
+    filter: none;
+  }
+
+  .ob-modal--full .ob-modal__panel {
+    inline-size: 100vw;
+    block-size: 100svh;
+    max-block-size: 100svh;
+    border: 0;
+    border-radius: 0;
+    clip-path: none;
+  }
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ob-modal__scrim {
+    transition: none;
+  }
+
+  .ob-modal__panel {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .ob-modal[data-phase='enter'] .ob-modal__panel,
+  .ob-modal[data-phase='exit'] .ob-modal__panel {
+    transform: none;
+  }
+}

@@ -1,0 +1,15 @@
+/* =============================================================================
+   OBSIDIAN THEME BRIDGE — arknights
+   只覆盖语义 token，不动 --ob-* 原始色板。
+   组件 CSS 通过这些语义变量跟随品牌色。
+   ============================================================================= */
+
+html[data-theme='arknights'] {
+  --accent-primary: #18d1ff;
+  --accent-primary-hover: #7be7ff;
+  --accent-primary-dim: rgba(24, 209, 255, 0.16);
+  --accent-primary-line: rgba(24, 209, 255, 0.42);
+  --accent-primary-glow: rgba(24, 209, 255, 0.34);
+  --text-accent: #18d1ff;
+  --border-active: #18d1ff;
+}

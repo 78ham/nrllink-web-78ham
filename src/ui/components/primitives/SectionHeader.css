@@ -1,0 +1,255 @@
+/* =============================================================================
+   OBSIDIAN // SECTION HEADER
+   Numbered editorial heading: meta rail, display title, subtitle, optional rule.
+   ============================================================================= */
+
+.ob-section-header {
+  --local-node-size: 5px;
+  --local-title-size: var(--fs-2xl);
+  --local-rule-gap: var(--space-2);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+/* --- Meta rail: index box, stub rule, eyebrow, growing hairline ------------- */
+.ob-section-header__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ob-section-header__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 2.25em;
+  padding: 0.35em 0.3em 0.3em;
+  border: var(--bw-hairline) solid var(--border-default);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--ls-wide);
+  color: var(--text-secondary);
+}
+
+.ob-section-header__index-rule {
+  flex: 0 0 24px;
+  width: 24px;
+  height: var(--bw-hairline);
+  background-color: var(--border-strong);
+}
+
+.ob-section-header__eyebrow {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.ob-section-header__meta-rule {
+  flex: 1 1 auto;
+  min-width: var(--space-6);
+  height: var(--bw-hairline);
+  background-color: var(--border-subtle);
+}
+
+/* --- Body: title + subtitle share one baseline, action sits opposite --------- */
+.ob-section-header__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  min-width: 0;
+}
+
+.ob-section-header__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  min-width: 0;
+}
+
+.ob-section-header__title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--local-title-size);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tighter);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.ob-section-header--as-h1 {
+  --local-title-size: var(--fs-3xl);
+}
+
+.ob-section-header--as-h2 {
+  --local-title-size: clamp(var(--fs-2xl), 1.6vw + 1.2rem, var(--fs-3xl));
+}
+
+.ob-section-header--as-h3 {
+  --local-title-size: var(--fs-2xl);
+}
+
+.ob-section-header__subtitle {
+  margin: 0;
+  max-width: var(--size-prose);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.ob-section-header__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+/* --- Split: meta rail left, copy baseline left, action hard right ----------- */
+.ob-section-header--split .ob-section-header__main {
+  align-items: flex-end;
+}
+
+.ob-section-header--split .ob-section-header__text {
+  flex: 1 1 auto;
+}
+
+.ob-section-header--split .ob-section-header__action {
+  align-self: flex-end;
+}
+
+/* --- Center: everything on the axis, decorations mirrored ------------------- */
+.ob-section-header--center {
+  align-items: center;
+  text-align: center;
+}
+
+.ob-section-header--center .ob-section-header__meta {
+  justify-content: center;
+}
+
+.ob-section-header--center .ob-section-header__meta-rule {
+  display: none;
+}
+
+.ob-section-header--center .ob-section-header__meta::before,
+.ob-section-header--center .ob-section-header__meta::after {
+  content: '';
+  flex: 0 0 24px;
+  width: 24px;
+  height: var(--bw-hairline);
+  background-color: var(--border-default);
+}
+
+.ob-section-header--center .ob-section-header__main {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ob-section-header--center .ob-section-header__text {
+  justify-content: center;
+}
+
+.ob-section-header--center .ob-section-header__action {
+  margin-inline: auto;
+  justify-content: center;
+}
+
+/* --- Full-width hairline closing the block, square node at the end ---------- */
+.ob-section-header__divider {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--bw-hairline);
+  margin-block-start: var(--local-rule-gap);
+  background-color: var(--border-default);
+}
+
+.ob-section-header__divider::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  width: var(--local-node-size);
+  height: var(--local-node-size);
+  background-color: var(--accent-primary);
+  transform: translateY(-50%);
+}
+
+.ob-section-header--center .ob-section-header__divider::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  width: var(--local-node-size);
+  height: var(--local-node-size);
+  background-color: var(--accent-primary);
+  transform: translateY(-50%);
+}
+
+/* --- Responsive ------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .ob-section-header__meta {
+    flex-wrap: wrap;
+    letter-spacing: var(--ls-wider);
+  }
+
+  .ob-section-header__meta-rule {
+    display: none;
+  }
+
+  .ob-section-header--left .ob-section-header__main,
+  .ob-section-header--split .ob-section-header__main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .ob-section-header--left .ob-section-header__action,
+  .ob-section-header--split .ob-section-header__action {
+    align-self: flex-start;
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .ob-section-header--as-h1 {
+    --local-title-size: var(--fs-2xl);
+  }
+
+  .ob-section-header__index-rule {
+    flex-basis: var(--space-4);
+    width: var(--space-4);
+  }
+}
+
+/* Action slot keeps the global ring but tightens its offset to the baseline grid. */
+.ob-section-header__action :focus-visible {
+  outline-offset: 3px;
+}

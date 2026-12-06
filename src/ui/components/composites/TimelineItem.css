@@ -1,0 +1,299 @@
+/* =============================================================================
+   TIMELINE ITEM // 88px rail (date + node + connector) beside the content
+   Phases: done filled, current rotated + glowing, upcoming hollow, locked slit.
+   ============================================================================= */
+
+.ob-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  column-gap: var(--space-6);
+  align-items: start;
+}
+
+/* --- Rail ------------------------------------------------------------------ */
+.ob-timeline__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.ob-timeline__date {
+  display: block;
+  margin-bottom: var(--space-4);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-nano);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease-out-quart);
+}
+
+.ob-timeline__node {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: var(--bw-hairline) solid var(--border-strong);
+  background-color: transparent;
+  transition:
+    transform var(--dur-base) var(--ease-out-quart),
+    background-color var(--dur-base) var(--ease-out-quart),
+    border-color var(--dur-base) var(--ease-out-quart),
+    box-shadow var(--dur-base) var(--ease-out-quart);
+}
+
+.ob-timeline__connector {
+  flex: 1 1 auto;
+  width: var(--bw-hairline);
+  min-height: var(--space-8);
+  margin-top: var(--space-2);
+  background-color: var(--border-default);
+}
+
+.ob-timeline-item--last .ob-timeline__connector {
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, var(--border-default), transparent);
+}
+
+/* --- Phases ---------------------------------------------------------------- */
+.ob-timeline-item--done .ob-timeline__node {
+  background-color: var(--status-success);
+  border-color: var(--status-success);
+}
+
+.ob-timeline-item--current .ob-timeline__node {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  transform: rotate(45deg);
+  box-shadow:
+    0 0 0 4px var(--accent-primary-dim),
+    0 0 20px 0 var(--accent-primary-glow);
+}
+
+.ob-timeline-item--upcoming .ob-timeline__node {
+  background-color: transparent;
+  border-color: var(--border-strong);
+}
+
+.ob-timeline-item--locked .ob-timeline__node {
+  background-color: transparent;
+  border-color: var(--status-locked);
+}
+
+/* Diagonal strike through the locked square. */
+.ob-timeline-item--locked .ob-timeline__node::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(
+    45deg,
+    transparent calc(50% - 0.5px),
+    var(--status-locked) calc(50% - 0.5px),
+    var(--status-locked) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.ob-timeline-item--current .ob-timeline__date {
+  color: var(--text-accent);
+}
+
+.ob-timeline-item--locked .ob-timeline__date {
+  color: var(--status-locked);
+}
+
+/* --- Content --------------------------------------------------------------- */
+.ob-timeline__content {
+  min-width: 0;
+  /* Start the title level with the node, below the rail date. */
+  padding-top: calc(var(--fs-nano) + var(--space-4));
+  padding-bottom: var(--space-8);
+}
+
+.ob-timeline-item--last .ob-timeline__content {
+  padding-bottom: 0;
+}
+
+.ob-timeline__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+
+.ob-timeline__title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-snug);
+}
+
+.ob-timeline-item--upcoming .ob-timeline__title {
+  color: var(--text-secondary);
+}
+
+.ob-timeline-item--locked .ob-timeline__title {
+  color: var(--text-muted);
+}
+
+.ob-timeline__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.5em;
+  border: var(--bw-hairline) solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-nano);
+  line-height: 1.2;
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ob-timeline-item--current .ob-timeline__tag {
+  border-color: var(--accent-primary-line);
+  color: var(--text-accent);
+}
+
+.ob-timeline-item--done .ob-timeline__tag {
+  color: var(--status-success);
+}
+
+.ob-timeline-item--locked .ob-timeline__tag {
+  color: var(--status-locked);
+}
+
+.ob-timeline__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--bw-hairline);
+  text-decoration-color: transparent;
+  text-underline-offset: 0.24em;
+  transition:
+    color var(--dur-base) var(--ease-out-quart),
+    text-decoration-color var(--dur-base) var(--ease-out-quart);
+}
+
+.ob-timeline__link:hover {
+  color: var(--text-accent);
+  text-decoration-color: var(--accent-primary-line);
+}
+
+.ob-timeline__description {
+  max-width: var(--size-prose);
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+  text-wrap: pretty;
+}
+
+.ob-timeline-item--locked .ob-timeline__description {
+  color: var(--text-muted);
+}
+
+.ob-timeline__meta {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-nano);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+/* --- Row interaction ------------------------------------------------------- */
+.ob-timeline-item:hover .ob-timeline__node,
+.ob-timeline-item:focus-within .ob-timeline__node {
+  transform: scale(1.15);
+}
+
+.ob-timeline-item--current:hover .ob-timeline__node,
+.ob-timeline-item--current:focus-within .ob-timeline__node {
+  transform: rotate(45deg) scale(1.15);
+}
+
+.ob-timeline-item--interactive:hover .ob-timeline__link,
+.ob-timeline-item--interactive:focus-within .ob-timeline__link {
+  color: var(--text-accent);
+  text-decoration-color: var(--accent-primary-line);
+}
+
+/* --- Responsive: date moves above the content ------------------------------ */
+@media (max-width: 560px) {
+  .ob-timeline-item {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+
+  /* Rail children become direct grid items so the date can span the row. */
+  .ob-timeline__rail {
+    display: contents;
+  }
+
+  .ob-timeline__date {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-micro);
+  }
+
+  .ob-timeline__node {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    align-self: start;
+    margin-top: 0.3rem;
+  }
+
+  .ob-timeline__connector {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    align-self: stretch;
+    width: var(--bw-hairline);
+    min-height: 0;
+    margin-top: calc(0.3rem + 12px + var(--space-2));
+    margin-bottom: var(--space-2);
+  }
+
+  .ob-timeline__content {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: 0;
+    padding-bottom: var(--space-6);
+  }
+
+  .ob-timeline-item--last .ob-timeline__content {
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-timeline-item:hover .ob-timeline__node,
+  .ob-timeline-item:focus-within .ob-timeline__node {
+    transform: scale(1);
+  }
+
+  .ob-timeline-item--current:hover .ob-timeline__node,
+  .ob-timeline-item--current:focus-within .ob-timeline__node {
+    transform: rotate(45deg);
+  }
+}
+
+/* The global ring supplies color/width; keep it clear of the connector rail. */
+.ob-timeline__link:focus-visible {
+  outline-offset: 3px;
+}

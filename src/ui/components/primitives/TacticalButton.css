@@ -1,0 +1,326 @@
+/* =============================================================================
+   OBSIDIAN // TACTICAL BUTTON
+   Skin for <button> and <a>. Sweep highlight, chamfer clip, loading spinner.
+   Colors come from tokens only; local derivations use color-mix().
+   ============================================================================= */
+
+.ob-btn {
+  --local-sweep: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  --local-hover-bg: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  --local-glow: none;
+  --local-fg: var(--text-primary);
+  --local-bg: transparent;
+  --local-border: var(--border-default);
+  --local-fg-hover: var(--local-fg);
+  --local-bg-hover: var(--local-hover-bg);
+  --local-border-hover: var(--border-strong);
+  --local-min-inline: auto;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  isolation: isolate;
+  overflow: hidden;
+  min-inline-size: var(--local-min-inline);
+  padding: var(--space-3) var(--space-5);
+  border: var(--bw-hairline) solid var(--local-border);
+  border-radius: var(--radius-none);
+  background-color: var(--local-bg);
+  color: var(--local-fg);
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-base),
+    transform var(--dur-instant) var(--ease-snap);
+}
+
+/* Sweep highlight — pure paint, never intercepts the pointer. */
+.ob-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    100deg,
+    transparent 18%,
+    var(--local-sweep) 50%,
+    transparent 82%
+  );
+  transform: translate3d(-120%, 0, 0);
+  opacity: 0;
+  transition:
+    transform var(--dur-slow) var(--ease-out-quart),
+    opacity var(--dur-instant) var(--ease-linear);
+}
+
+.ob-btn:hover:not(:disabled):not([aria-disabled='true'])::before,
+.ob-btn:focus-visible:not([aria-disabled='true'])::before {
+  transform: translate3d(120%, 0, 0);
+  opacity: 1;
+}
+
+/* --- Sizes ------------------------------------------------------------------ */
+.ob-btn--sm {
+  --local-spinner-size: var(--fs-sm);
+  --local-min-inline: var(--space-16);
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+}
+
+.ob-btn--md {
+  --local-spinner-size: var(--fs-md);
+  --local-min-inline: var(--space-20);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-sm);
+}
+
+.ob-btn--lg {
+  --local-spinner-size: var(--fs-lg);
+  --local-min-inline: var(--space-24);
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--fs-base);
+  letter-spacing: var(--ls-wider);
+}
+
+/* --- Variants --------------------------------------------------------------- */
+.ob-btn--primary {
+  --local-bg: var(--accent-primary);
+  --local-fg: var(--text-on-accent);
+  --local-border: var(--accent-primary);
+  --local-bg-hover: var(--accent-primary-hover);
+  --local-fg-hover: var(--text-on-accent);
+  --local-border-hover: var(--accent-primary-hover);
+  --local-sweep: color-mix(in srgb, var(--bg-inverse) 26%, transparent);
+  --local-glow: var(--glow-accent);
+}
+
+.ob-btn--secondary {
+  --local-bg: transparent;
+  --local-fg: var(--text-primary);
+  --local-border: var(--border-default);
+  --local-bg-hover: var(--bg-surface-raised);
+  --local-fg-hover: var(--text-primary);
+  --local-border-hover: var(--border-strong);
+  --local-sweep: color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+
+.ob-btn--ghost {
+  --local-bg: transparent;
+  --local-fg: var(--text-secondary);
+  --local-border: transparent;
+  --local-bg-hover: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  --local-fg-hover: var(--text-primary);
+  --local-border-hover: transparent;
+  --local-glow: none;
+}
+
+.ob-btn--danger {
+  --local-bg: var(--status-danger-dim);
+  --local-fg: var(--status-danger);
+  --local-border: color-mix(in srgb, var(--status-danger) 55%, transparent);
+  --local-bg-hover: color-mix(in srgb, var(--status-danger) 22%, transparent);
+  --local-fg-hover: var(--status-danger);
+  --local-border-hover: var(--status-danger);
+  --local-sweep: color-mix(in srgb, var(--status-danger) 30%, transparent);
+  --local-glow: var(--glow-danger);
+  box-shadow: var(--glow-danger);
+}
+
+.ob-btn--warm {
+  --local-bg: var(--accent-warm);
+  --local-fg: var(--text-on-warm);
+  --local-border: var(--accent-warm);
+  --local-bg-hover: var(--accent-warm-hover);
+  --local-fg-hover: var(--text-on-warm);
+  --local-border-hover: var(--accent-warm-hover);
+  --local-sweep: color-mix(in srgb, var(--bg-inverse) 26%, transparent);
+  --local-glow: var(--glow-warm);
+}
+
+/* --- Interaction states ----------------------------------------------------- */
+.ob-btn:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--local-bg-hover);
+  border-color: var(--local-border-hover);
+  color: var(--local-fg-hover);
+  box-shadow: var(--local-glow);
+}
+
+.ob-btn:active:not(:disabled):not([aria-disabled='true']) {
+  transform: translate3d(0, 1px, 0);
+  filter: brightness(0.94);
+}
+
+.ob-btn:disabled,
+.ob-btn[aria-disabled='true'] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ob-btn:disabled::before,
+.ob-btn[aria-disabled='true']::before {
+  display: none;
+}
+
+/* Clipped geometry eats an outside outline — pull the ring inside. */
+.ob-btn--chamfer {
+  clip-path: var(--clip-chamfer-tl-br);
+}
+
+.ob-btn--chamfer:focus-visible {
+  outline-offset: calc(-1 * var(--bw-heavy));
+}
+
+.ob-btn--block {
+  display: flex;
+  inline-size: 100%;
+  --local-min-inline: 0;
+}
+
+.ob-btn--block .ob-btn__label {
+  white-space: normal;
+}
+
+/* --- Inner layout ----------------------------------------------------------- */
+.ob-btn__inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  transition: opacity var(--dur-instant) var(--ease-linear);
+}
+
+.ob-btn__body {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.ob-btn__micro {
+  font-family: var(--font-mono);
+  font-size: var(--fs-nano);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.ob-btn__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.ob-btn__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.ob-btn__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* --- Loading ---------------------------------------------------------------- */
+.ob-btn--loading {
+  cursor: progress;
+  pointer-events: none;
+}
+
+/* Keep the skin at full strength while the spinner runs. */
+.ob-btn--loading:disabled,
+.ob-btn--loading[aria-disabled='true'] {
+  opacity: 1;
+}
+
+.ob-btn--loading .ob-btn__inner {
+  opacity: 0;
+}
+
+.ob-btn__spinner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: auto;
+  inline-size: var(--local-spinner-size, var(--fs-md));
+  block-size: var(--local-spinner-size, var(--fs-md));
+  border: var(--bw-thick) solid color-mix(in srgb, currentColor 26%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--radius-pill);
+  animation: ob-btn-spin var(--dur-slower) var(--ease-linear) infinite;
+}
+
+@keyframes ob-btn-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* --- Responsive: tighten below 480px, full-bleed option below 360px --------- */
+@media (max-width: 480px) {
+  .ob-btn--lg {
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-wide);
+  }
+
+  .ob-btn--md {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+@media (max-width: 360px) {
+  .ob-btn {
+    padding-inline: var(--space-3);
+  }
+
+  .ob-btn--block {
+    min-inline-size: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-btn::before {
+    display: none;
+  }
+
+  .ob-btn:active:not(:disabled):not([aria-disabled='true']) {
+    transform: none;
+  }
+
+  .ob-btn__spinner {
+    animation: none;
+    border-top-color: color-mix(in srgb, currentColor 26%, transparent);
+    border-inline-end-color: currentColor;
+  }
+}

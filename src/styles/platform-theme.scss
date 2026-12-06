@@ -756,8 +756,8 @@ body, html {
 [data-theme='ba'] {
   // BA Refractive grid background
   background-image: 
-    repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(69, 175, 255, 0.035) 12px, rgba(69, 175, 255, 0.035) 13px),
-    repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(69, 175, 255, 0.035) 12px, rgba(69, 175, 255, 0.035) 13px);
+    repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(15, 147, 207, 0.03) 12px, rgba(15, 147, 207, 0.03) 13px),
+    repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(15, 147, 207, 0.03) 12px, rgba(15, 147, 207, 0.03) 13px);
 
   .platform-theme-card,
   .dashboard-shell,
@@ -765,33 +765,15 @@ body, html {
     backdrop-filter: blur(8px);
   }
 
-  // BA Soft shadow & cyan glow
+  // BA soft shadow & sky-blue border
   .platform-theme-card,
   .unified-stat-card,
   .floating-panel.desktop-floating {
-    box-shadow: 0 8px 24px rgba(69, 175, 255, 0.1), 0 2px 8px rgba(69, 175, 255, 0.05) !important;
-    border: 1px solid rgba(69, 175, 255, 0.22) !important;
+    box-shadow: 0 8px 24px rgba(16, 70, 120, 0.08), 0 2px 8px rgba(16, 70, 120, 0.04) !important;
+    border: 1px solid #dbebf9 !important;
   }
 
-  // BA Parallelogram skew buttons
-  .topbar-button.solid,
-  .el-button--primary:not(.is-circle):not(.is-link) {
-    transform: skewX(-12deg);
-    transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease, background 0.2s ease;
-    box-shadow: 0 4px 12px rgba(69, 175, 255, 0.35) !important;
-
-    > * {
-      display: inline-block;
-      transform: skewX(12deg);
-    }
-
-    &:hover {
-      transform: skewX(-12deg) translateY(-2px);
-      box-shadow: 0 6px 16px rgba(69, 175, 255, 0.5) !important;
-    }
-  }
-
-  // Accent yellow underline under major titles
+  // Accent underline under major titles
   .brand-text h1,
   .section-title,
   .ann-title {
@@ -806,101 +788,474 @@ body, html {
       width: 38px;
       height: 3px;
       border-radius: 2px;
-      background: #ffd700;
+      background: #ffb020;
     }
   }
 
   .sidebar-logo-container {
-    background: linear-gradient(135deg, #006eb0 0%, #00588c 100%) !important;
+    background: #0f7fb5 !important;
   }
 }
 
 // ---------------------------------------------------------------------------
-// Arknights (舟味) Tactical Theme Specialized Styling
+// Arknights (罗德机能) — OBSIDIAN dark-industrial archive skin
+// 替换旧版蓝色 / 圆角 / 彩色柔光；仅作用于 arknights 主题。
 // ---------------------------------------------------------------------------
-[data-theme='arknights'] {
-  // Arknights Half-tone / Technical grid feel
-  background-image: radial-gradient(rgba(47, 166, 222, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
+html[data-theme='arknights'] {
+  color-scheme: dark;
 
-  // Sharp industrial panels with tactical cut-out borders
+  // ── 局部色板：画布纯黑 + 卡面 #121314，青色是唯一交互色 ──
+  --ak-canvas: #000000;
+  --ak-surface: #121314;
+  --ak-surface-raised: #1d1f20;
+  --ak-surface-active: #242424;
+  --ak-sunken: #0a0b0c;
+  --ak-ink: #f2f3f2;
+  --ak-ink-dim: #ababab;
+  --ak-ink-muted: #8b8d8c;
+  --ak-line: rgba(255, 255, 255, 0.16);
+  --ak-line-soft: rgba(255, 255, 255, 0.08);
+  --ak-line-strong: rgba(255, 255, 255, 0.34);
+  --ak-cyan: #18d1ff;
+  --ak-cyan-hover: #7be7ff;
+  --ak-cyan-dim: rgba(24, 209, 255, 0.12);
+  --ak-cyan-line: rgba(24, 209, 255, 0.42);
+  --ak-warm: #eeb763;
+  --ak-warm-dim: rgba(238, 183, 99, 0.12);
+  --ak-danger: #ff5252;
+  --ak-danger-dim: rgba(255, 82, 82, 0.12);
+  --ak-success: #8fc31f;
+  --ak-success-dim: rgba(143, 195, 31, 0.12);
+  --ak-on-cyan: #001318;
+  --ak-on-warm: #1a1206;
+  --ak-mono: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --ak-display: 'Oswald', 'Barlow Condensed', 'Impact', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --ak-dur-fast: 140ms;
+  --ak-dur-base: 220ms;
+  --ak-dur-slow: 380ms;
+  --ak-ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+  // themes.json 会把旧色板写成 <html> 内联变量；这里用 !important 覆盖回契约色。
+  --platform-ink: #f2f3f2 !important;
+  --platform-ink-dim: #ababab !important;
+  --platform-ink-muted: #8b8d8c !important;
+  --platform-on-accent: #001318 !important;
+  --platform-shell: #000000 !important;
+  --platform-surface: #121314 !important;
+  --platform-surface-soft: #161719 !important;
+  --platform-surface-light: #1d1f20 !important;
+  --platform-surface-xlight: #242424 !important;
+  --platform-surface-0: transparent !important;
+  --platform-surface-68: #121314 !important;
+  --platform-surface-76: #161719 !important;
+  --platform-surface-80: #161719 !important;
+  --platform-surface-88: #121314 !important;
+  --platform-surface-90: #121314 !important;
+  --platform-surface-94: #1d1f20 !important;
+  --platform-deep: #000000 !important;
+  --platform-deep-86: #0a0b0c !important;
+  --platform-deep-90: #000000 !important;
+  --platform-deep-98: #000000 !important;
+  --platform-field-bg: #0a0b0c !important;
+  --platform-field-bg-hover: #121314 !important;
+  --platform-border: rgba(255, 255, 255, 0.16) !important;
+  --platform-border-light: rgba(255, 255, 255, 0.08) !important;
+  --platform-border-lighter: rgba(255, 255, 255, 0.04) !important;
+  --platform-border-strong: rgba(255, 255, 255, 0.34) !important;
+  --platform-border-input: rgba(255, 255, 255, 0.34) !important;
+  --platform-border-stronger: #18d1ff !important;
+  --platform-border-accent: #18d1ff !important;
+  --platform-accent: #18d1ff !important;
+  --platform-accent-2: #eeb763 !important;
+  --platform-accent-06: rgba(24, 209, 255, 0.06) !important;
+  --platform-accent-08: rgba(24, 209, 255, 0.08) !important;
+  --platform-accent-10: rgba(24, 209, 255, 0.10) !important;
+  --platform-accent-12: rgba(24, 209, 255, 0.12) !important;
+  --platform-accent-14: rgba(24, 209, 255, 0.14) !important;
+  --platform-accent-16: rgba(24, 209, 255, 0.16) !important;
+  --platform-accent-18: rgba(24, 209, 255, 0.18) !important;
+  --platform-accent-20: rgba(24, 209, 255, 0.20) !important;
+  --platform-accent-22: rgba(24, 209, 255, 0.22) !important;
+  --platform-accent-25: rgba(24, 209, 255, 0.25) !important;
+  --platform-accent-34: rgba(24, 209, 255, 0.34) !important;
+  --platform-accent-42: rgba(24, 209, 255, 0.42) !important;
+  --platform-accent-62: rgba(24, 209, 255, 0.62) !important;
+  --platform-accent-72: rgba(24, 209, 255, 0.72) !important;
+  --platform-accent-85: rgba(24, 209, 255, 0.85) !important;
+  --platform-accent-88: rgba(24, 209, 255, 0.88) !important;
+  --platform-accent-92: rgba(24, 209, 255, 0.92) !important;
+  --sidebar-bg: #000000 !important;
+  --sidebar-text: #8b8d8c !important;
+  --sidebar-active-text: #f2f3f2 !important;
+  --sidebar-hover: rgba(24, 209, 255, 0.10) !important;
+  --sidebar-sub-bg: #0a0b0c !important;
+  --sidebar-sub-hover: rgba(24, 209, 255, 0.14) !important;
+  --platform-chip-text: #18d1ff !important;
+  --platform-chip-border: rgba(24, 209, 255, 0.42) !important;
+  --platform-chip-bg: rgba(24, 209, 255, 0.12) !important;
+  --platform-id-text: #eeb763 !important;
+  --platform-id-border: rgba(238, 183, 99, 0.42) !important;
+  --platform-id-bg: rgba(238, 183, 99, 0.10) !important;
+  --platform-note-text: #ababab !important;
+  --platform-empty-text: #8b8d8c !important;
+  --action-edit-text: #18d1ff !important;
+  --action-edit-border: rgba(24, 209, 255, 0.42) !important;
+  --action-edit-bg: rgba(24, 209, 255, 0.10) !important;
+  --action-edit-hover-text: #001318 !important;
+  --action-edit-hover-border: #18d1ff !important;
+  --action-edit-hover-bg: #18d1ff !important;
+  --action-edit-shadow: rgba(24, 209, 255, 0.22) !important;
+  --action-change-text: #eeb763 !important;
+  --action-change-border: rgba(238, 183, 99, 0.42) !important;
+  --action-change-bg: rgba(238, 183, 99, 0.10) !important;
+  --action-change-hover-text: #1a1206 !important;
+  --action-change-hover-border: #eeb763 !important;
+  --action-change-hover-bg: #eeb763 !important;
+  --action-change-shadow: rgba(238, 183, 99, 0.22) !important;
+  --action-at-text: #8fc31f !important;
+  --action-at-border: rgba(143, 195, 31, 0.42) !important;
+  --action-at-bg: rgba(143, 195, 31, 0.10) !important;
+  --action-at-hover-text: #0d1403 !important;
+  --action-at-hover-border: #8fc31f !important;
+  --action-at-hover-bg: #8fc31f !important;
+  --action-at-shadow: rgba(143, 195, 31, 0.22) !important;
+  --action-delete-text: #ff5252 !important;
+  --action-delete-border: rgba(255, 82, 82, 0.42) !important;
+  --action-delete-bg: rgba(255, 82, 82, 0.10) !important;
+  --action-delete-hover-text: #150404 !important;
+  --action-delete-hover-border: #ff5252 !important;
+  --action-delete-hover-bg: #ff5252 !important;
+  --action-delete-shadow: rgba(255, 82, 82, 0.22) !important;
+  --action-receive-text: #8fc31f !important;
+  --action-receive-border: rgba(143, 195, 31, 0.42) !important;
+  --action-receive-bg: rgba(143, 195, 31, 0.10) !important;
+  --action-receive-hover-text: #0d1403 !important;
+  --action-receive-hover-border: #8fc31f !important;
+  --action-receive-hover-bg: #8fc31f !important;
+  --action-receive-shadow: rgba(143, 195, 31, 0.22) !important;
+  --action-transmit-text: #eeb763 !important;
+  --action-transmit-border: rgba(238, 183, 99, 0.42) !important;
+  --action-transmit-bg: rgba(238, 183, 99, 0.10) !important;
+  --action-transmit-hover-text: #1a1206 !important;
+  --action-transmit-hover-border: #eeb763 !important;
+  --action-transmit-hover-bg: #eeb763 !important;
+  --action-transmit-shadow: rgba(238, 183, 99, 0.22) !important;
+
+  // ── 画布：纯黑 + 低对比技术网格，无彩色柔光 ──
+  &,
+  body {
+    background-color: #000000 !important;
+    color: var(--ak-ink);
+  }
+
+  body {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px) !important;
+    background-size: 64px 64px !important;
+    background-position: center top !important;
+  }
+
+  // ── 标题：condensed / 大写 / 紧字距 ──
+  h1, h2, h3, h4,
+  .brand-text h1,
+  .section-title,
+  .ann-title,
+  .ops-head h1 {
+    font-family: var(--ak-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em !important;
+    text-transform: uppercase;
+    color: var(--ak-ink) !important;
+  }
+
+  // ── 元信息：11px 等宽 / .3em ──
+  .ann-meta,
+  .ops-kicker,
+  .metric-label,
+  .card-code,
+  .platform-theme-page .el-table__empty-text {
+    font-family: var(--ak-mono) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.3em !important;
+    text-transform: uppercase;
+    color: var(--ak-ink-muted) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // ── Section 编号：01 / 02 …（仅 platform-theme-page 内，不污染其他主题） ──
+  .platform-theme-page {
+    counter-reset: ak-section;
+  }
+
+  .platform-theme-page .section-title,
+  .platform-theme-page > h2 {
+    counter-increment: ak-section;
+  }
+
+  .platform-theme-page .section-title::before,
+  .platform-theme-page > h2::before {
+    content: counter(ak-section, decimal-leading-zero);
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 20px;
+    margin-right: 10px;
+    padding: 0 4px;
+    font-family: var(--ak-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    color: var(--ak-cyan);
+    background: var(--ak-sunken);
+    border: 1px solid var(--ak-line);
+    vertical-align: middle;
+  }
+
+  // ── 卡片：0 圆角、1px hairline、四角刻度、顶部 hairline、clip-path 切角 ──
   .platform-theme-card,
   .unified-stat-card,
-  .floating-panel.desktop-floating {
-    border-radius: 4px !important;
-    border: 1px solid rgba(47, 166, 222, 0.3) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55) !important;
+  .floating-panel.desktop-floating,
+  .announcement-card {
     position: relative;
+    border-radius: 0 !important;
+    border: 1px solid var(--ak-line) !important;
+    background-color: var(--ak-surface) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    clip-path: polygon(
+      10px 0,
+      100% 0,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      0 100%,
+      0 10px
+    );
+    transition:
+      border-color var(--ak-dur-fast) var(--ak-ease),
+      background-color var(--ak-dur-fast) var(--ak-ease),
+      transform var(--ak-dur-base) var(--ak-ease);
 
+    // 四角刻度：4 个角 × 横竖 2 段，共 8 条 hairline
     &::before {
       content: '';
       position: absolute;
-      top: -1px;
-      left: -1px;
-      width: 8px;
-      height: 8px;
-      border-top: 2px solid #2fa6de;
-      border-left: 2px solid #2fa6de;
+      inset: 7px;
+      z-index: 1;
       pointer-events: none;
+      opacity: 0.6;
+      background-image:
+        linear-gradient(var(--ak-line-strong), var(--ak-line-strong)),
+        linear-gradient(var(--ak-line-strong), var(--ak-line-strong)),
+        linear-gradient(var(--ak-line-strong), var(--ak-line-strong)),
+        linear-gradient(var(--ak-line-strong), var(--ak-line-strong)),
+        linear-gradient(var(--ak-line-strong), var(--ak-line-strong)),
+        linear-gradient(var(--ak-line-strong), var(--ak-line-strong)),
+        linear-gradient(var(--ak-line-strong), var(--ak-line-strong)),
+        linear-gradient(var(--ak-line-strong), var(--ak-line-strong));
+      background-size:
+        8px 1px, 1px 8px,
+        8px 1px, 1px 8px,
+        8px 1px, 1px 8px,
+        8px 1px, 1px 8px;
+      background-position:
+        left top, left top,
+        right top, right top,
+        left bottom, left bottom,
+        right bottom, right bottom;
+      background-repeat: no-repeat;
     }
 
+    // 顶部 hairline：起始 42px 青色定位段 + 其余白 hairline
     &::after {
       content: '';
       position: absolute;
-      bottom: -1px;
-      right: -1px;
-      width: 8px;
-      height: 8px;
-      border-bottom: 2px solid #2fa6de;
-      border-right: 2px solid #2fa6de;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      z-index: 1;
       pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        var(--ak-cyan) 0,
+        var(--ak-cyan) 42px,
+        var(--ak-line) 42px,
+        var(--ak-line) 100%
+      );
+    }
+
+    &:hover {
+      border-color: var(--ak-line-strong) !important;
+      background-color: #161719 !important;
     }
   }
 
-  // Tactical buttons - sharp, high contrast, warning yellow & cyan accents
-  .topbar-button,
-  .el-button {
-    border-radius: 2px !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.02em;
+  // Element Plus Card 内部同步直角
+  .platform-theme-card.el-card,
+  .platform-theme-card .el-card__body,
+  .platform-theme-card .el-card__header {
+    border-radius: 0 !important;
+    background-color: transparent !important;
+  }
+
+  .platform-theme-card .el-card__header,
+  .card-header {
+    padding: 14px 16px !important;
+    font-family: var(--ak-mono) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.14em !important;
     text-transform: uppercase;
+    color: var(--ak-ink) !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--ak-line-soft) !important;
+    box-shadow: none !important;
+  }
+
+  // ── 工具条 / 表格壳 / 分页壳：同一套方角 + hairline ──
+  .platform-theme-page .filter-container,
+  .platform-theme-page .table-shell,
+  .platform-theme-page .pagination-container,
+  .platform-theme-page .box-item {
+    border-radius: 0 !important;
+    border: 1px solid var(--ak-line) !important;
+    background: var(--ak-surface) !important;
+    box-shadow: none !important;
+  }
+
+  // ── 非 Element 按钮（顶栏 / 面板 tab / 监控室） ──
+  .topbar-button,
+  .panel-tab,
+  .monitor-room-button {
+    border-radius: 0 !important;
+    border: 1px solid var(--ak-line) !important;
+    background: transparent !important;
+    color: var(--ak-ink) !important;
+    font-family: var(--ak-mono) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase;
+    box-shadow: none !important;
+    transition:
+      color var(--ak-dur-fast) var(--ak-ease),
+      background-color var(--ak-dur-fast) var(--ak-ease),
+      border-color var(--ak-dur-fast) var(--ak-ease);
+
+    &:hover {
+      border-color: var(--ak-cyan) !important;
+      color: var(--ak-cyan) !important;
+      background: var(--ak-cyan-dim) !important;
+      box-shadow: none !important;
+    }
   }
 
   .topbar-button.solid,
-  .el-button--primary {
-    background: #2fa6de !important;
-    border-color: #2fa6de !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 10px rgba(47, 166, 222, 0.4) !important;
+  .panel-tab.primary-action {
+    background: var(--ak-cyan) !important;
+    border-color: var(--ak-cyan) !important;
+    color: var(--ak-on-cyan) !important;
 
     &:hover {
-      background: #35a7cf !important;
-      box-shadow: 0 0 16px rgba(47, 166, 222, 0.6) !important;
+      background: var(--ak-cyan-hover) !important;
+      border-color: var(--ak-cyan-hover) !important;
+      color: var(--ak-on-cyan) !important;
     }
   }
 
-  // Headings: Negative letter spacing, heavy typography
-  h1, h2, h3, .brand-text h1, .section-title, .unified-stat-card strong {
-    letter-spacing: -0.04em !important;
-    font-weight: 800 !important;
-  }
-
-  // Tactical badges & chips
+  // ── 公告徽标：方角 + 语义色，不做柔光 ──
   .ann-pin {
-    background: #e14a4a !important;
-    color: #ffffff !important;
-    border-radius: 2px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.05em;
+    border-radius: 0 !important;
+    border: 1px solid var(--ak-danger) !important;
+    background: var(--ak-danger-dim) !important;
+    color: var(--ak-danger) !important;
+    font-family: var(--ak-mono) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.14em !important;
+    box-shadow: none !important;
   }
 
   .ann-type {
-    background: #2fa6de !important;
-    color: #ffffff !important;
-    border-radius: 2px !important;
+    border-radius: 0 !important;
+    border: 1px solid var(--ak-cyan-line) !important;
+    background: transparent !important;
+    color: var(--ak-cyan) !important;
+    font-family: var(--ak-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.14em !important;
+    box-shadow: none !important;
   }
 
-  .monitor-room-button {
-    border-radius: 2px !important;
+  // ── 弹窗 / 抽屉：方角 + hairline，去掉玻璃与彩色阴影 ──
+  .platform-theme-dialog,
+  .platform-theme-dialog.el-dialog,
+  .platform-theme-dialog.el-overlay-dialog .el-dialog,
+  .platform-theme-dialog .el-dialog,
+  .portal-dialog {
+    border-radius: 0 !important;
+    border: 1px solid var(--ak-line) !important;
+    background: var(--ak-surface) !important;
+    box-shadow: 0 32px 80px -32px rgba(0, 0, 0, 0.92) !important;
+    backdrop-filter: none !important;
+  }
+
+  .platform-theme-dialog .el-dialog__header,
+  .platform-theme-dialog .el-dialog__footer {
+    border-radius: 0 !important;
+    background: transparent !important;
+    border-color: var(--ak-line-soft) !important;
+  }
+
+  .platform-theme-dialog .el-dialog__header {
+    border-bottom: 1px solid var(--ak-line) !important;
+  }
+
+  .platform-theme-dialog .el-dialog__footer {
+    border-top: 1px solid var(--ak-line-soft) !important;
+  }
+
+  .platform-theme-dialog .el-dialog__title {
+    font-family: var(--ak-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase;
+    color: var(--ak-ink) !important;
+  }
+
+  .platform-theme-dialog .el-dialog__headerbtn {
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 0 !important;
+    transition: background-color var(--ak-dur-fast) var(--ak-ease);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--ak-cyan-dim) !important;
+    }
+
+    .el-dialog__close {
+      color: var(--ak-ink-dim) !important;
+
+      &:hover {
+        color: var(--ak-cyan) !important;
+      }
+    }
+  }
+
+  .platform-theme-dialog .el-dialog__body {
+    background: var(--ak-surface) !important;
+    color: var(--ak-ink) !important;
+  }
+
+  // ── 统一 focus-visible：2px 青色环，保留系统可见焦点 ──
+  :focus-visible {
+    outline: 2px solid var(--ak-cyan);
+    outline-offset: 3px;
   }
 }

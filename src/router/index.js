@@ -94,6 +94,20 @@ export const constantRoutes = [{
 },
 
 {
+  path: '/ui-kit',
+  component: Layout,
+  redirect: '/ui-kit/index',
+  hidden: true,
+  children: [{
+    path: 'index',
+    component: () =>
+      import('@/views/ui-kit/index.vue'),
+    name: 'UiKit',
+    meta: { title: 'UI Kit', hidden: true, noCache: true }
+  }]
+},
+
+{
   path: '/profile',
   component: Layout,
   redirect: '/profile/index',
